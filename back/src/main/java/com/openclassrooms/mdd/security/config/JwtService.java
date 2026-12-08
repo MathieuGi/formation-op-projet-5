@@ -14,7 +14,7 @@ import java.util.function.Function;
 
 @Component
 public class JwtService {
-    @Value("${TOKEN_SECRET}")
+    @Value("${app.jwt.secret}")
     private String secretKey;
 
     @Value("${app.jwt.expiration:86400000}")

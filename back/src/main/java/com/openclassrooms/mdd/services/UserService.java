@@ -1,0 +1,41 @@
+package com.openclassrooms.mdd.services;
+
+import com.openclassrooms.mdd.dto.RegisterRequest;
+import com.openclassrooms.mdd.models.User;
+import com.openclassrooms.mdd.repository.UserRepository;
+import jakarta.persistence.EntityExistsException;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+
+@Service
+@RequiredArgsConstructor
+public class UserService implements UserDetailsService {
+    private final UserRepository userRepository;
+
+    @Transactional
+    public User save(RegisterRequest registerRequest, String encodedPassword) {
+        if (userRepository.existsByEmail(registerRequest.getEmail())) {
+            throw new EntityExistsException("This email already exists");
+        } else if (userRepository.existsByUsername(registerRequest.getUsername())) {
+            throw new EntityExistsException("This username already exists");
+        }
+
+        User user = new User(
+                registerRequest.getUsername(),
+                registerRequest.getEmail(),
+                encodedPassword
+        );
+
+        return userRepository.save(user);
+    }
+
+    @Override
+    public User loadUserByUsername(String username) throws UsernameNotFoundException {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+    }
+
+}
