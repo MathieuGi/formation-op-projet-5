@@ -1,6 +1,11 @@
 <p>register works!</p>
-<input type="text" [formField]="registerForm.username"/>
-<input type="email" [formField]="registerForm.email"/>
-<input type="password" [formField]="registerForm.password"/>
+<form (submit)="submit($event)">
+  <app-form-input id="username" label="Username" [field]="registerForm.username" />
+  <app-form-input id="email" label="Email" type="email" [field]="registerForm.email" />
+  <app-form-input id="password" label="Password" type="password" [field]="registerForm.password" />
 
-<button (click)="submit()">Register</button>
+  <button type="submit" [disabled]="registerForm().invalid()">Register</button>
+  @if(error()){
+    <p>{{error()}}</p>
+  }
+</form>

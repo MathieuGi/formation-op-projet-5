@@ -1,0 +1,18 @@
+@let hasErrors = fieldState().touched() && fieldState().invalid();
+
+<label [for]="id()">{{ label() }}</label>
+<input
+  [id]="id()"
+  [type]="type()"
+  [formField]="field()"
+  [attr.aria-invalid]="hasErrors"
+  [attr.aria-describedby]="hasErrors ? id() + '-errors' : null"
+/>
+
+@if (hasErrors) {
+  <ul [id]="id() + '-errors'" class="error-list" aria-live="polite">
+    @for (error of fieldState().errors(); track $index) {
+      <li>{{ error.message }}</li>
+    }
+  </ul>
+}
