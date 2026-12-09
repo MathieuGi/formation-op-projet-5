@@ -95,7 +95,7 @@ class AuthServiceTest {
 
         private LoginRequest loginRequest() {
             LoginRequest request = new LoginRequest();
-            request.setUsername(USERNAME);
+            request.setIdentifier(USERNAME);
             request.setPassword(PASSWORD);
             return request;
         }
@@ -109,7 +109,7 @@ class AuthServiceTest {
             user.setUsername("username");
             LoginRequest request = loginRequest();
 
-            when(userService.loadUserByUsernameOrEmail(request.getUsername())).thenReturn(user);
+            when(userService.loadUserByUsernameOrEmail(request.getIdentifier())).thenReturn(user);
             when(authenticationManager.authenticate(any())).thenReturn(authentication);
             when(jwtService.generateToken(user)).thenReturn("token");
 
