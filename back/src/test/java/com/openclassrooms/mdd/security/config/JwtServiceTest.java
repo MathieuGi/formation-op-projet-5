@@ -4,6 +4,7 @@ import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -43,6 +44,7 @@ class JwtServiceTest {
     }
 
     @Test
+    @DisplayName("Generated token should contain the user's username")
     void generatedTokenContainsTheUserUsername() {
         when(userDetails.getUsername()).thenReturn(USERNAME);
         String token = jwtService.generateToken(userDetails);
@@ -51,6 +53,7 @@ class JwtServiceTest {
     }
 
     @Test
+    @DisplayName("Valid token should match only the user it was issued for")
     void validTokenMatchesOnlyTheUserItWasIssuedFor() {
         when(userDetails.getUsername()).thenReturn(USERNAME);
         when(otherUserDetails.getUsername()).thenReturn("another@example.com");
@@ -61,6 +64,7 @@ class JwtServiceTest {
     }
 
     @Test
+    @DisplayName("Expired token should be rejected")
     void expiredTokenIsRejected() {
         String expiredToken = createToken(new Date(System.currentTimeMillis() - 60_000));
 

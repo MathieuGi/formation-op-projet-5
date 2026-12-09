@@ -14,7 +14,8 @@ public class RegisterRequest {
     private String email;
 
     @NotBlank
-    @Size(max = 50, message = "Username shouldn't exceed 50 characters")
+    @Size(min = 4, max = 25, message = "Username should be between 4 and 25 characters")
+    @Pattern(regexp = "^[^@]+$", message = "Username must not contain @")
     private String username;
 
     @NotBlank(message = "Password shouldn't be empty")

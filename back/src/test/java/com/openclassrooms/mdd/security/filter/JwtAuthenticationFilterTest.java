@@ -67,6 +67,7 @@ class JwtAuthenticationFilterTest {
     }
 
     @Test
+    @DisplayName("Request without a token should continue without authenticating")
     void withoutTokenContinuesToNextFilterWithoutAuthenticating() throws Exception {
 
         filter.doFilter(request, response, filterChain);
@@ -77,6 +78,7 @@ class JwtAuthenticationFilterTest {
     }
 
     @Test
+    @DisplayName("Valid token should create authentication in the security context")
     void validTokenCreatesAuthenticationAndStoresItInSecurityContext() throws Exception {
         request.addHeader("Authorization", "Bearer " + createToken(USERNAME, new Date(System.currentTimeMillis() + 60_000), SIGNING_KEY));
 
@@ -98,6 +100,7 @@ class JwtAuthenticationFilterTest {
     }
 
     @Test
+    @DisplayName("Expired token should return unauthorized with a token-expired message")
     void expiredTokenReturnsUnauthorizedWithTokenExpiredMessage() throws Exception {
         request.addHeader("Authorization", "Bearer " + createToken(USERNAME, new Date(System.currentTimeMillis() - 60_000), SIGNING_KEY));
 
@@ -111,6 +114,7 @@ class JwtAuthenticationFilterTest {
     }
 
     @Test
+    @DisplayName("Invalid token should return unauthorized with an invalid-token message")
     void invalidTokenReturnsUnauthorizedWithInvalidTokenMessage() throws Exception {
         SecretKey wrongKey = Keys.hmacShaKeyFor("other-jwt-secret-key-at-least-32-bytes".getBytes());
         request.addHeader("Authorization", "Bearer " + createToken(USERNAME, new Date(System.currentTimeMillis() + 60_000), wrongKey));

@@ -1,6 +1,7 @@
 package com.openclassrooms.mdd.controllers;
 
 import com.openclassrooms.mdd.dto.AuthResponse;
+import com.openclassrooms.mdd.dto.LoginRequest;
 import com.openclassrooms.mdd.dto.RegisterRequest;
 import com.openclassrooms.mdd.security.service.AuthService;
 import jakarta.validation.Valid;
@@ -19,5 +20,10 @@ public class AuthController {
     @PostMapping("/register")
     public AuthResponse register(@Valid @RequestBody RegisterRequest request) {
         return authService.register(request);
+    }
+    
+    @PostMapping("/login")
+    public AuthResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
     }
 }

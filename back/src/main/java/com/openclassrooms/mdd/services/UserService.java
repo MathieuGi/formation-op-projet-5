@@ -6,9 +6,9 @@ import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
@@ -30,6 +30,11 @@ public class UserService implements UserDetailsService {
         );
 
         return userRepository.save(user);
+    }
+
+    public User loadUserByUsernameOrEmail(String identifier) throws UsernameNotFoundException {
+        return userRepository.findByUsernameOrEmail(identifier, identifier)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + identifier));
     }
 
     @Override

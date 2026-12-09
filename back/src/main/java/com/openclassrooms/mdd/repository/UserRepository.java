@@ -13,4 +13,6 @@ public interface UserRepository extends CrudRepository<User, Integer> {
     Boolean existsByUsername(String username);
 
     Optional<User> findByUsername(String username);
+
+    Optional<User> findByUsernameOrEmail(String username, String email);
 }
