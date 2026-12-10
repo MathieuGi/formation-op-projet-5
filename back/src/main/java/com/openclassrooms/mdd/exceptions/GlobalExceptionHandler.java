@@ -2,6 +2,7 @@ package com.openclassrooms.mdd.exceptions;
 
 import com.openclassrooms.mdd.dto.ErrorResponse;
 import jakarta.persistence.EntityExistsException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.web.firewall.RequestRejectedException;
@@ -37,5 +38,23 @@ public class GlobalExceptionHandler {
                 .collect(Collectors.joining(", "));
 
         return new ErrorResponse("VALIDATION_ERROR", details);
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse badRequestHandler(BadRequestException e) {
+        return new ErrorResponse(
+                "BAD_REQUEST",
+                e.getMessage()
+        );
+    }
+    
+    @ExceptionHandler(EntityNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse entityNotFoundException(EntityNotFoundException e) {
+        return new ErrorResponse(
+                "ENTITY_NOT_FOUND",
+                e.getMessage()
+        );
     }
 }
