@@ -1,0 +1,61 @@
+package com.openclassrooms.mdd.services;
+
+
+import com.openclassrooms.mdd.dto.TopicResponse;
+import com.openclassrooms.mdd.exceptions.BadRequestException;
+import com.openclassrooms.mdd.mappers.TopicMapper;
+import com.openclassrooms.mdd.models.Topic;
+import com.openclassrooms.mdd.models.User;
+import com.openclassrooms.mdd.repository.TopicRepository;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class TopicService {
+    private final TopicRepository topicRepository;
+    private final TopicMapper topicMapper;
+    private final UserService userService;
+
+    public List<TopicResponse> findAll() {
+        List<Topic> topics = this.topicRepository.findAll();
+
+        return topicMapper.toDto(topics);
+    }
+
+    @Transactional
+    public void subscribe(int id) {
+        User me = userService.me();
+
+        if (!topicRepository.existsById(id)) {
+            throw new EntityNotFoundException("This topic does not exist");
+        }
+
+        Topic topicReference = topicRepository.getReferenceById(id);
+
+        boolean alreadySubscribed = me.getTopics().stream().anyMatch(userTopic -> userTopic.getId() == id);
+        if (alreadySubscribed) {
+            throw new BadRequestException("You already subscribed to this topic");
+        }
+
+        me.getTopics().add(topicReference);
+    }
+
+    @Transactional
+    public void unsubscribe(int id) {
+        User me = userService.me();
+
+        if (!topicRepository.existsById(id)) {
+            throw new EntityNotFoundException("This topic does not exist");
+        }
+
+        boolean wasSubscribed = me.getTopics().removeIf(topic -> topic.getId() == id);
+        if (!wasSubscribed) {
+            throw new BadRequestException("You are not subscribed to this topic");
+        }
+    }
+}
