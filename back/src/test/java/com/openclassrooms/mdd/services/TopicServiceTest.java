@@ -18,6 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -46,16 +47,17 @@ public class TopicServiceTest {
         @Test
         @DisplayName("FindAll should return mapped Topics")
         void findAll_shouldReturnMappedTopics() {
-            List<Topic> topics = List.of(new Topic(), new Topic());
-            List<TopicResponse> topicsDto = List.of(new TopicResponse(), new TopicResponse());
+            List<Topic> topics = List.of(topic(1));
+            List<TopicResponse> expected = List.of(new TopicResponse());
+            User currentUser = new User();
+            currentUser.setId(3);
 
             when(topicRepository.findAll()).thenReturn(topics);
-            when(topicMapper.toDto(topics)).thenReturn(topicsDto);
+            when(userService.me()).thenReturn(currentUser);
+            when(topicRepository.findSubscribedTopicIdsByUserId(3)).thenReturn(List.of(1));
+            when(topicMapper.toDto(topics, Set.of(1))).thenReturn(expected);
 
-            List<TopicResponse> result = topicService.findAll();
-
-            verify(topicRepository, times(1)).findAll();
-            assertThat(result).hasSize(2);
+            assertThat(topicService.findAll()).isSameAs(expected);
         }
     }
 
