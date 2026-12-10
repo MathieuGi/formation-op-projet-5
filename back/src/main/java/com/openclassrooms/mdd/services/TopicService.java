@@ -12,7 +12,9 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -21,10 +23,13 @@ public class TopicService {
     private final TopicMapper topicMapper;
     private final UserService userService;
 
+    @Transactional
     public List<TopicResponse> findAll() {
         List<Topic> topics = this.topicRepository.findAll();
+        int userId = userService.me().getId();
+        Set<Integer> subscribedTopicIds = new HashSet<>(topicRepository.findSubscribedTopicIdsByUserId(userId));
 
-        return topicMapper.toDto(topics);
+        return topicMapper.toDto(topics, subscribedTopicIds);
     }
 
     @Transactional

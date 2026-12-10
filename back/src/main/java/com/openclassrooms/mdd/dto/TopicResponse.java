@@ -11,4 +11,5 @@ public class TopicResponse {
     private int id;
     private String title;
     private String description;
+    private boolean isSubscribed;
 }

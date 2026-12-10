@@ -37,11 +37,11 @@ public class Topic {
     @Column(nullable = false)
     private String description;
 
-    @OneToMany(mappedBy = "topic")
+    @OneToMany(mappedBy = "topic", fetch = FetchType.LAZY)
     @ToString.Exclude
     private List<Post> posts;
 
-    @ManyToMany(mappedBy = "topics")
+    @ManyToMany(mappedBy = "topics", fetch = FetchType.LAZY)
     @ToString.Exclude
     private List<User> subscribers;
 
