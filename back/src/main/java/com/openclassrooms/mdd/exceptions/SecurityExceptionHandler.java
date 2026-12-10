@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class SecurityExceptionHandler {
     @ExceptionHandler(BadCredentialsException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public ErrorResponse handleBadCredentials(BadCredentialsException e) {
+    public ErrorResponse badCredentialsHandler(BadCredentialsException e) {
         return new ErrorResponse(
                 "INVALID_CREDENTIALS",
                 "Email ou mot de passe incorrect"

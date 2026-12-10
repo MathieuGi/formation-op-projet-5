@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
     @ExceptionHandler(EntityExistsException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
-    public ErrorResponse handleEntityExistsException(EntityExistsException e) {
+    public ErrorResponse entityExistsHandler(EntityExistsException e) {
         return new ErrorResponse(
                 "ENTITY_EXISTS",
                 e.getMessage()
@@ -26,13 +26,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(RequestRejectedException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ResponseEntity<ErrorResponseException> handleRequestRejectedError(RequestRejectedException ex) {
+    public ResponseEntity<ErrorResponseException> requestRejectedHandler(RequestRejectedException ex) {
         return ResponseEntity.badRequest().body(new ErrorResponseException(400, ex.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErrorResponse handleValidation(MethodArgumentNotValidException e) {
+    public ErrorResponse validationHandler(MethodArgumentNotValidException e) {
         String details = e.getBindingResult().getFieldErrors().stream()
                 .map(error -> error.getField() + ": " + error.getDefaultMessage())
                 .collect(Collectors.joining(", "));
@@ -48,13 +48,22 @@ public class GlobalExceptionHandler {
                 e.getMessage()
         );
     }
-    
+
     @ExceptionHandler(EntityNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse entityNotFoundException(EntityNotFoundException e) {
+    public ErrorResponse entityNotFoundHandler(EntityNotFoundException e) {
         return new ErrorResponse(
                 "ENTITY_NOT_FOUND",
                 e.getMessage()
+        );
+    }
+
+    @ExceptionHandler(NumberFormatException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse numberFormatHandler(NumberFormatException e) {
+        return new ErrorResponse(
+                "NOT_A_NUMBER",
+                "It should be a number"
         );
     }
 }
