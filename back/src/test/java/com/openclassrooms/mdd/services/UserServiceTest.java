@@ -4,14 +4,23 @@ import com.openclassrooms.mdd.dto.RegisterRequest;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -19,6 +28,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@Tag("UserServiceTest")
+@DisplayName("User service")
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
 
@@ -28,86 +39,173 @@ class UserServiceTest {
     @InjectMocks
     private UserService userService;
 
-    @Test
-    void save_shouldSaveUserWithEncodedPassword_whenEmailAndUsernameAreAvailable() {
-        RegisterRequest request = registerRequest();
-        User savedUser = new User("test-user", "test@example.com", "encoded-password");
-
-        when(userRepository.existsByEmail(request.getEmail())).thenReturn(false);
-        when(userRepository.existsByUsername(request.getUsername())).thenReturn(false);
-        when(userRepository.save(any(User.class))).thenReturn(savedUser);
-
-        User result = userService.save(request, "encoded-password");
-
-        assertThat(result).isSameAs(savedUser);
-        ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
-        verify(userRepository).save(userCaptor.capture());
-        assertThat(userCaptor.getValue().getUsername()).isEqualTo(request.getUsername());
-        assertThat(userCaptor.getValue().getEmail()).isEqualTo(request.getEmail());
-        assertThat(userCaptor.getValue().getPassword()).isEqualTo("encoded-password");
+    @AfterEach
+    void clearSecurityContext() {
+        SecurityContextHolder.clearContext();
     }
 
-    @Test
-    void save_shouldThrow_whenEmailAlreadyExists() {
-        RegisterRequest request = registerRequest();
-        when(userRepository.existsByEmail(request.getEmail())).thenReturn(true);
+    @Nested
+    @Tag("UserSave")
+    @DisplayName("Test user save")
+    class UserSave {
+        @Test
+        @DisplayName("Save should store the user with the encoded password")
+        void save_shouldSaveUserWithEncodedPassword_whenEmailAndUsernameAreAvailable() {
+            RegisterRequest request = registerRequest();
+            User savedUser = new User("test-user", "test@example.com", "encoded-password");
 
-        assertThatThrownBy(() -> userService.save(request, "encoded-password"))
-                .isInstanceOf(EntityExistsException.class)
-                .hasMessage("This email already exists");
+            when(userRepository.existsByEmail(request.getEmail())).thenReturn(false);
+            when(userRepository.existsByUsername(request.getUsername())).thenReturn(false);
+            when(userRepository.save(any(User.class))).thenReturn(savedUser);
 
-        verify(userRepository, never()).save(any(User.class));
+            User result = userService.save(request, "encoded-password");
+
+            assertThat(result).isSameAs(savedUser);
+            ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
+            verify(userRepository).save(userCaptor.capture());
+            assertThat(userCaptor.getValue().getUsername()).isEqualTo(request.getUsername());
+            assertThat(userCaptor.getValue().getEmail()).isEqualTo(request.getEmail());
+            assertThat(userCaptor.getValue().getPassword()).isEqualTo("encoded-password");
+        }
+
+        @Test
+        @DisplayName("Save should throw when email already exists")
+        void save_shouldThrow_whenEmailAlreadyExists() {
+            RegisterRequest request = registerRequest();
+            when(userRepository.existsByEmail(request.getEmail())).thenReturn(true);
+
+            assertThatThrownBy(() -> userService.save(request, "encoded-password"))
+                    .isInstanceOf(EntityExistsException.class)
+                    .hasMessage("This email already exists");
+
+            verify(userRepository, never()).save(any(User.class));
+        }
+
+        @Test
+        @DisplayName("Save should throw when username already exists")
+        void save_shouldThrow_whenUsernameAlreadyExists() {
+            RegisterRequest request = registerRequest();
+            when(userRepository.existsByEmail(request.getEmail())).thenReturn(false);
+            when(userRepository.existsByUsername(request.getUsername())).thenReturn(true);
+
+            assertThatThrownBy(() -> userService.save(request, "encoded-password"))
+                    .isInstanceOf(EntityExistsException.class)
+                    .hasMessage("This username already exists");
+
+            verify(userRepository, never()).save(any(User.class));
+        }
     }
 
-    @Test
-    void save_shouldThrow_whenUsernameAlreadyExists() {
-        RegisterRequest request = registerRequest();
-        when(userRepository.existsByEmail(request.getEmail())).thenReturn(false);
-        when(userRepository.existsByUsername(request.getUsername())).thenReturn(true);
+    @Nested
+    @Tag("UserLoadByUsernameOrEmail")
+    @DisplayName("Test user load by username or email")
+    class UserLoadByUsernameOrEmail {
+        @Test
+        @DisplayName("Load should return the user when identifier exists")
+        void loadUserByUsernameOrEmail_shouldReturnUser_whenIdentifierExists() {
+            User user = new User("test-user", "test@example.com", "encoded-password");
+            when(userRepository.findByUsernameOrEmail("test-user", "test-user")).thenReturn(Optional.of(user));
 
-        assertThatThrownBy(() -> userService.save(request, "encoded-password"))
-                .isInstanceOf(EntityExistsException.class)
-                .hasMessage("This username already exists");
+            User result = userService.loadUserByUsernameOrEmail("test-user");
 
-        verify(userRepository, never()).save(any(User.class));
+            assertThat(result).isSameAs(user);
+        }
+
+        @Test
+        @DisplayName("Load should throw when identifier does not exist")
+        void loadUserByUsernameOrEmail_shouldThrow_whenIdentifierDoesNotExist() {
+            when(userRepository.findByUsernameOrEmail("missing", "missing")).thenReturn(Optional.empty());
+
+            assertThatThrownBy(() -> userService.loadUserByUsernameOrEmail("missing"))
+                    .isInstanceOf(UsernameNotFoundException.class)
+                    .hasMessage("User not found: missing");
+        }
     }
 
-    @Test
-    void loadUserByUsernameOrEmail_shouldReturnUser_whenIdentifierExists() {
-        User user = new User("test-user", "test@example.com", "encoded-password");
-        when(userRepository.findByUsernameOrEmail("test-user", "test-user")).thenReturn(Optional.of(user));
+    @Nested
+    @Tag("UserLoadByUsername")
+    @DisplayName("Test user load by username")
+    class UserLoadByUsername {
+        @Test
+        @DisplayName("Load should return the user when username exists")
+        void loadUserByUsername_shouldReturnUser_whenUsernameExists() {
+            User user = new User("test-user", "test@example.com", "encoded-password");
+            when(userRepository.findByUsername("test-user")).thenReturn(Optional.of(user));
 
-        User result = userService.loadUserByUsernameOrEmail("test-user");
+            User result = userService.loadUserByUsername("test-user");
 
-        assertThat(result).isSameAs(user);
+            assertThat(result).isSameAs(user);
+        }
+
+        @Test
+        @DisplayName("Load should throw when username does not exist")
+        void loadUserByUsername_shouldThrow_whenUsernameDoesNotExist() {
+            when(userRepository.findByUsername("missing")).thenReturn(Optional.empty());
+
+            assertThatThrownBy(() -> userService.loadUserByUsername("missing"))
+                    .isInstanceOf(UsernameNotFoundException.class)
+                    .hasMessage("User not found: missing");
+        }
     }
 
-    @Test
-    void loadUserByUsernameOrEmail_shouldThrow_whenIdentifierDoesNotExist() {
-        when(userRepository.findByUsernameOrEmail("missing", "missing")).thenReturn(Optional.empty());
+    @Nested
+    @Tag("UserMe")
+    @DisplayName("Test current user lookup")
+    class UserMe {
+        @Test
+        @DisplayName("Me should return the authenticated user")
+        void me_shouldReturnAuthenticatedUser() {
+            Authentication authentication = mock(Authentication.class);
+            User user = new User("test-user", "test@example.com", "encoded-password");
+            when(authentication.getName()).thenReturn("test-user");
+            when(userRepository.findByUsername("test-user")).thenReturn(Optional.of(user));
+            SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        assertThatThrownBy(() -> userService.loadUserByUsernameOrEmail("missing"))
-                .isInstanceOf(UsernameNotFoundException.class)
-                .hasMessage("User not found: missing");
-    }
+            User result = userService.me();
 
-    @Test
-    void loadUserByUsername_shouldReturnUser_whenUsernameExists() {
-        User user = new User("test-user", "test@example.com", "encoded-password");
-        when(userRepository.findByUsername("test-user")).thenReturn(Optional.of(user));
+            assertThat(result).isSameAs(user);
+            verify(userRepository).findByUsername("test-user");
+        }
 
-        User result = userService.loadUserByUsername("test-user");
+        @Test
+        @DisplayName("Me should return null when authentication is missing")
+        void me_shouldReturnNull_whenAuthenticationIsMissing() {
+            SecurityContextHolder.clearContext();
 
-        assertThat(result).isSameAs(user);
-    }
+            User result = userService.me();
 
-    @Test
-    void loadUserByUsername_shouldThrow_whenUsernameDoesNotExist() {
-        when(userRepository.findByUsername("missing")).thenReturn(Optional.empty());
+            assertThat(result).isNull();
+            verifyNoInteractions(userRepository);
+        }
 
-        assertThatThrownBy(() -> userService.loadUserByUsername("missing"))
-                .isInstanceOf(UsernameNotFoundException.class)
-                .hasMessage("User not found: missing");
+        @Test
+        @DisplayName("Me should return null for an anonymous user")
+        void me_shouldReturnNull_whenAuthenticationIsAnonymous() {
+            Authentication authentication = new AnonymousAuthenticationToken(
+                    "test-key",
+                    "anonymousUser",
+                    List.of(new SimpleGrantedAuthority("ROLE_ANONYMOUS"))
+            );
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
+            User result = userService.me();
+
+            assertThat(result).isNull();
+            verifyNoInteractions(userRepository);
+        }
+
+        @Test
+        @DisplayName("Me should throw when authenticated user does not exist")
+        void me_shouldThrow_whenAuthenticatedUserDoesNotExist() {
+            Authentication authentication = mock(Authentication.class);
+            when(authentication.getName()).thenReturn("missing");
+            when(userRepository.findByUsername("missing")).thenReturn(Optional.empty());
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
+            assertThatThrownBy(() -> userService.me())
+                    .isInstanceOf(UsernameNotFoundException.class)
+                    .hasMessage("This user doesn't exist");
+        }
     }
 
     private RegisterRequest registerRequest() {

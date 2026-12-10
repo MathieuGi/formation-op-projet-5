@@ -6,6 +6,9 @@ import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -30,6 +33,17 @@ public class UserService implements UserDetailsService {
         );
 
         return userRepository.save(user);
+    }
+
+    public User me() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || authentication instanceof AnonymousAuthenticationToken) {
+            return null;
+        }
+        String currentUsername = authentication.getName();
+        return userRepository.findByUsername(currentUsername).orElseThrow(
+                () -> new UsernameNotFoundException("This user doesn't exist")
+        );
     }
 
     public User loadUserByUsernameOrEmail(String identifier) throws UsernameNotFoundException {
