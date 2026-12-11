@@ -53,4 +53,12 @@ public class PostService {
     public boolean existById(int id) {
         return this.postRepository.existsById(id);
     }
+
+    public Post getPostReference(int id) {
+        if (!this.postRepository.existsById(id)) {
+            throw new EntityNotFoundException("No post found with id: " + id);
+        }
+
+        return this.postRepository.getReferenceById(id);
+    }
 }

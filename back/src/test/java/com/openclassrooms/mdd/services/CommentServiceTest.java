@@ -1,8 +1,11 @@
 package com.openclassrooms.mdd.services;
 
+import com.openclassrooms.mdd.dto.CommentRequest;
 import com.openclassrooms.mdd.dto.CommentResponse;
 import com.openclassrooms.mdd.mappers.CommentMapper;
 import com.openclassrooms.mdd.models.Comment;
+import com.openclassrooms.mdd.models.Post;
+import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.CommentRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.DisplayName;
@@ -32,6 +35,9 @@ class CommentServiceTest {
 
     @Mock
     private PostService postService;
+
+    @Mock
+    private UserService userService;
 
     @InjectMocks
     private CommentService commentService;
@@ -75,6 +81,47 @@ class CommentServiceTest {
                     .hasMessage("No post found with id: 12");
 
             verifyNoInteractions(commentRepository, commentMapper);
+        }
+    }
+
+    @Nested
+    @Tag("CommentCreation")
+    @DisplayName("Create comments")
+    class CommentCreation {
+        @Test
+        @DisplayName("Create should save a comment with the current user as author")
+        void createComment_shouldSaveCommentWithCurrentUserAsAuthor() {
+            int postId = 12;
+            CommentRequest request = new CommentRequest();
+            request.setContent("comment");
+            Post post = new Post("post", "content");
+            User author = new User("username", "email@test.fr", "encoded-password");
+            Comment comment = new Comment("comment");
+
+            when(postService.getPostReference(postId)).thenReturn(post);
+            when(userService.me()).thenReturn(author);
+            when(commentMapper.toEntity(request, post, author)).thenReturn(comment);
+
+            commentService.createComment(postId, request);
+
+            verify(commentRepository).save(comment);
+        }
+
+        @Test
+        @DisplayName("Create should not save a comment when the post does not exist")
+        void createComment_shouldNotSave_whenPostDoesNotExist() {
+            int postId = 12;
+            CommentRequest request = new CommentRequest();
+            request.setContent("comment");
+
+            when(postService.getPostReference(postId))
+                    .thenThrow(new EntityNotFoundException("No post found with id: 12"));
+
+            assertThatThrownBy(() -> commentService.createComment(postId, request))
+                    .isInstanceOf(EntityNotFoundException.class)
+                    .hasMessage("No post found with id: 12");
+
+            verifyNoInteractions(userService, commentMapper, commentRepository);
         }
     }
 }
