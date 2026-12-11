@@ -43,5 +43,4 @@ public class TopicController {
 
         return ResponseEntity.ok(new MessageResponse("Successfully unsubscribe to this topic"));
     }
-    // TODO: Get all topics on which the user had subscribed
 }
