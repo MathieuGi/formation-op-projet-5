@@ -36,7 +36,9 @@ public class JwtService {
     public boolean isValidToken(String jwt, UserDetails userDetails) {
         final String username = extractUsername(jwt);
 
-        return username.equals(userDetails.getUsername()) && !isExpiredToken(jwt);
+        return username != null
+                && username.equals(userDetails.getUsername())
+                && !isExpiredToken(jwt);
     }
 
     public <T> T extractClaim(java.lang.String token, Function<Claims, T> claimsResolver) {

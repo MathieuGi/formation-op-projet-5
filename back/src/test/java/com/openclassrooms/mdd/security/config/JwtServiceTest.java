@@ -64,6 +64,14 @@ class JwtServiceTest {
     }
 
     @Test
+    @DisplayName("Token without a username should be rejected")
+    void tokenWithoutUsernameIsRejected() {
+        String token = createTokenWithoutSubject(new Date(System.currentTimeMillis() + 60_000));
+
+        assertThat(jwtService.isValidToken(token, userDetails)).isFalse();
+    }
+
+    @Test
     @DisplayName("Expired token should be rejected")
     void expiredTokenIsRejected() {
         String expiredToken = createToken(new Date(System.currentTimeMillis() - 60_000));
@@ -76,6 +84,14 @@ class JwtServiceTest {
         return Jwts.builder()
                 .subject(USERNAME)
                 .issuedAt(new Date(System.currentTimeMillis() - 120_000))
+                .expiration(expiration)
+                .signWith(SIGNING_KEY, Jwts.SIG.HS256)
+                .compact();
+    }
+
+    private String createTokenWithoutSubject(Date expiration) {
+        return Jwts.builder()
+                .issuedAt(new Date())
                 .expiration(expiration)
                 .signWith(SIGNING_KEY, Jwts.SIG.HS256)
                 .compact();

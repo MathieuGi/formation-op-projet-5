@@ -13,10 +13,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import javax.crypto.SecretKey;
@@ -78,6 +80,18 @@ class JwtAuthenticationFilterTest {
     }
 
     @Test
+    @DisplayName("Authorization header without Bearer should continue without authenticating")
+    void withoutBearerSchemeContinuesToNextFilterWithoutAuthenticating() throws Exception {
+        request.addHeader("Authorization", "Basic token");
+
+        filter.doFilter(request, response, filterChain);
+
+        verify(filterChain).doFilter(request, response);
+        verifyNoInteractions(userDetailsService);
+        assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+    }
+
+    @Test
     @DisplayName("Valid token should create authentication in the security context")
     void validTokenCreatesAuthenticationAndStoresItInSecurityContext() throws Exception {
         request.addHeader("Authorization", "Bearer " + createToken(USERNAME, new Date(System.currentTimeMillis() + 60_000), SIGNING_KEY));
@@ -97,6 +111,72 @@ class JwtAuthenticationFilterTest {
                 .isEqualTo(userDetails);
         verify(userDetailsService).loadUserByUsername(USERNAME);
         verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    @DisplayName("Token without a subject should continue without authenticating")
+    void tokenWithoutSubjectContinuesWithoutAuthenticating() throws Exception {
+        request.addHeader("Authorization", "Bearer " + createToken(null,
+                new Date(System.currentTimeMillis() + 60_000), SIGNING_KEY));
+
+        filter.doFilter(request, response, filterChain);
+
+        verifyNoInteractions(userDetailsService);
+        verify(filterChain).doFilter(request, response);
+        assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+    }
+
+    @Test
+    @DisplayName("Existing authentication should not be replaced from the token")
+    void existingAuthenticationIsNotReplaced() throws Exception {
+        request.addHeader("Authorization", "Bearer " + createToken(USERNAME,
+                new Date(System.currentTimeMillis() + 60_000), SIGNING_KEY));
+        Authentication existingAuthentication = new UsernamePasswordAuthenticationToken(
+                "existing-user",
+                null,
+                User.withUsername("existing-user").password("password").authorities("ROLE_USER").build().getAuthorities()
+        );
+        SecurityContextHolder.getContext().setAuthentication(existingAuthentication);
+
+        filter.doFilter(request, response, filterChain);
+
+        assertThat(SecurityContextHolder.getContext().getAuthentication()).isSameAs(existingAuthentication);
+        verifyNoInteractions(userDetailsService);
+        verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    @DisplayName("Token for a different user should continue without authenticating")
+    void tokenForDifferentUserContinuesWithoutAuthenticating() throws Exception {
+        request.addHeader("Authorization", "Bearer " + createToken(USERNAME,
+                new Date(System.currentTimeMillis() + 60_000), SIGNING_KEY));
+        UserDetails otherUser = User.withUsername("another-user")
+                .password("password")
+                .build();
+        when(userDetailsService.loadUserByUsername(USERNAME)).thenReturn(otherUser);
+
+        filter.doFilter(request, response, filterChain);
+
+        assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+        verify(userDetailsService).loadUserByUsername(USERNAME);
+        verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    @DisplayName("Unknown user should return unauthorized with an invalid-token message")
+    void unknownUserReturnsUnauthorized() throws Exception {
+        request.addHeader("Authorization", "Bearer " + createToken(USERNAME,
+                new Date(System.currentTimeMillis() + 60_000), SIGNING_KEY));
+        when(userDetailsService.loadUserByUsername(USERNAME))
+                .thenThrow(new UsernameNotFoundException("User not found"));
+
+        filter.doFilter(request, response, filterChain);
+
+        assertThat(response.getStatus()).isEqualTo(401);
+        assertThat(response.getContentAsString()).contains("Invalid token");
+        assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+        verify(userDetailsService).loadUserByUsername(USERNAME);
+        verifyNoInteractions(filterChain);
     }
 
     @Test
@@ -129,9 +209,12 @@ class JwtAuthenticationFilterTest {
     }
 
     private String createToken(String subject, Date expiration, SecretKey signingKey) {
-        return Jwts.builder()
-                .subject(subject)
-                .issuedAt(new Date())
+        var builder = Jwts.builder();
+        if (subject != null) {
+            builder.subject(subject);
+        }
+
+        return builder.issuedAt(new Date())
                 .expiration(expiration)
                 .signWith(signingKey, Jwts.SIG.HS256)
                 .compact();
