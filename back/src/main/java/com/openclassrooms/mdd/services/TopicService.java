@@ -1,7 +1,7 @@
 package com.openclassrooms.mdd.services;
 
 
-import com.openclassrooms.mdd.dto.TopicResponse;
+import com.openclassrooms.mdd.dto.responses.TopicResponse;
 import com.openclassrooms.mdd.exceptions.BadRequestException;
 import com.openclassrooms.mdd.mappers.TopicMapper;
 import com.openclassrooms.mdd.models.Topic;

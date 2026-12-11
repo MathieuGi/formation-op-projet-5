@@ -1,8 +1,8 @@
 package com.openclassrooms.mdd.security.service;
 
-import com.openclassrooms.mdd.dto.AuthResponse;
-import com.openclassrooms.mdd.dto.LoginRequest;
-import com.openclassrooms.mdd.dto.RegisterRequest;
+import com.openclassrooms.mdd.dto.requests.LoginRequest;
+import com.openclassrooms.mdd.dto.requests.RegisterRequest;
+import com.openclassrooms.mdd.dto.responses.AuthResponse;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.security.config.JwtService;
 import com.openclassrooms.mdd.services.UserService;

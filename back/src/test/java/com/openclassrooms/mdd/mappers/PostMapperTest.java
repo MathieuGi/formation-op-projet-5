@@ -1,7 +1,7 @@
 package com.openclassrooms.mdd.mappers;
 
-import com.openclassrooms.mdd.dto.PostRequest;
-import com.openclassrooms.mdd.dto.PostResponse;
+import com.openclassrooms.mdd.dto.requests.PostRequest;
+import com.openclassrooms.mdd.dto.responses.PostResponse;
 import com.openclassrooms.mdd.models.Post;
 import com.openclassrooms.mdd.models.Topic;
 import com.openclassrooms.mdd.models.User;

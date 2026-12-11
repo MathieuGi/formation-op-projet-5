@@ -1,7 +1,7 @@
 package com.openclassrooms.mdd.controllers;
 
 import com.openclassrooms.mdd.AbstractIntegrationTest;
-import com.openclassrooms.mdd.dto.PostRequest;
+import com.openclassrooms.mdd.dto.requests.PostRequest;
 import com.openclassrooms.mdd.models.Post;
 import com.openclassrooms.mdd.models.Topic;
 import com.openclassrooms.mdd.models.User;
@@ -9,11 +9,7 @@ import com.openclassrooms.mdd.repository.PostRepository;
 import com.openclassrooms.mdd.repository.TopicRepository;
 import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityManager;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.test.context.support.WithMockUser;
 

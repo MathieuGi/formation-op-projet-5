@@ -1,6 +1,6 @@
 package com.openclassrooms.mdd.exceptions;
 
-import com.openclassrooms.mdd.dto.ErrorResponse;
+import com.openclassrooms.mdd.dto.responses.ErrorResponse;
 import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;

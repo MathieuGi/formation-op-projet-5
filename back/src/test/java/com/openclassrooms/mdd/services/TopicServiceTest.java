@@ -1,6 +1,6 @@
 package com.openclassrooms.mdd.services;
 
-import com.openclassrooms.mdd.dto.TopicResponse;
+import com.openclassrooms.mdd.dto.responses.TopicResponse;
 import com.openclassrooms.mdd.exceptions.BadRequestException;
 import com.openclassrooms.mdd.mappers.TopicMapper;
 import com.openclassrooms.mdd.models.Topic;
@@ -22,7 +22,8 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @Tag("TopicServiceTest")
 @DisplayName("Topic service")

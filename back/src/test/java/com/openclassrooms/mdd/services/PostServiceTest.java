@@ -1,7 +1,7 @@
 package com.openclassrooms.mdd.services;
 
-import com.openclassrooms.mdd.dto.PostRequest;
-import com.openclassrooms.mdd.dto.PostResponse;
+import com.openclassrooms.mdd.dto.requests.PostRequest;
+import com.openclassrooms.mdd.dto.responses.PostResponse;
 import com.openclassrooms.mdd.mappers.PostMapper;
 import com.openclassrooms.mdd.models.Post;
 import com.openclassrooms.mdd.models.Topic;
@@ -22,7 +22,8 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @Tag("PostServiceTest")
 @DisplayName("Post service")

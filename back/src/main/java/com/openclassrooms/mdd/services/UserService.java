@@ -1,6 +1,6 @@
 package com.openclassrooms.mdd.services;
 
-import com.openclassrooms.mdd.dto.RegisterRequest;
+import com.openclassrooms.mdd.dto.requests.RegisterRequest;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;

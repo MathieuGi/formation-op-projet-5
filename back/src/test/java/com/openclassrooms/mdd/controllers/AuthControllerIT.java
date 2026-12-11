@@ -1,8 +1,8 @@
 package com.openclassrooms.mdd.controllers;
 
 import com.openclassrooms.mdd.AbstractIntegrationTest;
-import com.openclassrooms.mdd.dto.LoginRequest;
-import com.openclassrooms.mdd.dto.RegisterRequest;
+import com.openclassrooms.mdd.dto.requests.LoginRequest;
+import com.openclassrooms.mdd.dto.requests.RegisterRequest;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.UserRepository;
 import org.junit.jupiter.api.DisplayName;

@@ -1,7 +1,7 @@
 package com.openclassrooms.mdd.controllers;
 
 import com.openclassrooms.mdd.AbstractIntegrationTest;
-import com.openclassrooms.mdd.dto.CommentRequest;
+import com.openclassrooms.mdd.dto.requests.CommentRequest;
 import com.openclassrooms.mdd.models.Comment;
 import com.openclassrooms.mdd.models.Post;
 import com.openclassrooms.mdd.models.Topic;

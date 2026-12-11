@@ -1,7 +1,7 @@
 package com.openclassrooms.mdd.services;
 
-import com.openclassrooms.mdd.dto.CommentRequest;
-import com.openclassrooms.mdd.dto.CommentResponse;
+import com.openclassrooms.mdd.dto.requests.CommentRequest;
+import com.openclassrooms.mdd.dto.responses.CommentResponse;
 import com.openclassrooms.mdd.mappers.CommentMapper;
 import com.openclassrooms.mdd.models.Comment;
 import com.openclassrooms.mdd.models.Post;

@@ -1,4 +1,4 @@
-package com.openclassrooms.mdd.dto;
+package com.openclassrooms.mdd.dto.requests;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

@@ -1,6 +1,6 @@
 package com.openclassrooms.mdd.exceptions;
 
-import com.openclassrooms.mdd.dto.ErrorResponse;
+import com.openclassrooms.mdd.dto.responses.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ExceptionHandler;

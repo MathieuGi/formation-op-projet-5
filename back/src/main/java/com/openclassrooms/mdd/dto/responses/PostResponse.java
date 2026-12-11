@@ -1,4 +1,4 @@
-package com.openclassrooms.mdd.dto;
+package com.openclassrooms.mdd.dto.responses;
 
 import lombok.Data;
 

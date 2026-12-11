@@ -1,7 +1,7 @@
 package com.openclassrooms.mdd.controllers;
 
-import com.openclassrooms.mdd.dto.MessageResponse;
-import com.openclassrooms.mdd.dto.TopicResponse;
+import com.openclassrooms.mdd.dto.responses.MessageResponse;
+import com.openclassrooms.mdd.dto.responses.TopicResponse;
 import com.openclassrooms.mdd.services.TopicService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

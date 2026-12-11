@@ -1,6 +1,6 @@
 package com.openclassrooms.mdd.exceptions;
 
-import com.openclassrooms.mdd.dto.ErrorResponse;
+import com.openclassrooms.mdd.dto.responses.ErrorResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.BadCredentialsException;
 

@@ -1,8 +1,8 @@
 package com.openclassrooms.mdd.controllers;
 
-import com.openclassrooms.mdd.dto.MessageResponse;
-import com.openclassrooms.mdd.dto.PostRequest;
-import com.openclassrooms.mdd.dto.PostResponse;
+import com.openclassrooms.mdd.dto.requests.PostRequest;
+import com.openclassrooms.mdd.dto.responses.MessageResponse;
+import com.openclassrooms.mdd.dto.responses.PostResponse;
 import com.openclassrooms.mdd.services.PostService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
