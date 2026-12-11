@@ -49,4 +49,8 @@ public class PostService {
         Post post = this.postMapper.toEntity(postRequest, topicReference, author);
         this.postRepository.save(post);
     }
+
+    public boolean existById(int id) {
+        return this.postRepository.existsById(id);
+    }
 }

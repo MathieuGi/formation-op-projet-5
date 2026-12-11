@@ -29,7 +29,7 @@ public class PostController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PostResponse> findPostById(@PathVariable int id) {
+    public ResponseEntity<PostResponse> findPostById(@PathVariable Integer id) {
         return ResponseEntity.ok(postService.findPostById(id));
     }
 
