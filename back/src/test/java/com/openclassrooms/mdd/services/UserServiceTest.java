@@ -1,14 +1,11 @@
 package com.openclassrooms.mdd.services;
 
-import com.openclassrooms.mdd.dto.RegisterRequest;
+import com.openclassrooms.mdd.dto.requests.RegisterRequest;
+import com.openclassrooms.mdd.dto.requests.UserRequest;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
@@ -19,6 +16,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +33,9 @@ class UserServiceTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
 
     @InjectMocks
     private UserService userService;
@@ -205,6 +206,78 @@ class UserServiceTest {
             assertThatThrownBy(() -> userService.me())
                     .isInstanceOf(UsernameNotFoundException.class)
                     .hasMessage("This user doesn't exist");
+        }
+    }
+
+    @Nested
+    @Tag("UserUpdate")
+    @DisplayName("Update current user")
+    class UserUpdate {
+        @Test
+        @DisplayName("Update should encode the password and save the current user")
+        void updateMe_shouldSaveUpdatedUser() {
+            User user = new User("test-user", "test@example.com", "old-password");
+            user.setId(7);
+            UserRequest request = new UserRequest("new-user", "new@test.fr", "Password1!");
+            Authentication authentication = mock(Authentication.class);
+            when(authentication.getName()).thenReturn("test-user");
+            when(userRepository.findByUsername("test-user")).thenReturn(Optional.of(user));
+            when(userRepository.existsByEmailAndIdNot("new@test.fr", 7)).thenReturn(false);
+            when(userRepository.existsByUsernameAndIdNot("new-user", 7)).thenReturn(false);
+            when(passwordEncoder.encode("Password1!")).thenReturn("encoded-password");
+            when(userRepository.save(user)).thenReturn(user);
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
+            User result = userService.updateMe(request);
+
+            assertThat(result).isSameAs(user);
+            assertThat(user.getUsername()).isEqualTo("new-user");
+            assertThat(user.getEmail()).isEqualTo("new@test.fr");
+            assertThat(user.getPassword()).isEqualTo("encoded-password");
+            verify(passwordEncoder).encode("Password1!");
+            verify(userRepository).save(user);
+        }
+
+        @Test
+        @DisplayName("Update should keep the existing password when the request password is blank")
+        void updateMe_shouldKeepPassword_whenPasswordIsBlank() {
+            User user = new User("test-user", "test@example.com", "encoded-current-password");
+            user.setId(7);
+            UserRequest request = new UserRequest("new-user", "new@test.fr", "  ");
+            Authentication authentication = mock(Authentication.class);
+            when(authentication.getName()).thenReturn("test-user");
+            when(userRepository.findByUsername("test-user")).thenReturn(Optional.of(user));
+            when(userRepository.existsByEmailAndIdNot("new@test.fr", 7)).thenReturn(false);
+            when(userRepository.existsByUsernameAndIdNot("new-user", 7)).thenReturn(false);
+            when(userRepository.save(user)).thenReturn(user);
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
+            User result = userService.updateMe(request);
+
+            assertThat(user.getUsername()).isEqualTo("new-user");
+            assertThat(user.getEmail()).isEqualTo("new@test.fr");
+            assertThat(result.getPassword()).isEqualTo("encoded-current-password");
+            verifyNoInteractions(passwordEncoder);
+        }
+
+        @Test
+        @DisplayName("Update should throw when the email belongs to another user")
+        void updateMe_shouldThrow_whenEmailAlreadyExists() {
+            User user = new User("test-user", "test@example.com", "old-password");
+            user.setId(7);
+            UserRequest request = new UserRequest("test-user", "other@test.fr", "Password1!");
+            Authentication authentication = mock(Authentication.class);
+            when(authentication.getName()).thenReturn("test-user");
+            when(userRepository.findByUsername("test-user")).thenReturn(Optional.of(user));
+            when(userRepository.existsByEmailAndIdNot("other@test.fr", 7)).thenReturn(true);
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
+            assertThatThrownBy(() -> userService.updateMe(request))
+                    .isInstanceOf(EntityExistsException.class)
+                    .hasMessage("This email already exists");
+
+            verifyNoInteractions(passwordEncoder);
+            verify(userRepository, never()).save(any(User.class));
         }
     }
 

@@ -2,8 +2,10 @@ package com.openclassrooms.mdd.controllers;
 
 import com.openclassrooms.mdd.AbstractIntegrationTest;
 import com.openclassrooms.mdd.dto.requests.UserRequest;
+import com.openclassrooms.mdd.dto.responses.AuthResponse;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.UserRepository;
+import com.openclassrooms.mdd.security.config.JwtService;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -13,6 +15,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.web.servlet.MvcResult;
+import tools.jackson.databind.ObjectMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -30,6 +34,12 @@ class UserControllerIT extends AbstractIntegrationTest {
 
     @Autowired
     private EntityManager entityManager;
+
+    @Autowired
+    private JwtService jwtService;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     private User currentUser;
 
@@ -49,10 +59,16 @@ class UserControllerIT extends AbstractIntegrationTest {
         void updateMe_shouldPersistUpdatedUser() throws Exception {
             UserRequest request = new UserRequest("new-user", "new@test.fr", "NewPassword1!");
 
-            putJson("/api/user", request)
+            MvcResult result = putJson("/api/user", request)
                     .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.username").value("new-user"))
-                    .andExpect(jsonPath("$.email").value("new@test.fr"));
+                    .andExpect(jsonPath("$.token").isNotEmpty())
+                    .andReturn();
+
+            AuthResponse response = objectMapper.readValue(
+                    result.getResponse().getContentAsString(),
+                    AuthResponse.class
+            );
+            assertThat(jwtService.extractUsername(response.token())).isEqualTo("new-user");
 
             entityManager.flush();
             entityManager.clear();
@@ -69,7 +85,8 @@ class UserControllerIT extends AbstractIntegrationTest {
             UserRequest request = new UserRequest("new-user", "new@test.fr", " ");
 
             putJson("/api/user", request)
-                    .andExpect(status().isOk());
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.token").isNotEmpty());
 
             entityManager.flush();
             entityManager.clear();

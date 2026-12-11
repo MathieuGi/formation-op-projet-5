@@ -1,6 +1,7 @@
 package com.openclassrooms.mdd.services;
 
 import com.openclassrooms.mdd.dto.requests.RegisterRequest;
+import com.openclassrooms.mdd.dto.requests.UserRequest;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;
@@ -11,12 +12,15 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 @Service
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService {
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public User save(RegisterRequest registerRequest, String encodedPassword) {
@@ -31,6 +35,29 @@ public class UserService implements UserDetailsService {
                 registerRequest.getEmail(),
                 encodedPassword
         );
+
+        return userRepository.save(user);
+    }
+
+    @Transactional
+    public User updateMe(UserRequest request) {
+        User user = me();
+
+        if (!user.getEmail().equals(request.getEmail())
+                && userRepository.existsByEmailAndIdNot(request.getEmail(), user.getId())) {
+            throw new EntityExistsException("This email already exists");
+        }
+        if (!user.getUsername().equals(request.getUsername())
+                && userRepository.existsByUsernameAndIdNot(request.getUsername(), user.getId())) {
+            throw new EntityExistsException("This username already exists");
+        }
+
+        user.setUsername(request.getUsername());
+        user.setEmail(request.getEmail());
+
+        if (StringUtils.hasText(request.getPassword())) {
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
 
         return userRepository.save(user);
     }
