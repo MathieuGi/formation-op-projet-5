@@ -32,6 +32,16 @@ public class TopicService {
         return topicMapper.toDto(topics, subscribedTopicIds);
     }
 
+    public List<TopicResponse> findAllSubscribed() {
+        User me = userService.me();
+        List<Topic> subscribedTopics = topicRepository.findAllBySubscribers_Id(me.getId());
+
+        List<TopicResponse> response = topicMapper.toDto(subscribedTopics);
+
+        response.forEach(topic -> topic.setSubscribed(true));
+        return response;
+    }
+
     @Transactional
     public void subscribe(int id) {
         User me = userService.me();
@@ -63,4 +73,5 @@ public class TopicService {
             throw new BadRequestException("You are not subscribed to this topic");
         }
     }
+
 }

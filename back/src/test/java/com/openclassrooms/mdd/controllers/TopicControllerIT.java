@@ -38,8 +38,8 @@ public class TopicControllerIT extends AbstractIntegrationTest {
     }
 
     @Nested
-    @Tag("TopicSubscription")
-    @DisplayName("Topic subscription")
+    @Tag("TopicFind")
+    @DisplayName("Topic find")
     class TopicFind {
         @Test
         @DisplayName("Find all should return all topics")
@@ -61,6 +61,29 @@ public class TopicControllerIT extends AbstractIntegrationTest {
         void findAll_shouldReturnUnauthorized_whenUnauthenticated() throws Exception {
             getJson("/api/topics")
                     .andExpect(status().isUnauthorized());
+        }
+
+        @Test
+        @DisplayName("Find subscribed should return only the current user's topics")
+        void findAllSubscribed_shouldReturnCurrentUserTopics() throws Exception {
+            Topic subscribedTopic = saveTopic("Subscribed topic");
+            saveTopic("Other topic");
+            userRepository.findByUsername("username").orElseThrow().getTopics().add(subscribedTopic);
+            entityManager.flush();
+
+            getJson("/api/topics/subscribed")
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.length()").value(1))
+                    .andExpect(jsonPath("$[0].title").value("Subscribed topic"))
+                    .andExpect(jsonPath("$[0].subscribed").value(true));
+        }
+
+        @Test
+        @DisplayName("Find subscribed should return an empty list when the user has no subscriptions")
+        void findAllSubscribed_shouldReturnEmptyList_whenNoSubscriptions() throws Exception {
+            getJson("/api/topics/subscribed")
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.length()").value(0));
         }
 
     }

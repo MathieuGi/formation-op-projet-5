@@ -59,6 +59,37 @@ public class TopicServiceTest {
 
             assertThat(topicService.findAll()).isSameAs(expected);
         }
+
+        @Test
+        @DisplayName("FindAllSubscribed should return subscribed topics marked as subscribed")
+        void findAllSubscribed_shouldReturnSubscribedTopicsMarkedAsSubscribed() {
+            User currentUser = new User();
+            currentUser.setId(3);
+            List<Topic> topics = List.of(topic(1));
+            TopicResponse response = new TopicResponse();
+
+            when(userService.me()).thenReturn(currentUser);
+            when(topicRepository.findAllBySubscribers_Id(3)).thenReturn(topics);
+            when(topicMapper.toDto(topics)).thenReturn(List.of(response));
+
+            List<TopicResponse> result = topicService.findAllSubscribed();
+
+            assertThat(result).containsExactly(response);
+            assertThat(response.isSubscribed()).isTrue();
+        }
+
+        @Test
+        @DisplayName("FindAllSubscribed should return an empty list when there are no subscriptions")
+        void findAllSubscribed_shouldReturnEmptyList_whenNoSubscriptions() {
+            User currentUser = new User();
+            currentUser.setId(3);
+
+            when(userService.me()).thenReturn(currentUser);
+            when(topicRepository.findAllBySubscribers_Id(3)).thenReturn(List.of());
+            when(topicMapper.toDto(List.of())).thenReturn(List.of());
+
+            assertThat(topicService.findAllSubscribed()).isEmpty();
+        }
     }
 
     @Nested

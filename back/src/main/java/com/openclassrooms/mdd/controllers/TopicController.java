@@ -21,6 +21,11 @@ public class TopicController {
         return ResponseEntity.ok(this.topicService.findAll());
     }
 
+    @GetMapping("/subscribed")
+    ResponseEntity<List<TopicResponse>> findAllSubscribed() {
+        return ResponseEntity.ok(this.topicService.findAllSubscribed());
+    }
+
     @PostMapping("{id}/subscribe")
     ResponseEntity<?> subscribe(@PathVariable("id") String id) {
         int topicId = Integer.parseInt(id);
@@ -38,4 +43,5 @@ public class TopicController {
 
         return ResponseEntity.ok(new MessageResponse("Successfully unsubscribe to this topic"));
     }
+    // TODO: Get all topics on which the user had subscribed
 }
