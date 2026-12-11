@@ -1,12 +1,13 @@
 package com.openclassrooms.mdd.controllers;
 
+import com.openclassrooms.mdd.dto.MessageResponse;
+import com.openclassrooms.mdd.dto.PostRequest;
 import com.openclassrooms.mdd.dto.PostResponse;
 import com.openclassrooms.mdd.services.PostService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -17,13 +18,24 @@ public class PostController {
     private final PostService postService;
 
     @GetMapping("")
-    ResponseEntity<List<PostResponse>> findAll() {
+    public ResponseEntity<List<PostResponse>> findAll() {
         return ResponseEntity.ok(postService.findAll());
     }
 
 
     @GetMapping("/feed")
-    ResponseEntity<List<PostResponse>> findFeed() {
+    public ResponseEntity<List<PostResponse>> findFeed() {
         return ResponseEntity.ok(postService.findFeed());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PostResponse> findPostById(@PathVariable int id) {
+        return ResponseEntity.ok(postService.findPostById(id));
+    }
+
+    @PostMapping("")
+    public ResponseEntity<MessageResponse> createPost(@Valid @RequestBody PostRequest postRequest) {
+        this.postService.savePost(postRequest);
+        return ResponseEntity.ok(new MessageResponse("Post created"));
     }
 }

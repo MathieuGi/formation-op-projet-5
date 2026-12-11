@@ -17,7 +17,7 @@ public class TopicController {
     private final TopicService topicService;
 
     @GetMapping("")
-    ResponseEntity<List<TopicResponse>> findAll() {
+    public ResponseEntity<List<TopicResponse>> findAll() {
         return ResponseEntity.ok(this.topicService.findAll());
     }
 
@@ -27,7 +27,7 @@ public class TopicController {
     }
 
     @PostMapping("{id}/subscribe")
-    ResponseEntity<?> subscribe(@PathVariable("id") String id) {
+    public ResponseEntity<MessageResponse> subscribe(@PathVariable("id") String id) {
         int topicId = Integer.parseInt(id);
 
         topicService.subscribe(topicId);
@@ -36,7 +36,7 @@ public class TopicController {
     }
 
     @DeleteMapping("{id}/subscribe")
-    ResponseEntity<?> unsubscribe(@PathVariable("id") String id) {
+    public ResponseEntity<MessageResponse> unsubscribe(@PathVariable("id") String id) {
         int topicId = Integer.parseInt(id);
 
         topicService.unsubscribe(topicId);

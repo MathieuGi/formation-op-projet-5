@@ -1,10 +1,14 @@
 package com.openclassrooms.mdd.services;
 
+import com.openclassrooms.mdd.dto.PostRequest;
 import com.openclassrooms.mdd.dto.PostResponse;
 import com.openclassrooms.mdd.mappers.PostMapper;
 import com.openclassrooms.mdd.models.Post;
+import com.openclassrooms.mdd.models.Topic;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.PostRepository;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,17 +20,33 @@ public class PostService {
     private final PostRepository postRepository;
     private final PostMapper postMapper;
     private final UserService userService;
+    private final TopicService topicService;
 
     public List<PostResponse> findAll() {
         List<Post> posts = this.postRepository.findAll();
-        
-        return postMapper.toDto(posts);
+
+        return this.postMapper.toDto(posts);
     }
 
     public List<PostResponse> findFeed() {
-        User me = userService.me();
+        User me = this.userService.me();
         List<Post> posts = this.postRepository.findAllByTopic_subscribers_IdOrderByCreatedAtDesc(me.getId());
 
-        return postMapper.toDto(posts);
+        return this.postMapper.toDto(posts);
+    }
+
+    public PostResponse findPostById(int id) {
+        Post post = this.postRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("This post does not exist"));
+        return this.postMapper.toDto(post);
+    }
+
+    @Transactional
+    public void savePost(PostRequest postRequest) {
+        Topic topicReference = this.topicService.getTopicReference(postRequest.getTopic_id());
+        User author = this.userService.me();
+
+        Post post = this.postMapper.toEntity(postRequest, topicReference, author);
+        this.postRepository.save(post);
     }
 }

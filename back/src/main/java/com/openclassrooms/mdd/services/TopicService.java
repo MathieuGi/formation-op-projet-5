@@ -42,6 +42,14 @@ public class TopicService {
         return response;
     }
 
+    public Topic getTopicReference(int id) {
+        if (!this.topicRepository.existsById(id)) {
+            throw new EntityNotFoundException("This topic does not exist");
+        }
+
+        return this.topicRepository.getReferenceById(id);
+    }
+
     @Transactional
     public void subscribe(int id) {
         User me = userService.me();

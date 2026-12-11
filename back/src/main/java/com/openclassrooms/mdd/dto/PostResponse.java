@@ -9,7 +9,7 @@ public class PostResponse {
     private int id;
     private String title;
     private String content;
-    private String author;
-    private int topic_id;
+    private String author_name;
+    private String topic_title;
     private LocalDateTime created_at;
 }
