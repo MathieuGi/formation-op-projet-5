@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { form, required } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { LoginRequest } from '@core/models/requests/login-request.interface';
+import { AuthResponse } from '@core/models/responses/auth-response.interface';
 import { Auth } from '@core/services/auth';
 import { FormInput } from '@shared/components/form-input/form-input';
 import { take } from 'rxjs';
@@ -33,7 +34,7 @@ export class Login {
       .login(this.LoginModel())
       .pipe(takeUntilDestroyed(this.destroyRef), take(1))
       .subscribe({
-        next: (response) => {
+        next: (response: AuthResponse) => {
           this.error.set('');
           this.router.navigate(['/posts']); // Navigate to the dashboard or any other page after successful login
         },

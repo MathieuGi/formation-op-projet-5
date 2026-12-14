@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, Service } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { LoginRequest } from '@core/models/requests/login-request.interface';
 import { RegisterRequest } from '@core/models/requests/register-request.interface';
 import { AuthResponse } from '@core/models/responses/auth-response.interface';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Service()
 export class Auth {
