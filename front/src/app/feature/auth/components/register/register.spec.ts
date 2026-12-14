@@ -1,19 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Auth } from '@core/services/auth';
+import { Session } from '@core/services/session';
 import { of, throwError } from 'rxjs';
 import { Register } from './register';
+import { Router } from '@angular/router';
 
 describe('Register', () => {
   let component: Register;
   let fixture: ComponentFixture<Register>;
   const authMock = { register: vi.fn() };
+  const sessionMock = { login: vi.fn() };
+  const routerMock = { navigate: vi.fn() };
 
   beforeEach(async () => {
     authMock.register.mockReturnValue(of({ token: 'token' }));
 
     await TestBed.configureTestingModule({
       imports: [Register],
-      providers: [{ provide: Auth, useValue: authMock }],
+      providers: [
+        { provide: Auth, useValue: authMock },
+        { provide: Session, useValue: sessionMock },
+        { provide: Router, useValue: routerMock },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Register);
@@ -43,6 +51,8 @@ describe('Register', () => {
 
     expect(event.preventDefault).toHaveBeenCalled();
     expect(authMock.register).toHaveBeenCalledWith(request);
+    expect(sessionMock.login).toHaveBeenCalledWith('token');
+    expect(routerMock.navigate).toHaveBeenCalledWith(['/posts']);
   });
 
   it('shows the server message when the account already exists', () => {

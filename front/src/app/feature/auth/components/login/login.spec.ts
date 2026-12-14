@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Auth } from '@core/services/auth';
+import { Session } from '@core/services/session';
 import { of, throwError } from 'rxjs';
 import { Login } from './login';
 
@@ -8,6 +9,7 @@ describe('Login', () => {
   let component: Login;
   let fixture: ComponentFixture<Login>;
   const authMock = { login: vi.fn() };
+  const sessionMock = { login: vi.fn() };
   const routerMock = { navigate: vi.fn() };
 
   beforeEach(async () => {
@@ -17,6 +19,7 @@ describe('Login', () => {
       imports: [Login],
       providers: [
         { provide: Auth, useValue: authMock },
+        { provide: Session, useValue: sessionMock },
         { provide: Router, useValue: routerMock },
       ],
     }).compileComponents();
@@ -44,10 +47,12 @@ describe('Login', () => {
 
     expect(event.preventDefault).toHaveBeenCalled();
     expect(authMock.login).toHaveBeenCalledWith(request);
+    expect(sessionMock.login).toHaveBeenCalledWith('token');
     expect(routerMock.navigate).toHaveBeenCalledWith(['/posts']);
   });
 
   it('shows the server message for invalid credentials', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     authMock.login.mockReturnValue(
       throwError(() => ({
         error: { code: 'INVALID_CREDENTIALS', message: 'Invalid credentials' },
