@@ -3,8 +3,8 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   imports: [RouterLink],
-  selector: 'app-home',
-  styleUrl: './home.scss',
-  templateUrl: './home.html',
+  selector: 'app-landing',
+  styleUrl: './landing.scss',
+  templateUrl: './landing.html',
 })
-export class Home {}
+export class Landing {}
