@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { LoginRequest } from '@core/models/requests/login-request.interface';
 import { AuthResponse } from '@core/models/responses/auth-response.interface';
 import { Auth } from '@core/services/auth';
+import { Session } from '@core/services/session';
 import { FormInput } from '@shared/components/form-input/form-input';
 import { take } from 'rxjs';
 
@@ -16,6 +17,7 @@ import { take } from 'rxjs';
 })
 export class Login {
   private authService = inject(Auth);
+  private sessionService = inject(Session);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
   error = signal<string>('');
@@ -36,7 +38,8 @@ export class Login {
       .subscribe({
         next: (response: AuthResponse) => {
           this.error.set('');
-          this.router.navigate(['/posts']); // Navigate to the dashboard or any other page after successful login
+          this.sessionService.login(response.token);
+          this.router.navigate(['/posts']);
         },
         error: (error) => {
           console.error('Login failed:', error);

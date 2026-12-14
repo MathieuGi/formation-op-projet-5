@@ -5,6 +5,8 @@ import { RegisterRequest } from '@core/models/requests/register-request.interfac
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { take } from 'rxjs';
 import { FormInput } from '@shared/components/form-input/form-input';
+import { Session } from '@core/services/session';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [FormInput],
@@ -13,8 +15,11 @@ import { FormInput } from '@shared/components/form-input/form-input';
   templateUrl: './register.html',
 })
 export class Register {
-  authService: Auth = inject(Auth);
+  private authService: Auth = inject(Auth);
+  private sessionService = inject(Session);
+  private router = inject(Router);
   private destroyRef = inject(DestroyRef);
+
   error = signal<string>('');
 
   registerModel = signal<RegisterRequest>({
@@ -45,7 +50,9 @@ export class Register {
       .pipe(takeUntilDestroyed(this.destroyRef), take(1))
       .subscribe({
         next: (response) => {
-          console.log('Registration successful:', response);
+          this.error.set('');
+          this.sessionService.login(response.token);
+          this.router.navigate(['/posts']);
         },
         error: (error) => {
           console.error('Registration failed:', error);
