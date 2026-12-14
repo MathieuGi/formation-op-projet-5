@@ -1,0 +1,51 @@
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { form, required } from '@angular/forms/signals';
+import { Router } from '@angular/router';
+import { LoginRequest } from '@core/models/requests/login-request.interface';
+import { Auth } from '@core/services/auth';
+import { FormInput } from '@shared/components/form-input/form-input';
+import { take } from 'rxjs';
+
+@Component({
+  imports: [FormInput],
+  selector: 'app-login',
+  styleUrl: './login.scss',
+  templateUrl: './login.html',
+})
+export class Login {
+  private authService = inject(Auth);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
+  error = signal<string>('');
+
+  LoginModel = signal<LoginRequest>({ identifier: '', password: '' });
+
+  loginForm = form(this.LoginModel, (schemaPath) => {
+    required(schemaPath.identifier, { message: 'Identifier is required' });
+    required(schemaPath.password, { message: 'Password is required' });
+  });
+
+  submit(event: Event) {
+    event.preventDefault();
+
+    this.authService
+      .login(this.LoginModel())
+      .pipe(takeUntilDestroyed(this.destroyRef), take(1))
+      .subscribe({
+        next: (response) => {
+          this.error.set('');
+          this.router.navigate(['/posts']); // Navigate to the dashboard or any other page after successful login
+        },
+        error: (error) => {
+          console.error('Login failed:', error);
+
+          this.error.set('An error occurred during login.');
+
+          if (error.error.code === 'INVALID_CREDENTIALS') {
+            this.error.set(error.error.message);
+          }
+        },
+      });
+  }
+}

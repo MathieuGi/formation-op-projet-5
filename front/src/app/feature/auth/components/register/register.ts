@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { email, form, minLength, pattern, required } from '@angular/forms/signals';
-import { AuthService } from '@core/services/authService';
-import { RegisterRequest } from '@core/models/register-request.interface';
+import { Auth } from '@core/services/auth';
+import { RegisterRequest } from '@core/models/requests/register-request.interface';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { take } from 'rxjs';
 import { FormInput } from '@shared/components/form-input/form-input';
@@ -13,7 +13,7 @@ import { FormInput } from '@shared/components/form-input/form-input';
   templateUrl: './register.html',
 })
 export class Register {
-  authService: AuthService = inject(AuthService);
+  authService: Auth = inject(Auth);
   private destroyRef = inject(DestroyRef);
   error = signal<string>('');
 
