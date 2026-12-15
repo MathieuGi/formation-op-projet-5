@@ -1,11 +1,15 @@
-<p>register works!</p>
-<form (submit)="submit($event)">
-  <app-mdd-input id="username" label="Username" [field]="registerForm.username" />
-  <app-mdd-input id="email" label="Email" type="email" [field]="registerForm.email" />
-  <app-mdd-input id="password" label="Password" type="password" [field]="registerForm.password" />
+<div class="container">
+  <h2>Se connecter</h2>
+  <form (submit)="submit($event)">
+    <app-mdd-input id="username" label="Username" [field]="registerForm.username" />
+    <app-mdd-input id="email" label="Email" type="email" [field]="registerForm.email" />
+    <app-mdd-input id="password" label="Password" type="password" [field]="registerForm.password" />
 
-  <button type="submit" [disabled]="registerForm().invalid()">Register</button>
-  @if(error()){
-    <p>{{error()}}</p>
-  }
-</form>
+    <button type="submit" class="btn btn-primary" [disabled]="registerForm().invalid()">
+      Register
+    </button>
+    @if (error()) {
+      <p data-testid="error-msg">{{ error() }}</p>
+    }
+  </form>
+</div>

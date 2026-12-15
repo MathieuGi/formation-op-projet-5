@@ -38,7 +38,7 @@ export class Login {
       .subscribe({
         next: (response: AuthResponse) => {
           this.error.set('');
-          this.sessionService.login(response.token);
+          this.sessionService.login(response?.token);
           this.router.navigate(['/posts']);
         },
         error: (error) => {
@@ -46,7 +46,7 @@ export class Login {
 
           this.error.set('An error occurred during login.');
 
-          if (error.error.code === 'INVALID_CREDENTIALS') {
+          if (error.error?.code === 'INVALID_CREDENTIALS') {
             this.error.set(error.error.message);
           }
         },

@@ -1,7 +1,26 @@
 .auth-layout {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: 1rem;
+
   .back-button {
-    background-color: transparent;
-    border: none;
+    align-self: flex-start;
+    display: flex;
+    padding: 0.5rem;
+    border: 0;
+    background: transparent;
     cursor: pointer;
+
+    img {
+      height: 1.5rem;
+    }
+  }
+
+  main {
+    width: min(500px, 100%);
+    min-width: 200px;
+    align-self: center;
   }
 }
