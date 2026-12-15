@@ -12,8 +12,8 @@ describe('Landing', () => {
       providers: [
         provideRouter([
           { path: '', component: Landing },
-          { path: 'login', children: [] },
-          { path: 'register', children: [] },
+          { path: 'auth/login', children: [] },
+          { path: 'auth/register', children: [] },
         ]),
       ],
     }).compileComponents();
@@ -52,7 +52,7 @@ describe('Landing', () => {
     loginButton.click();
     await harness.fixture.whenStable();
 
-    expect(router.url).toBe('/login');
+    expect(router.url).toBe('/auth/login');
   });
 
   it('navigates to the registration page when the registration button is clicked', async () => {
@@ -63,6 +63,6 @@ describe('Landing', () => {
     registrationButton.click();
     await harness.fixture.whenStable();
 
-    expect(router.url).toBe('/register');
+    expect(router.url).toBe('/auth/register');
   });
 });
