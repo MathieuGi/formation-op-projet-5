@@ -1,0 +1,37 @@
+@use '../../../styles/variables' as *;
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+
+  .actions {
+    display: flex;
+    gap: 5rem;
+  }
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .container {
+    img {
+      width: 440px;
+    }
+    .actions {
+      flex-direction: column;
+      gap: 2rem;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-smartphone) {
+  .container {
+    padding: 1rem;
+
+    img {
+      width: 340px;
+    }
+  }
+}

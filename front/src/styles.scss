@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/buttons';
+
+:root {
+  --color-primary: #7763c5;
+  --color-secondary: #939393;
+  --color-text-on-primary: #ffffff;
+  --color-text-on-secondary: #ffffff;
+
+  --font-size-small: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-large: 1.25rem;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}

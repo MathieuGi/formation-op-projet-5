@@ -4,12 +4,12 @@ import { Auth } from '@core/services/auth';
 import { RegisterRequest } from '@core/models/requests/register-request.interface';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { take } from 'rxjs';
-import { FormInput } from '@shared/components/form-input/form-input';
+import { MddInput } from '@shared/components/mdd-input/mdd-input';
 import { Session } from '@core/services/session';
 import { Router } from '@angular/router';
 
 @Component({
-  imports: [FormInput],
+  imports: [MddInput],
   selector: 'app-register',
   styleUrl: './register.scss',
   templateUrl: './register.html',

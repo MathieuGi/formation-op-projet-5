@@ -6,11 +6,11 @@ import { LoginRequest } from '@core/models/requests/login-request.interface';
 import { AuthResponse } from '@core/models/responses/auth-response.interface';
 import { Auth } from '@core/services/auth';
 import { Session } from '@core/services/session';
-import { FormInput } from '@shared/components/form-input/form-input';
+import { MddInput } from '@shared/components/mdd-input/mdd-input';
 import { take } from 'rxjs';
 
 @Component({
-  imports: [FormInput],
+  imports: [MddInput],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',

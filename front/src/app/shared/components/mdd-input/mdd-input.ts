@@ -4,11 +4,11 @@ import type { FieldTree } from '@angular/forms/signals';
 
 @Component({
   imports: [FormField],
-  selector: 'app-form-input',
-  styleUrl: './form-input.scss',
-  templateUrl: './form-input.html',
+  selector: 'app-mdd-input',
+  styleUrl: './mdd-input.scss',
+  templateUrl: './mdd-input.html',
 })
-export class FormInput {
+export class MddInput {
   readonly field = input.required<FieldTree<string>>();
   readonly fieldState = computed(() => this.field()());
   readonly id = input.required<string>();
