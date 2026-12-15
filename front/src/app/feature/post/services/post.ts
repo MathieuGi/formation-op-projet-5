@@ -1,0 +1,14 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Post as IPost } from '@core/models/post.interface';
+
+@Service()
+export class Post {
+  private pathService: string = '/api/posts';
+  private httpClient: HttpClient = inject(HttpClient);
+
+  public all(): Observable<IPost[]> {
+    return this.httpClient.get<IPost[]>(this.pathService);
+  }
+}

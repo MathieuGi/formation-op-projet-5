@@ -1,5 +1,7 @@
 package com.openclassrooms.mdd.security.filter;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.openclassrooms.mdd.dto.responses.ErrorResponse;
 import com.openclassrooms.mdd.security.config.JwtService;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
@@ -22,6 +24,8 @@ import java.io.IOException;
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
@@ -57,15 +61,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
 
         } catch (ExpiredJwtException e) {
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("Token expired");
+            writeInvalidTokenResponse(response, "Token expired");
             return;
         } catch (JwtException | UsernameNotFoundException e) {
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("Invalid token");
+            writeInvalidTokenResponse(response, "Invalid token");
             return;
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private void writeInvalidTokenResponse(HttpServletResponse response, String message) throws IOException {
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        OBJECT_MAPPER.writeValue(response.getWriter(), new ErrorResponse("INVALID_TOKEN", message));
     }
 }

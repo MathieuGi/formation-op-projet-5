@@ -1,5 +1,7 @@
 package com.openclassrooms.mdd.security.filter;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.openclassrooms.mdd.dto.responses.ErrorResponse;
 import com.openclassrooms.mdd.security.config.JwtService;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -173,7 +175,7 @@ class JwtAuthenticationFilterTest {
         filter.doFilter(request, response, filterChain);
 
         assertThat(response.getStatus()).isEqualTo(401);
-        assertThat(response.getContentAsString()).contains("Invalid token");
+        assertThat(readErrorResponse()).isEqualTo(new ErrorResponse("INVALID_TOKEN", "Invalid token"));
         assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
         verify(userDetailsService).loadUserByUsername(USERNAME);
         verifyNoInteractions(filterChain);
@@ -187,7 +189,7 @@ class JwtAuthenticationFilterTest {
         filter.doFilter(request, response, filterChain);
 
         assertThat(response.getStatus()).isEqualTo(401);
-        assertThat(response.getContentAsString()).contains("Token expired");
+        assertThat(readErrorResponse()).isEqualTo(new ErrorResponse("INVALID_TOKEN", "Token expired"));
         assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
         verify(userDetailsService, never()).loadUserByUsername(USERNAME);
         verifyNoInteractions(filterChain);
@@ -202,10 +204,14 @@ class JwtAuthenticationFilterTest {
         filter.doFilter(request, response, filterChain);
 
         assertThat(response.getStatus()).isEqualTo(401);
-        assertThat(response.getContentAsString()).contains("Invalid token");
+        assertThat(readErrorResponse()).isEqualTo(new ErrorResponse("INVALID_TOKEN", "Invalid token"));
         assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
         verify(userDetailsService, never()).loadUserByUsername(USERNAME);
         verifyNoInteractions(filterChain);
+    }
+
+    private ErrorResponse readErrorResponse() throws Exception {
+        return new ObjectMapper().readValue(response.getContentAsString(), ErrorResponse.class);
     }
 
     private String createToken(String subject, Date expiration, SecretKey signingKey) {

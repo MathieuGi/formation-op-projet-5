@@ -5,6 +5,7 @@ import { Landing } from './pages/landing/landing';
 import { Post } from './pages/post/post';
 import { unauthGuard } from '@core/guards/unauth-guard';
 import { authGuard } from '@core/guards/auth-guard';
+import { postRoutes } from '@feature/post/post.routes';
 
 export const routes: Routes = [
   {
@@ -25,7 +26,7 @@ export const routes: Routes = [
   {
     path: 'posts',
     canActivate: [authGuard],
-    component: Post,
+    children: postRoutes,
   },
   {
     path: '**',
