@@ -4,7 +4,7 @@ import { form, required } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { LoginRequest } from '@core/models/requests/login-request.interface';
 import { AuthResponse } from '@core/models/responses/auth-response.interface';
-import { Auth } from '@core/services/auth';
+import { Auth } from '@feature/auth/services/auth';
 import { Session } from '@core/services/session';
 import { MddInput } from '@shared/components/mdd-input/mdd-input';
 import { take } from 'rxjs';

@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { email, form, minLength, pattern, required } from '@angular/forms/signals';
-import { Auth } from '@core/services/auth';
+import { Auth } from '@feature/auth/services/auth';
 import { RegisterRequest } from '@core/models/requests/register-request.interface';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { take } from 'rxjs';

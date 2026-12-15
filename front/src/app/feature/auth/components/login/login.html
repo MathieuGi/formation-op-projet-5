@@ -1,10 +1,15 @@
-<p>login works!</p>
-<form (submit)="submit($event)">
-  <app-mdd-input id="identifier" label="Username or Email" [field]="loginForm.identifier" />
-  <app-mdd-input id="password" label="Password" type="password" [field]="loginForm.password" />
+<div class="container">
+  <button type="button" class="back-button" aria-label="Retour à la page précédente">
+    <img src="/arrow_back.png" alt="" />
+  </button>
 
-  <button type="submit" [disabled]="loginForm().invalid()">Login</button>
-  @if(error()){
-    <p>{{error()}}</p>
-  }
-</form>
+  <form (submit)="submit($event)">
+    <app-mdd-input id="identifier" label="Username or Email" [field]="loginForm.identifier" />
+    <app-mdd-input id="password" label="Password" type="password" [field]="loginForm.password" />
+
+    <button type="submit" [disabled]="loginForm().invalid()">Login</button>
+    @if (error()) {
+      <p>{{ error() }}</p>
+    }
+  </form>
+</div>

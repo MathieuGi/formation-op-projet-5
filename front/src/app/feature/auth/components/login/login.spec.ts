@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { Auth } from '@core/services/auth';
+import { Auth } from '@feature/auth/services/auth';
 import { Session } from '@core/services/session';
 import { of, throwError } from 'rxjs';
 import { Login } from './login';
