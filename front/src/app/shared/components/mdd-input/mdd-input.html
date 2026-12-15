@@ -12,7 +12,7 @@
 @if (hasErrors) {
   <ul [id]="id() + '-errors'" class="error-list" aria-live="polite">
     @for (error of fieldState().errors(); track $index) {
-      <li>{{ error.message }}</li>
+      <li>- {{ error.message }}</li>
     }
   </ul>
 }
