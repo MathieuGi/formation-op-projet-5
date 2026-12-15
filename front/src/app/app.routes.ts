@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { Register } from './feature/auth/components/register/register';
-import { Login } from '@feature/auth/components/login/login';
 import { Landing } from './pages/landing/landing';
 import { unauthGuard } from '@core/guards/unauth-guard';
 import { authGuard } from '@core/guards/auth-guard';
 import { postRoutes } from '@feature/post/post.routes';
+import { AuthLayout } from '@feature/auth/components/auth-layout/auth-layout';
+import { authRoutes } from '@feature/auth/auth.routes';
 
 export const routes: Routes = [
   {
@@ -13,14 +13,10 @@ export const routes: Routes = [
     component: Landing,
   },
   {
-    path: 'register',
+    path: 'auth',
     canActivate: [unauthGuard],
-    component: Register,
-  },
-  {
-    path: 'login',
-    canActivate: [unauthGuard],
-    component: Login,
+    component: AuthLayout,
+    children: authRoutes,
   },
   {
     path: 'posts',

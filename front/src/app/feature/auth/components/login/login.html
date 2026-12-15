@@ -1,8 +1,4 @@
 <div class="container">
-  <button type="button" class="back-button" aria-label="Retour à la page précédente">
-    <img src="/arrow_back.png" alt="" />
-  </button>
-
   <form (submit)="submit($event)">
     <app-mdd-input id="identifier" label="Username or Email" [field]="loginForm.identifier" />
     <app-mdd-input id="password" label="Password" type="password" [field]="loginForm.password" />
