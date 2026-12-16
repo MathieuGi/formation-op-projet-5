@@ -1,11 +1,15 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { signalGetFn } from '@angular/core/primitives/signals';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { IPost } from '@core/models/post.interface';
 import { Post } from '@feature/post/services/post';
 import { take } from 'rxjs';
+import { Item } from '../item/item';
 
 @Component({
-  imports: [RouterLink],
+  imports: [MatIconModule, RouterLink, Item],
   selector: 'mdd-list',
   styleUrl: './list.scss',
   templateUrl: './list.html',
@@ -14,13 +18,14 @@ export class List implements OnInit {
   private destroyRef = inject(DestroyRef);
   private postService = inject(Post);
 
+  public posts = signal<IPost[]>([]);
+
   ngOnInit(): void {
     this.postService
       .all()
       .pipe(take(1), takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (res) => console.log(res),
-        error: (error) => console.log(error),
+        next: (res) => this.posts.set(res),
       });
   }
 }

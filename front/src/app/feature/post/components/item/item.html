@@ -1,0 +1,10 @@
+<div class="container">
+  <div class="title">
+    {{ post().title }}
+  </div>
+  <div class="infos">
+    <p>{{ post().created_at | date: 'dd/MM/yy' }}</p>
+    <p>{{ post().author_name }}</p>
+  </div>
+  <div class="description">{{ post().content | slice: 0 : 200 }}...</div>
+</div>

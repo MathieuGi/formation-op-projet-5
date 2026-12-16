@@ -1,3 +1,16 @@
-<p>list works!</p>
-
-<button [routerLink]="['/posts/details']">details</button>
+<div class="container">
+  <div class="actions">
+    <button><a [routerLink]="['/create']">Créer un article</a></button>
+    <div class="order-by">
+      <span>Trier par</span>
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
+        >keyboard_arrow_down</mat-icon
+      >
+    </div>
+  </div>
+  <div class="topic-list">
+    @for (post of posts(); track post.id) {
+      <mdd-item [post]="post"></mdd-item>
+    }
+  </div>
+</div>
