@@ -1,5 +1,9 @@
+@use '../../../styles/variables' as *;
+
 .container {
   border-bottom: 1px solid;
+  position: relative;
+  z-index: 1002;
 
   .spacer {
     flex: 1 1 auto;
@@ -15,5 +19,113 @@
 
   a.route-active {
     color: var(--mat-sys-primary);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+}
+
+.menu-backdrop,
+.mobile-drawer {
+  display: none;
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .container {
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 1000;
+    inset: 64px 0 0;
+    border: 0;
+    background: rgb(0 0 0 / 32%);
+    animation: backdrop-enter 180ms ease-out;
+  }
+
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    z-index: 1001;
+    inset: 64px 0 0 auto;
+    box-sizing: border-box;
+    width: min(80vw, 320px);
+    padding: 16px;
+    background-color: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+    animation: drawer-enter 180ms ease-out;
+
+    .mobile-nav-items {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+
+      > * {
+        justify-content: flex-start;
+        color: var(--mat-sys-on-surface);
+      }
+
+      .logout {
+        color: var(--mat-sys-error);
+      }
+
+      .route-active {
+        color: var(--mat-sys-primary);
+      }
+    }
+  }
+
+  .drawer-profile {
+    align-self: flex-end;
+    margin-top: auto;
+    color: var(--mat-sys-on-surface);
+
+    &.route-active {
+      color: var(--mat-sys-primary);
+    }
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-backdrop,
+  .mobile-drawer {
+    animation: none;
   }
 }

@@ -1,17 +1,98 @@
 <mat-toolbar class="container">
-  <img src="/logo_p6.png" alt="logo" class="logo" />
+  <img src="/logo_p6.png" alt="logo" class="logo" data-testid="header-logo" />
 
   <span class="spacer"></span>
 
-  <a mat-button class="logout" (click)="logout()">Se déconnecter</a>
-  <a mat-button [routerLink]="['/posts']" routerLinkActive="route-active">Articles</a>
-  <a mat-button [routerLink]="['/topics']" routerLinkActive="route-active">Thèmes</a>
-  <a
+  <button
     mat-icon-button
-    [routerLink]="['/profile']"
-    routerLinkActive="route-active"
-    aria-label="Profil"
+    class="menu-toggle"
+    data-testid="menu-toggle"
+    type="button"
+    (click)="toggleMenu()"
+    (keydown.escape)="closeMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+    aria-controls="header-drawer"
   >
-    <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
-  </a>
+    <mat-icon fontSet="material-symbols-outlined">{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+  </button>
+
+  <nav class="desktop-nav" aria-label="Menu principal">
+    <button mat-button class="logout" type="button" (click)="logout()">Se déconnecter</button>
+    <a
+      mat-button
+      [routerLink]="['/posts']"
+      routerLinkActive="route-active"
+      data-testid="desktop-posts-link"
+    >
+      Articles
+    </a>
+    <a
+      mat-button
+      [routerLink]="['/topics']"
+      routerLinkActive="route-active"
+      data-testid="desktop-topics-link"
+    >
+      Thèmes
+    </a>
+    <a
+      mat-icon-button
+      [routerLink]="['/profile']"
+      routerLinkActive="route-active"
+      aria-label="Profil"
+      data-testid="desktop-profile-link"
+    >
+      <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
+    </a>
+  </nav>
 </mat-toolbar>
+
+@if (menuOpen()) {
+  <button
+    class="menu-backdrop"
+    type="button"
+    aria-label="Fermer le menu"
+    (click)="closeMenu()"
+  ></button>
+
+  <nav
+    id="header-drawer"
+    class="mobile-drawer"
+    aria-label="Menu principal"
+    (keydown.escape)="closeMenu()"
+  >
+    <div class="mobile-nav-items">
+      <button mat-button class="logout" type="button" (click)="logout()">Se déconnecter</button>
+      <a
+        mat-button
+        [routerLink]="['/posts']"
+        routerLinkActive="route-active"
+        data-testid="mobile-posts-link"
+        (click)="closeMenu()"
+      >
+        Articles
+      </a>
+      <a
+        mat-button
+        [routerLink]="['/topics']"
+        routerLinkActive="route-active"
+        data-testid="mobile-topics-link"
+        (click)="closeMenu()"
+      >
+        Thèmes
+      </a>
+    </div>
+
+    <a
+      mat-icon-button
+      class="drawer-profile"
+      [routerLink]="['/profile']"
+      routerLinkActive="route-active"
+      aria-label="Profil"
+      data-testid="mobile-profile-link"
+      (click)="closeMenu()"
+    >
+      <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
+    </a>
+  </nav>
+}

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
@@ -14,8 +14,18 @@ import { Session } from '@core/services/session';
 export class MddHeader {
   private sessionService = inject(Session);
   private router = inject(Router);
+  readonly menuOpen = signal(false);
+
+  toggleMenu() {
+    this.menuOpen.update((isOpen) => !isOpen);
+  }
+
+  closeMenu() {
+    this.menuOpen.set(false);
+  }
 
   logout() {
+    this.closeMenu();
     this.sessionService.logout();
     this.router.navigateByUrl('/', { replaceUrl: true });
   }
