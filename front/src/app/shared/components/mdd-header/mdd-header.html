@@ -1,10 +1,17 @@
-<mat-toolbar>
-  <span>My App</span>
+<mat-toolbar class="container">
+  <img src="/logo_p6.png" alt="logo" class="logo" />
 
-  <span class="example-spacer"></span>
+  <span class="spacer"></span>
 
-  <a mat-button>Home</a>
-  <a mat-button>Products</a>
-  <a mat-button>Pricing</a>
-  <a mat-button>About</a>
+  <a mat-button class="logout" (click)="logout()">Se déconnecter</a>
+  <a mat-button [routerLink]="['/posts']" routerLinkActive="route-active">Articles</a>
+  <a mat-button [routerLink]="['/topics']" routerLinkActive="route-active">Thèmes</a>
+  <a
+    mat-icon-button
+    [routerLink]="['/profile']"
+    routerLinkActive="route-active"
+    aria-label="Profil"
+  >
+    <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
+  </a>
 </mat-toolbar>

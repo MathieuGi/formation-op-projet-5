@@ -1,5 +1,7 @@
 <div class="container">
-  <mdd-header></mdd-header>
+  @if (sessionService.isLogged$ | async) {
+    <mdd-header></mdd-header>
+  }
   <div>
     <router-outlet />
   </div>

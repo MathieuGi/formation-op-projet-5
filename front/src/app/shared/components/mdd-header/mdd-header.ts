@@ -1,10 +1,22 @@
-import { Component } from '@angular/core';
-import { MatToolbar } from '@angular/material/toolbar';
+import { Component, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Session } from '@core/services/session';
 
 @Component({
-  imports: [MatToolbar],
+  imports: [MatToolbarModule, MatButtonModule, MatIconModule, RouterLink, RouterLinkActive],
   selector: 'mdd-header',
   styleUrl: './mdd-header.scss',
   templateUrl: './mdd-header.html',
 })
-export class MddHeader {}
+export class MddHeader {
+  private sessionService = inject(Session);
+  private router = inject(Router);
+
+  logout() {
+    this.sessionService.logout();
+    this.router.navigateByUrl('/', { replaceUrl: true });
+  }
+}

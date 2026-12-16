@@ -1,0 +1,19 @@
+.container {
+  border-bottom: 1px solid;
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .logo {
+    height: 100%;
+  }
+
+  .logout {
+    color: var(--mat-sys-error);
+  }
+
+  a.route-active {
+    color: var(--mat-sys-primary);
+  }
+}
