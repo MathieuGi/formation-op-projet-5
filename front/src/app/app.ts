@@ -13,10 +13,4 @@ import { MddHeader } from '@shared/components/mdd-header/mdd-header';
 export class App {
   protected readonly title = signal('mdd');
   sessionService = inject(Session);
-  private router = inject(Router);
-
-  logout = () => {
-    this.sessionService.logout();
-    this.router.navigate(['']);
-  };
 }

@@ -43,6 +43,10 @@ describe('MddHeader', () => {
     await fixture.whenStable();
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('displays the logo and profile icon', () => {
     const logo = fixture.nativeElement.querySelector(
       '[data-testid="header-logo"]',
@@ -54,6 +58,68 @@ describe('MddHeader', () => {
     expect(logo.src).toContain('/logo_p6.png');
     expect(logo.alt).toBe('logo');
     expect(profileIcon.textContent).toContain('person');
+  });
+
+  it('opens and closes the mobile menu', () => {
+    const menuToggle = fixture.nativeElement.querySelector(
+      '[data-testid="menu-toggle"]',
+    ) as HTMLButtonElement;
+
+    expect(menuToggle.getAttribute('aria-expanded')).toBe('false');
+
+    menuToggle.click();
+    fixture.detectChanges();
+    expect(menuToggle.getAttribute('aria-expanded')).toBe('true');
+
+    menuToggle.click();
+    fixture.detectChanges();
+    expect(menuToggle.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it.each([
+    { label: 'backdrop', selector: '[data-testid="menu-backdrop"]', key: null },
+    { label: 'logout button', selector: '[data-testid="mobile-logout"]', key: null },
+    { label: 'Articles link', selector: '[data-testid="mobile-posts-link"]', key: null },
+    { label: 'Topics link', selector: '[data-testid="mobile-topics-link"]', key: null },
+    { label: 'profile link', selector: '[data-testid="mobile-profile-link"]', key: null },
+  ])('closes the mobile menu from $label', async ({ selector, key }) => {
+    const menuToggle = fixture.nativeElement.querySelector(
+      '[data-testid="menu-toggle"]',
+    ) as HTMLButtonElement;
+    menuToggle.click();
+    fixture.detectChanges();
+
+    const closeTrigger = fixture.nativeElement.querySelector(selector) as HTMLElement;
+    if (key) {
+      closeTrigger.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    } else {
+      closeTrigger.click();
+    }
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(menuToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(fixture.nativeElement.querySelector('#header-drawer')).toBeNull();
+  });
+
+  it('logs out and replaces the current history entry', () => {
+    const navigateByUrl = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+    const menuToggle = fixture.nativeElement.querySelector(
+      '[data-testid="menu-toggle"]',
+    ) as HTMLButtonElement;
+    menuToggle.click();
+    fixture.detectChanges();
+
+    const logoutButton = fixture.nativeElement.querySelector(
+      '.mobile-drawer .logout',
+    ) as HTMLButtonElement;
+    logoutButton.click();
+    fixture.detectChanges();
+
+    expect(sessionMock.logout).toHaveBeenCalledOnce();
+    expect(navigateByUrl).toHaveBeenCalledWith('/', { replaceUrl: true });
+    expect(menuToggle.getAttribute('aria-expanded')).toBe('false');
   });
 
   it.each([
