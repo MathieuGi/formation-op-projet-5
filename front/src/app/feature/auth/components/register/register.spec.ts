@@ -145,7 +145,7 @@ describe('Register', () => {
     beforeEach(() => component.registerModel.set(valid));
 
     it('calls auth.register with form values', () => {
-      authMock.register.mockReturnValue(of(undefined));
+      authMock.register.mockReturnValue(of({ token: 'token' }));
 
       component.submit(new Event('submit'));
 

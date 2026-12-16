@@ -59,7 +59,10 @@ export class Register {
 
           this.error.set('An error occurred during registration.');
 
-          if (error.error.code === 'ENTITY_EXISTS') {
+          if (
+            error?.error?.code === 'ENTITY_EXISTS' &&
+            typeof error.error.message === 'string'
+          ) {
             this.error.set(error.error.message);
           }
         },
