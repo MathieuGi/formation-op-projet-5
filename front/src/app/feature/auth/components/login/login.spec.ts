@@ -173,6 +173,7 @@ describe('Login integration', () => {
   afterEach(() => {
     http.verify();
     localStorage.removeItem('token');
+    vi.restoreAllMocks();
   });
 
   it('sends the form data and navigates to /posts after success', async () => {
@@ -195,6 +196,7 @@ describe('Login integration', () => {
   });
 
   it('stays on the page and displays the server message when login fails', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     component.LoginModel.set(valid);
     component.submit(new Event('submit'));
 

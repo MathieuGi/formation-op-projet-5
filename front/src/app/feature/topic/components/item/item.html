@@ -1,0 +1,10 @@
+<div class="container">
+  <h3 data-testid="title">{{ topic().title }}</h3>
+  <p data-testid="description">{{ topic().description }}</p>
+
+  @if (topic().subscribed) {
+    <button disabled data-testid="btn-already-sub">Déjà abonné</button>
+  } @else {
+    <button (click)="subscribe()" data-testid="btn-sub">S'abonner</button>
+  }
+</div>

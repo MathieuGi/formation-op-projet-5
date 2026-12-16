@@ -1,0 +1,101 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ITopic } from '@core/models/topic.interface';
+import { Topic } from '@feature/topic/services/topic';
+import { of } from 'rxjs';
+import { List } from './list';
+
+const topics: ITopic[] = [
+  { id: 1, title: 'Frontend', description: 'Frontend development', subscribed: false },
+  { id: 2, title: 'Backend', description: 'Backend development', subscribed: true },
+];
+
+describe('List', () => {
+  let component: List;
+  let fixture: ComponentFixture<List>;
+
+  const topicService = {
+    all: vi.fn(() => of(topics)),
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [List],
+      providers: [{ provide: Topic, useValue: topicService }],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(List);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('fetches topics from the service and displays them', () => {
+    fixture.detectChanges();
+
+    expect(topicService.all).toHaveBeenCalledOnce();
+    expect(component.topics()).toEqual(topics);
+    expect(fixture.nativeElement.textContent).toContain('Frontend');
+    expect(fixture.nativeElement.textContent).toContain('Backend');
+  });
+});
+
+describe('List integration', () => {
+  let component: List;
+  let fixture: ComponentFixture<List>;
+  let http: HttpTestingController;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [List],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(List);
+    component = fixture.componentInstance;
+  });
+
+  afterEach(() => {
+    http.verify();
+  });
+
+  it('loads and displays topics from the API', () => {
+    fixture.detectChanges();
+
+    const request = http.expectOne({ method: 'GET', url: '/api/topics' });
+    request.flush(topics);
+    fixture.detectChanges();
+
+    expect(component.topics()).toEqual(topics);
+    expect(fixture.nativeElement.textContent).toContain('Frontend');
+    expect(fixture.nativeElement.textContent).toContain('Backend');
+  });
+
+  it('marks a topic as subscribed after a successful response', () => {
+    fixture.detectChanges();
+
+    const topicsRequest = http.expectOne({ method: 'GET', url: '/api/topics' });
+    topicsRequest.flush(topics);
+    fixture.detectChanges();
+
+    const subscribeButton = fixture.nativeElement.querySelector(
+      '[data-testid="btn-sub"]',
+    ) as HTMLButtonElement;
+    subscribeButton.click();
+
+    const subscribeRequest = http.expectOne({
+      method: 'POST',
+      url: '/api/topics/1/subscribe',
+    });
+    subscribeRequest.flush({ message: 'Topic subscribed' });
+    fixture.detectChanges();
+
+    expect(component.topics()[0].subscribed).toBe(true);
+    expect(fixture.nativeElement.querySelector('[data-testid="btn-already-sub"]')).not.toBeNull();
+  });
+});

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Post as IPost } from '@core/models/post.interface';
+import { IPost as IPost } from '@core/models/post.interface';
 
 @Service()
 export class Post {

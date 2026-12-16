@@ -42,8 +42,6 @@ export class Login {
           this.router.navigate(['/posts']);
         },
         error: (error) => {
-          console.error('Login failed:', error);
-
           this.error.set('An error occurred during login.');
 
           if (error.error?.code === 'INVALID_CREDENTIALS') {
