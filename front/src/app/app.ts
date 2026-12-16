@@ -1,9 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { Session } from '@core/services/session';
+import { MddHeader } from '@shared/components/mdd-header/mdd-header';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MddHeader],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

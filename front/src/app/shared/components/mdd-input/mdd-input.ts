@@ -4,7 +4,7 @@ import type { FieldTree } from '@angular/forms/signals';
 
 @Component({
   imports: [FormField],
-  selector: 'app-mdd-input',
+  selector: 'mdd-input',
   styleUrl: './mdd-input.scss',
   templateUrl: './mdd-input.html',
 })

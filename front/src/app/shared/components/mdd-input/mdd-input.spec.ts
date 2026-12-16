@@ -5,7 +5,7 @@ import { MddInput } from './mdd-input';
 
 @Component({
   imports: [MddInput],
-  template: ` <app-mdd-input id="email" label="Email" type="email" [field]="testForm.email" /> `,
+  template: ` <mdd-input id="email" label="Email" type="email" [field]="testForm.email" /> `,
 })
 class TestHost {
   readonly model = signal({ email: '' });

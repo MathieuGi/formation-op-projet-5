@@ -1,8 +1,8 @@
 <div class="container">
   <h2>Se connecter</h2>
   <form (submit)="submit($event)">
-    <app-mdd-input id="identifier" label="Username or Email" [field]="loginForm.identifier" />
-    <app-mdd-input id="password" label="Password" type="password" [field]="loginForm.password" />
+    <mdd-input id="identifier" label="Username or Email" [field]="loginForm.identifier" />
+    <mdd-input id="password" label="Password" type="password" [field]="loginForm.password" />
 
     <button type="submit" class="btn btn-primary" [disabled]="loginForm().invalid()">Login</button>
     @if (error()) {
