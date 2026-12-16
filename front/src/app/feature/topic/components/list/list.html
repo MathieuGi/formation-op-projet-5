@@ -1,5 +1,11 @@
 <div class="container">
   @for (topic of topics(); track topic.id) {
-    <mdd-item [topic]="topic" (subscribed)="onTopicSubscribed($event)"></mdd-item>
+    <mdd-item [topic]="topic">
+      @if (topic.subscribed) {
+        <button disabled data-testid="btn-already-sub">Déjà abonné</button>
+      } @else {
+        <button (click)="subscribe(topic)" data-testid="btn-sub">S'abonner</button>
+      }
+    </mdd-item>
   }
 </div>

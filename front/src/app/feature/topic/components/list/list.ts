@@ -27,6 +27,15 @@ export class List implements OnInit {
       });
   }
 
+  subscribe(topic: ITopic) {
+    this.topicService
+      .subscribe(topic)
+      .pipe(takeUntilDestroyed(this.destroyRef), take(1))
+      .subscribe({
+        next: () => this.onTopicSubscribed(topic.id),
+      });
+  }
+
   onTopicSubscribed(topicId: number): void {
     this.topics.update((topics) =>
       topics.map((topic) => (topic.id === topicId ? { ...topic, subscribed: true } : topic)),

@@ -36,9 +36,9 @@ describe('Item', () => {
     expect(date.textContent?.trim()).toBe('07/06/24');
   });
 
-  it('limits the displayed content to 200 characters', () => {
+  it('truncates the content to 200 characters and appends an ellipsis', () => {
     const content = fixture.nativeElement.querySelector('.description') as HTMLElement;
 
-    expect(content.textContent?.trim()).toBe(post.content.slice(0, 200));
+    expect(content.textContent?.trim()).toBe(`${post.content.slice(0, 200)}...`);
   });
 });

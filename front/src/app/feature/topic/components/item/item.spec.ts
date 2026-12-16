@@ -1,50 +1,43 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ITopic } from '@core/models/topic.interface';
-import { Topic } from '@feature/topic/services/topic';
-import { of } from 'rxjs';
 import { Item } from './item';
 
-describe('Item', () => {
-  let component: Item;
-  let fixture: ComponentFixture<Item>;
+const topicData: ITopic = {
+  id: 1,
+  title: 'Frontend',
+  description: 'Frontend development',
+  subscribed: false,
+};
 
-  const topic: ITopic = {
-    id: 1,
-    title: 'Frontend',
-    description: 'Frontend development',
-    subscribed: false,
-  };
-  const topicService = {
-    subscribe: vi.fn(() => of({ status: 200, body: null })),
-  };
+@Component({
+  imports: [Item],
+  template: `
+    <mdd-item [topic]="topic">
+      <button data-testid="projected-action">Action</button>
+    </mdd-item>
+  `,
+})
+class ItemHost {
+  topic = topicData;
+}
+
+describe('Item', () => {
+  let fixture: ComponentFixture<ItemHost>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Item],
-      providers: [{ provide: Topic, useValue: topicService }],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Item);
-    component = fixture.componentInstance;
-    fixture.componentRef.setInput('topic', topic);
+    await TestBed.configureTestingModule({ imports: [ItemHost] }).compileComponents();
+    fixture = TestBed.createComponent(ItemHost);
     fixture.detectChanges();
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('emits the topic id when the service confirms the subscription', () => {
-    const subscribed = vi.fn();
-    component.subscribed.subscribe(subscribed);
-
-    const button = fixture.nativeElement.querySelector(
-      '[data-testid="btn-sub"]',
-    ) as HTMLButtonElement;
-    button.click();
-
-    expect(topicService.subscribe).toHaveBeenCalledWith(topic);
-    expect(subscribed).toHaveBeenCalledWith(topic.id);
+  it('renders the topic and projected action content', () => {
+    expect(fixture.nativeElement.querySelector('[data-testid="title"]').textContent).toContain(
+      'Frontend',
+    );
+    expect(
+      fixture.nativeElement.querySelector('[data-testid="projected-action"]'),
+    ).not.toBeNull();
   });
 });
