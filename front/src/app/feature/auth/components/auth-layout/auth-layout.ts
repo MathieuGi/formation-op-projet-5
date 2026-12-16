@@ -3,7 +3,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   imports: [RouterLink, RouterOutlet],
-  selector: 'app-auth-layout',
+  selector: 'mdd-auth-layout',
   styleUrl: './auth-layout.scss',
   templateUrl: './auth-layout.html',
 })

@@ -6,7 +6,7 @@ import { take } from 'rxjs';
 
 @Component({
   imports: [],
-  selector: 'app-item',
+  selector: 'mdd-item',
   styleUrl: './item.scss',
   templateUrl: './item.html',
 })

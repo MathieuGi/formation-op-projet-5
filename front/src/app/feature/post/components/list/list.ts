@@ -6,7 +6,7 @@ import { take } from 'rxjs';
 
 @Component({
   imports: [RouterLink],
-  selector: 'app-list',
+  selector: 'mdd-list',
   styleUrl: './list.scss',
   templateUrl: './list.html',
 })

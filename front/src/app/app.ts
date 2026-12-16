@@ -6,7 +6,7 @@ import { MddHeader } from '@shared/components/mdd-header/mdd-header';
 
 @Component({
   imports: [RouterOutlet, MddHeader, CommonModule],
-  selector: 'app-root',
+  selector: 'mdd-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })

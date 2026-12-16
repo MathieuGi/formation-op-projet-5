@@ -8,7 +8,7 @@ import { Item } from '../item/item';
 
 @Component({
   imports: [CommonModule, Item],
-  selector: 'app-list',
+  selector: 'mdd-list',
   styleUrl: './list.scss',
   templateUrl: './list.html',
 })

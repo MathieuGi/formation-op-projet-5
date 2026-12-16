@@ -1,5 +1,5 @@
 <div class="container">
   @for (topic of topics(); track topic.id) {
-    <app-item [topic]="topic" (subscribed)="onTopicSubscribed($event)"></app-item>
+    <mdd-item [topic]="topic" (subscribed)="onTopicSubscribed($event)"></mdd-item>
   }
 </div>

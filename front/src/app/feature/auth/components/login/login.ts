@@ -11,7 +11,7 @@ import { take } from 'rxjs';
 
 @Component({
   imports: [MddInput],
-  selector: 'app-login',
+  selector: 'mdd-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
 })

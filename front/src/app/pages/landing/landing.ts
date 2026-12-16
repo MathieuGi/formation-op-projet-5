@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   imports: [RouterLink],
-  selector: 'app-landing',
+  selector: 'mdd-landing',
   styleUrl: './landing.scss',
   templateUrl: './landing.html',
 })

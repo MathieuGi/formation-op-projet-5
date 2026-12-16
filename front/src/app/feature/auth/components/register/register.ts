@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 
 @Component({
   imports: [MddInput],
-  selector: 'app-register',
+  selector: 'mdd-register',
   styleUrl: './register.scss',
   templateUrl: './register.html',
 })

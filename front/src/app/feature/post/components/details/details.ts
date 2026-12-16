@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'app-details',
+  selector: 'mdd-details',
   styleUrl: './details.scss',
   templateUrl: './details.html',
 })
