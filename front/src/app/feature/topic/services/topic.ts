@@ -13,10 +13,18 @@ export class Topic {
     return this.httpClient.get<ITopic[]>(this.pathService);
   }
 
+  public allSubscribed(): Observable<ITopic[]> {
+    return this.httpClient.get<ITopic[]>(`${this.pathService}/subscribed`);
+  }
+
   public subscribe(topic: ITopic): Observable<IMessageResponse> {
     return this.httpClient.post<IMessageResponse>(
       `${this.pathService}/${topic.id}/subscribe`,
       null,
     );
+  }
+
+  public unsubscribe(topic: ITopic): Observable<IMessageResponse> {
+    return this.httpClient.delete<IMessageResponse>(`${this.pathService}/${topic.id}/subscribe`);
   }
 }

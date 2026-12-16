@@ -1,0 +1,7 @@
+<div class="container">
+  @for (topic of topics(); track topic.id) {
+    <mdd-item [topic]="topic">
+      <button (click)="unsubscribe(topic)" data-testid="btn-unsub">Se désabonner</button>
+    </mdd-item>
+  }
+</div>
