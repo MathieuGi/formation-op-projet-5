@@ -1,0 +1,32 @@
+@use '../../../../styles/variables' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  margin: 2rem;
+
+  .actions {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    .order-by {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: var(--font-size-base);
+    }
+  }
+
+  .topic-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @media (min-width: $breakpoint-tablet) {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+  }
+}

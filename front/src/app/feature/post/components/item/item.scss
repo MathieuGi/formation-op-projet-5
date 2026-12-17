@@ -1,4 +1,32 @@
+:host {
+  width: 100%;
+}
+
 .container {
-  padding-bottom: 10px;
-  border-bottom: 1px solid;
+  box-sizing: border-box;
+  padding: 1rem;
+  background-color: var(--mat-sys-surface-container);
+  border-radius: 10px;
+  height: 100%;
+
+  .title {
+    margin: 0 0 1rem;
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+      color: var(--mat-sys-primary);
+    }
+  }
+
+  .infos {
+    display: flex;
+    width: 100%;
+    margin-bottom: 1rem;
+
+    p {
+      flex: 1 1 0;
+      margin: 0;
+      text-align: left;
+    }
+  }
 }
