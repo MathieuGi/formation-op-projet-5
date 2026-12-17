@@ -1,8 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { ITopic } from '@core/models/topic.interface';
 import { Topic } from '@core/services/topic';
 import { Post } from '@feature/post/services/post';
+import { MddBackButton } from '@shared/components/mdd-back-button/mdd-back-button';
 import { of } from 'rxjs';
 import { Create } from './create';
 
@@ -42,6 +44,19 @@ describe('Create', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('renders a back button to the posts list', () => {
+    const backButtonElement = fixture.nativeElement.querySelector(
+      '[data-testid="back-button"]',
+    ) as HTMLElement;
+    const backButton = fixture.debugElement.query(By.directive(MddBackButton))
+      .componentInstance as MddBackButton;
+
+    expect(backButtonElement).not.toBeNull();
+    expect(backButtonElement.parentElement?.classList.contains('create-page')).toBe(true);
+    expect(backButtonElement.nextElementSibling?.tagName).toBe('MAIN');
+    expect(backButton.route()).toBe('/posts');
   });
 
   it('loads topics and displays them in the select', () => {

@@ -1,25 +1,29 @@
-<div class="container">
-  <h2>Créer un nouvel article</h2>
+<div class="create-page">
+  <mdd-back-button data-testid="back-button" route="/posts" />
 
-  <form (submit)="submit($event)">
-    <label for="topic">Topic</label>
-    <select id="topic" [formField]="postForm.topic_id">
-      <option value="">Choisir un topic</option>
-      @for (topic of topics(); track topic.id) {
-        <option [value]="topic.id">{{ topic.title }}</option>
+  <main class="container">
+    <h2>Créer un nouvel article</h2>
+
+    <form (submit)="submit($event)">
+      <label for="topic">Topic</label>
+      <select id="topic" [formField]="postForm.topic_id">
+        <option value="">Choisir un topic</option>
+        @for (topic of topics(); track topic.id) {
+          <option [value]="topic.id">{{ topic.title }}</option>
+        }
+      </select>
+
+      <label for="title">Titre</label>
+      <input id="title" type="text" [formField]="postForm.title" />
+
+      <label for="content">Contenu</label>
+      <textarea id="content" [formField]="postForm.content"></textarea>
+
+      <button type="submit" class="btn btn-primary" [disabled]="postForm().invalid()">Créer</button>
+
+      @if (error()) {
+        <p class="error-message">{{ error() }}</p>
       }
-    </select>
-
-    <label for="title">Titre</label>
-    <input id="title" type="text" [formField]="postForm.title" />
-
-    <label for="content">Contenu</label>
-    <textarea id="content" [formField]="postForm.content"></textarea>
-
-    <button type="submit" class="btn btn-primary" [disabled]="postForm().invalid()">Créer</button>
-
-    @if (error()) {
-      <p class="error-message">{{ error() }}</p>
-    }
-  </form>
+    </form>
+  </main>
 </div>

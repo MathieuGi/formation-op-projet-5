@@ -6,6 +6,7 @@ import { PostRequest } from '@core/models/requests/post-request.interface';
 import { ITopic } from '@core/models/topic.interface';
 import { Topic } from '@core/services/topic';
 import { Post } from '@feature/post/services/post';
+import { MddBackButton } from '@shared/components/mdd-back-button/mdd-back-button';
 import { take } from 'rxjs';
 
 type PostFormModel = Omit<PostRequest, 'topic_id'> & {
@@ -13,7 +14,7 @@ type PostFormModel = Omit<PostRequest, 'topic_id'> & {
 };
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, MddBackButton],
   selector: 'mdd-create',
   styleUrl: './create.scss',
   templateUrl: './create.html',
