@@ -1,4 +1,4 @@
-<div class="container">
+<div class="container" [attr.data-testid]="'topic-item-' + topic().id">
   <h3 data-testid="title">{{ topic().title }}</h3>
   <p data-testid="description">{{ topic().description }}</p>
   <ng-content></ng-content>
