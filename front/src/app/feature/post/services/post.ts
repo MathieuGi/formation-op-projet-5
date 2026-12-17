@@ -11,4 +11,8 @@ export class Post {
   public all(): Observable<IPost[]> {
     return this.httpClient.get<IPost[]>(this.pathService);
   }
+
+  public getById(id: string): Observable<IPost> {
+    return this.httpClient.get<IPost>(`${this.pathService}/${id}`);
+  }
 }

@@ -1,1 +1,22 @@
-<p>details works!</p>
+<div class="container">
+  <mdd-back-button route="/posts"></mdd-back-button>
+  <main>
+    @if (post(); as post) {
+      <div class="title">
+        {{ post.title }}
+      </div>
+      <ul class="infos">
+        <li>{{ post.created_at }}</li>
+        <li>{{ post.author_name }}</li>
+        <li>{{ post.topic_title }}</li>
+      </ul>
+      <div class="content">
+        {{ post.content }}
+      </div>
+    }
+  </main>
+
+  @if (postId; as postId) {
+    <mdd-comment-list [postId]="postId" />
+  }
+</div>
