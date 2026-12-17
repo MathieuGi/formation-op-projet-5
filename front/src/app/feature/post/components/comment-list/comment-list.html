@@ -1,0 +1,26 @@
+<section class="comments">
+  <h2>Commentaires</h2>
+
+  <div class="comment-list">
+    @for (comment of comments(); track $index) {
+      <mdd-comment-item [comment]="comment" />
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error-message">{{ error() }}</p>
+  }
+
+  <form (submit)="submit($event)">
+    <textarea
+      aria-label="Nouveau commentaire"
+      placeholder="Ajouter un commentaire..."
+      maxlength="2500"
+      [value]="content()"
+      (input)="onContentChange($event)"
+    ></textarea>
+    <button type="submit" aria-label="Envoyer le commentaire" [disabled]="!content().trim()">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">send</mat-icon>
+    </button>
+  </form>
+</section>
