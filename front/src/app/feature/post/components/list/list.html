@@ -1,15 +1,15 @@
 <div class="container">
   <div class="actions">
     <button><a [routerLink]="['/posts/create']">Créer un article</a></button>
-    <div class="order-by">
+    <div class="order-by" (click)="toggleOrder()">
       <span>Trier par</span>
-      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true"
-        >keyboard_arrow_down</mat-icon
-      >
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+        {{ orderByAsc() ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+      </mat-icon>
     </div>
   </div>
   <div class="topic-list">
-    @for (post of posts(); track post.id) {
+    @for (post of orderedPosts(); track post.id) {
       <mdd-item [post]="post"></mdd-item>
     }
   </div>

@@ -1,0 +1,33 @@
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+input,
+select,
+textarea {
+  padding: 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+textarea {
+  min-height: 12rem;
+  resize: vertical;
+}
+
+button {
+  align-self: flex-start;
+}
+
+.error-message {
+  color: #b00020;
+}

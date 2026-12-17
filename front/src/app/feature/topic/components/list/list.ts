@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ITopic } from '@core/models/topic.interface';
-import { Topic } from '@feature/topic/services/topic';
+import { Topic } from '@core/services/topic';
 import { take } from 'rxjs';
 import { Item } from '../item/item';
 

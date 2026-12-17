@@ -1,13 +1,13 @@
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { IMessageResponse } from '@core/models/responses/message-response.interface';
 import { ITopic } from '@core/models/topic.interface';
+import { IMessageResponse } from '@core/models/responses/message-response.interface';
 import { Observable } from 'rxjs';
 
 @Service()
 export class Topic {
-  private pathService: string = '/api/topics';
-  private httpClient = inject(HttpClient);
+  private readonly pathService = '/api/topics';
+  private readonly httpClient = inject(HttpClient);
 
   public all(): Observable<ITopic[]> {
     return this.httpClient.get<ITopic[]>(this.pathService);

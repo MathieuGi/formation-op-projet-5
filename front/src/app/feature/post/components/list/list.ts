@@ -1,5 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { signalGetFn } from '@angular/core/primitives/signals';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
@@ -18,7 +17,15 @@ export class List implements OnInit {
   private destroyRef = inject(DestroyRef);
   private postService = inject(Post);
 
+  public orderByAsc = signal<boolean>(true);
   public posts = signal<IPost[]>([]);
+  public orderedPosts = computed(() =>
+    [...this.posts()].sort((a, b) => {
+      const difference = new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+
+      return this.orderByAsc() ? difference : -difference;
+    }),
+  );
 
   ngOnInit(): void {
     this.postService
@@ -27,5 +34,9 @@ export class List implements OnInit {
       .subscribe({
         next: (res) => this.posts.set(res),
       });
+  }
+
+  toggleOrder() {
+    this.orderByAsc.update((value) => !value);
   }
 }

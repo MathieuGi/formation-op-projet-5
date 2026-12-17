@@ -1,0 +1,72 @@
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { form, FormField, pattern, required } from '@angular/forms/signals';
+import { Router } from '@angular/router';
+import { PostRequest } from '@core/models/requests/post-request.interface';
+import { ITopic } from '@core/models/topic.interface';
+import { Topic } from '@core/services/topic';
+import { Post } from '@feature/post/services/post';
+import { take } from 'rxjs';
+
+type PostFormModel = Omit<PostRequest, 'topic_id'> & {
+  topic_id: string;
+};
+
+@Component({
+  imports: [FormField],
+  selector: 'mdd-create',
+  styleUrl: './create.scss',
+  templateUrl: './create.html',
+})
+export class Create implements OnInit {
+  private readonly postService = inject(Post);
+  private readonly topicService = inject(Topic);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly postModel = signal<PostFormModel>({
+    title: '',
+    content: '',
+    topic_id: '',
+  });
+  readonly topics = signal<ITopic[]>([]);
+  readonly error = signal('');
+  readonly postForm = form(this.postModel, (schemaPath) => {
+    required(schemaPath.title, { message: 'Title is required' });
+    pattern(schemaPath.title, /\S/, { message: 'Title cannot contain only spaces' });
+    required(schemaPath.content, { message: 'Content is required' });
+    pattern(schemaPath.content, /\S/, { message: 'Content cannot contain only spaces' });
+    required(schemaPath.topic_id, { message: 'Topic is required' });
+  });
+
+  ngOnInit(): void {
+    this.topicService
+      .all()
+      .pipe(takeUntilDestroyed(this.destroyRef), take(1))
+      .subscribe({
+        next: (topics) => this.topics.set(topics),
+        error: () => this.error.set('Impossible de charger les topics.'),
+      });
+  }
+
+  submit(event: Event): void {
+    event.preventDefault();
+    if (this.postForm().invalid()) {
+      return;
+    }
+
+    const post = this.postModel();
+    this.error.set('');
+    this.postService
+      .create({
+        title: post.title.trim(),
+        content: post.content.trim(),
+        topic_id: Number(post.topic_id),
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef), take(1))
+      .subscribe({
+        next: () => this.router.navigate(['/posts']),
+        error: () => this.error.set("Impossible de créer l'article."),
+      });
+  }
+}
