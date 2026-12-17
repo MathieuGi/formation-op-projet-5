@@ -1,0 +1,15 @@
+:host {
+  align-self: flex-start;
+}
+
+.back-button {
+  display: flex;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  img {
+    height: 1.5rem;
+  }
+}

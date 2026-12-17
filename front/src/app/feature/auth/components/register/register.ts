@@ -55,8 +55,6 @@ export class Register {
           this.router.navigate(['/posts']);
         },
         error: (error) => {
-          console.error('Registration failed:', error);
-
           this.error.set('An error occurred during registration.');
 
           if (error?.error?.code === 'ENTITY_EXISTS') {

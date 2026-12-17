@@ -36,15 +36,8 @@ describe('AuthLayout', () => {
     expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(AuthLayout);
   });
 
-  it('renders a back button with an accessible label and icon', () => {
-    const backButton = harness.routeNativeElement?.querySelector(
-      '.back-button',
-    ) as HTMLButtonElement;
-    const icon = backButton.querySelector('img') as HTMLImageElement;
-
-    expect(backButton.type).toBe('button');
-    expect(backButton.getAttribute('aria-label')).toBe('Retour à la page précédente');
-    expect(icon.src).toContain('/arrow_back.png');
+  it('renders the shared back button', () => {
+    expect(harness.routeNativeElement?.querySelector('mdd-back-button')).not.toBeNull();
   });
 
   it('renders the child route inside the layout', () => {
@@ -53,7 +46,7 @@ describe('AuthLayout', () => {
 
   it('navigates to the landing page when the back button is clicked', async () => {
     const backButton = harness.routeNativeElement?.querySelector(
-      '.back-button',
+      'mdd-back-button button',
     ) as HTMLButtonElement;
 
     backButton.click();
