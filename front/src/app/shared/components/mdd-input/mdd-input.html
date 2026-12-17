@@ -1,9 +1,12 @@
 @let hasErrors = fieldState().touched() && fieldState().invalid();
 
-<label [for]="id()">{{ label() }}</label>
+@if (label()) {
+  <label [for]="id()">{{ label() }}</label>
+}
 <input
   [id]="id()"
   [type]="type()"
+  [placeholder]="placeholder() ?? ''"
   [formField]="field()"
   [attr.aria-invalid]="hasErrors"
   [attr.aria-describedby]="hasErrors ? id() + '-errors' : null"

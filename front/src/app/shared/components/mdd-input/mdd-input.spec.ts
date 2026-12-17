@@ -5,12 +5,20 @@ import { MddInput } from './mdd-input';
 
 @Component({
   imports: [MddInput],
-  template: ` <mdd-input id="email" label="Email" type="email" [field]="testForm.email" /> `,
+  template: `
+    <mdd-input id="email" label="Email" type="email" [field]="testForm.email" />
+    <mdd-input
+      id="search"
+      placeholder="Search"
+      [field]="testForm.search"
+    />
+  `,
 })
 class TestHost {
-  readonly model = signal({ email: '' });
+  readonly model = signal({ email: '', search: '' });
   readonly testForm = form(this.model, (schemaPath) => {
     required(schemaPath.email, { message: 'Email is required' });
+    required(schemaPath.search, { message: 'Search is required' });
   });
 }
 
@@ -35,6 +43,14 @@ describe('MddInput', () => {
     expect(label.htmlFor).toBe('email');
     expect(input.id).toBe('email');
     expect(input.type).toBe('email');
+  });
+
+  it('renders an input with a placeholder without a label', () => {
+    const input = fixture.nativeElement.querySelector('#search') as HTMLInputElement;
+    const label = fixture.nativeElement.querySelector('label[for="search"]');
+
+    expect(input.placeholder).toBe('Search');
+    expect(label).toBeNull();
   });
 
   it('updates the field value when the user types', () => {
