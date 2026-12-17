@@ -1,22 +1,22 @@
 <div class="container">
-  <mdd-back-button route="/posts"></mdd-back-button>
+  <mdd-back-button data-testid="back-button" route="/posts"></mdd-back-button>
   <main>
     @if (post(); as post) {
-      <div class="title">
+      <div class="title" data-testid="post-title">
         {{ post.title }}
       </div>
       <ul class="infos">
         <li>{{ post.created_at }}</li>
-        <li>{{ post.author_name }}</li>
-        <li>{{ post.topic_title }}</li>
+        <li data-testid="post-author">{{ post.author_name }}</li>
+        <li data-testid="post-topic">{{ post.topic_title }}</li>
       </ul>
-      <div class="content">
+      <div class="content" data-testid="post-content">
         {{ post.content }}
       </div>
     }
   </main>
 
   @if (postId; as postId) {
-    <mdd-comment-list [postId]="postId" />
+    <mdd-comment-list data-testid="comment-list" [postId]="postId" />
   }
 </div>

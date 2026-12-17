@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { IPost } from '@core/models/post.interface';
 import { List } from './list';
 import { provideRouter } from '@angular/router';
 import { Post } from '@feature/post/services/post';
@@ -8,8 +9,34 @@ describe('List', () => {
   let component: List;
   let fixture: ComponentFixture<List>;
 
+  const posts: IPost[] = [
+    {
+      id: 1,
+      title: 'Oldest post',
+      content: 'Oldest content',
+      author_name: 'Author 1',
+      topic_title: 'Frontend',
+      created_at: new Date(2024, 0, 1),
+    },
+    {
+      id: 2,
+      title: 'Newest post',
+      content: 'Newest content',
+      author_name: 'Author 2',
+      topic_title: 'Backend',
+      created_at: new Date(2024, 0, 3),
+    },
+    {
+      id: 3,
+      title: 'Middle post',
+      content: 'Middle content',
+      author_name: 'Author 3',
+      topic_title: 'Frontend',
+      created_at: new Date(2024, 0, 2),
+    },
+  ];
   const postService = {
-    all: vi.fn(() => of([])),
+    all: vi.fn(() => of(posts)),
   };
 
   beforeEach(async () => {
@@ -20,10 +47,32 @@ describe('List', () => {
 
     fixture = TestBed.createComponent(List);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('loads posts and sorts them from oldest to newest', () => {
+    expect(postService.all).toHaveBeenCalledOnce();
+    expect(component.orderedPosts().map((post) => post.id)).toEqual([1, 3, 2]);
+  });
+
+  it('toggles the order and updates the arrow direction', () => {
+    const orderControl = fixture.nativeElement.querySelector('.order-by') as HTMLElement;
+
+    expect(fixture.nativeElement.querySelector('mat-icon').textContent).toContain(
+      'keyboard_arrow_up',
+    );
+
+    orderControl.click();
+    fixture.detectChanges();
+
+    expect(component.orderedPosts().map((post) => post.id)).toEqual([2, 3, 1]);
+    expect(fixture.nativeElement.querySelector('mat-icon').textContent).toContain(
+      'keyboard_arrow_down',
+    );
   });
 });
