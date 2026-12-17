@@ -1,9 +1,14 @@
 <div class="container">
   <h2>Profil utilisateur</h2>
   <form (submit)="submit($event)">
-    <mdd-input id="username" label="Username" [field]="profileForm.username" />
-    <mdd-input id="email" label="Email" type="email" [field]="profileForm.email" />
-    <mdd-input id="password" label="Password" type="password" [field]="profileForm.password" />
+    <mdd-input id="username" placeholder="Username" [field]="profileForm.username" />
+    <mdd-input id="email" placeholder="Email" type="email" [field]="profileForm.email" />
+    <mdd-input
+      id="password"
+      placeholder="Password"
+      type="password"
+      [field]="profileForm.password"
+    />
     <button class="btn btn-primary" type="submit" [disabled]="!profileForm().dirty()">
       Sauvegarder
     </button>
