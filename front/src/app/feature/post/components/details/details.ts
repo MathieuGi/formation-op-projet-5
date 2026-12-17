@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
@@ -8,7 +9,7 @@ import { take } from 'rxjs';
 import { CommentList } from '../comment-list/comment-list';
 
 @Component({
-  imports: [CommentList, MddBackButton],
+  imports: [CommentList, DatePipe, MddBackButton],
   selector: 'mdd-details',
   styleUrl: './details.scss',
   templateUrl: './details.html',

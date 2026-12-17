@@ -1,23 +1,24 @@
-<div class="create-page">
+<div class="container">
   <mdd-back-button data-testid="back-button" route="/posts" />
 
-  <main class="container">
+  <main>
     <h2>Créer un nouvel article</h2>
 
     <form (submit)="submit($event)">
-      <label for="topic">Topic</label>
       <select id="topic" [formField]="postForm.topic_id">
-        <option value="">Choisir un topic</option>
+        <option value="">Sélectionner un thème</option>
         @for (topic of topics(); track topic.id) {
           <option [value]="topic.id">{{ topic.title }}</option>
         }
       </select>
 
-      <label for="title">Titre</label>
-      <input id="title" type="text" [formField]="postForm.title" />
+      <input id="title" placeholder="Titre de l'article" type="text" [formField]="postForm.title" />
 
-      <label for="content">Contenu</label>
-      <textarea id="content" [formField]="postForm.content"></textarea>
+      <textarea
+        id="content"
+        placeholder="Contenu de l'article"
+        [formField]="postForm.content"
+      ></textarea>
 
       <button type="submit" class="btn btn-primary" [disabled]="postForm().invalid()">Créer</button>
 

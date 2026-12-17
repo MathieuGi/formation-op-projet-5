@@ -64,11 +64,13 @@ describe('Details', () => {
     const author = element.querySelector('[data-testid="post-author"]') as HTMLElement;
     const topic = element.querySelector('[data-testid="post-topic"]') as HTMLElement;
     const content = element.querySelector('[data-testid="post-content"]') as HTMLElement;
+    const date = element.querySelector('[data-testid="post-date"]') as HTMLElement;
 
     expect(title.textContent).toContain(post.title);
     expect(author.textContent).toContain(post.author_name);
     expect(topic.textContent).toContain(post.topic_title);
     expect(content.textContent).toContain(post.content);
+    expect(date.textContent).toContain('07/06/24');
   });
 
   it('renders the back button to the posts list', () => {

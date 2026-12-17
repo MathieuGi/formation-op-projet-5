@@ -1,4 +1,4 @@
-.create-page {
+.container {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -6,40 +6,42 @@
   margin: 1rem;
 
   main {
-    width: min(700px, 100%);
+    text-align: center;
+    width: min(500px, 100%);
     min-width: 200px;
     align-self: center;
+    padding: 1rem;
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      input,
+      select,
+      textarea {
+        padding: 0.75rem;
+        border: 1px solid var(--mat-sys-primary);
+        border-radius: 0.5rem;
+        font: inherit;
+
+        &:focus {
+          outline: 1px solid var(--mat-sys-primary);
+        }
+      }
+
+      textarea {
+        min-height: 12rem;
+        resize: vertical;
+      }
+
+      button {
+        align-self: center;
+      }
+
+      .error-message {
+        color: var(--mat-sys-error);
+      }
+    }
   }
-}
-
-.container {
-  padding: 1rem;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-input,
-select,
-textarea {
-  padding: 0.75rem;
-  border: 1px solid #cccccc;
-  border-radius: 0.5rem;
-  font: inherit;
-}
-
-textarea {
-  min-height: 12rem;
-  resize: vertical;
-}
-
-button {
-  align-self: flex-start;
-}
-
-.error-message {
-  color: #b00020;
 }
