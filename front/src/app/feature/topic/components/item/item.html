@@ -1,5 +1,7 @@
 <div class="container" [attr.data-testid]="'topic-item-' + topic().id">
-  <h3 data-testid="title">{{ topic().title }}</h3>
-  <p data-testid="description">{{ topic().description }}</p>
-  <ng-content></ng-content>
+  <h2 class="title" data-testid="title">{{ topic().title }}</h2>
+  <p class="description" data-testid="description">{{ topic().description }}</p>
+  <div class="action">
+    <ng-content></ng-content>
+  </div>
 </div>
