@@ -2,7 +2,6 @@ package com.openclassrooms.mdd.controllers;
 
 import com.openclassrooms.mdd.dto.requests.CommentRequest;
 import com.openclassrooms.mdd.dto.responses.CommentResponse;
-import com.openclassrooms.mdd.dto.responses.MessageResponse;
 import com.openclassrooms.mdd.services.CommentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -23,11 +22,12 @@ public class CommentController {
     }
 
     @PostMapping("")
-    public ResponseEntity<MessageResponse> createComment(
+    public ResponseEntity<CommentResponse> createComment(
             @PathVariable("id") Integer postId,
             @Valid @RequestBody CommentRequest commentRequest
     ) {
-        this.commentService.createComment(postId, commentRequest);
-        return ResponseEntity.ok(new MessageResponse("Comment created"));
+        CommentResponse comment = this.commentService.createComment(postId, commentRequest);
+
+        return ResponseEntity.ok(comment);
     }
 }

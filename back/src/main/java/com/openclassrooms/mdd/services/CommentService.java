@@ -11,6 +11,7 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.cfg.MapperBuilder;
 
 import java.util.List;
 
@@ -21,6 +22,7 @@ public class CommentService {
     private final CommentMapper commentMapper;
     private final PostService postService;
     private final UserService userService;
+    private final MapperBuilder mapperBuilder;
 
     public List<CommentResponse> findAllByPostId(int id) {
         if (!this.postService.existById(id)) {
@@ -33,11 +35,12 @@ public class CommentService {
     }
 
     @Transactional
-    public void createComment(int postId, CommentRequest commentRequest) {
+    public CommentResponse createComment(int postId, CommentRequest commentRequest) {
         Post post = this.postService.getPostReference(postId);
         User author = this.userService.me();
         Comment comment = this.commentMapper.toEntity(commentRequest, post, author);
 
-        this.commentRepository.save(comment);
+        Comment savedComment = this.commentRepository.save(comment);
+        return commentMapper.toDto(savedComment);
     }
 }

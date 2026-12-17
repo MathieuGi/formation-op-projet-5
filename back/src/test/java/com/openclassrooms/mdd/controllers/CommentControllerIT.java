@@ -98,7 +98,8 @@ class CommentControllerIT extends AbstractIntegrationTest {
 
             postJson("/api/posts/" + post.getId() + "/comments", request)
                     .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.message").value("Comment created"));
+                    .andExpect(jsonPath("$.username").value("username"))
+                    .andExpect(jsonPath("$.content").value("comment"));
 
             entityManager.flush();
             entityManager.clear();
