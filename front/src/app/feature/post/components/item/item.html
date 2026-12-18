@@ -7,7 +7,9 @@
     <p>{{ post().author_name }}</p>
   </div>
   <div class="description">
-    {{ post().content | slice: 0 : 200 }}...
-    <div></div>
+    {{ post().content | slice: 0 : 200 }}
+    @if (post().content.length > 200) {
+      &nbsp;...
+    }
   </div>
 </div>

@@ -46,7 +46,7 @@ describe('MddInput', () => {
   });
 
   it('renders an input with a placeholder without a label', () => {
-    const input = fixture.nativeElement.querySelector('#search') as HTMLInputElement;
+    const input = fixture.nativeElement.querySelector('input#search') as HTMLInputElement;
     const label = fixture.nativeElement.querySelector('label[for="search"]');
 
     expect(input.placeholder).toBe('Search');

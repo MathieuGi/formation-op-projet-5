@@ -41,6 +41,18 @@ describe('Item', () => {
   it('truncates the content to 200 characters and appends an ellipsis', () => {
     const content = fixture.nativeElement.querySelector('.description') as HTMLElement;
 
-    expect(content.textContent?.trim()).toBe(`${post.content.slice(0, 200)}...`);
+    expect(content.textContent).toContain(post.content.slice(0, 200));
+    expect(content.textContent).toContain('...');
+  });
+
+  it('does not append an ellipsis when the content is less than 200 characters', () => {
+    const shortPost = { ...post, content: 'x'.repeat(199) };
+    fixture.componentRef.setInput('post', shortPost);
+    fixture.detectChanges();
+
+    const content = fixture.nativeElement.querySelector('.description') as HTMLElement;
+
+    expect(content.textContent).toContain(shortPost.content);
+    expect(content.textContent).not.toContain('...');
   });
 });
