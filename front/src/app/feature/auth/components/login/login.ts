@@ -25,8 +25,8 @@ export class Login {
   LoginModel = signal<LoginRequest>({ identifier: '', password: '' });
 
   loginForm = form(this.LoginModel, (schemaPath) => {
-    required(schemaPath.identifier, { message: 'Identifier is required' });
-    required(schemaPath.password, { message: 'Password is required' });
+    required(schemaPath.identifier, { message: "l'identifiant est obligatoire" });
+    required(schemaPath.password, { message: 'Le mot de passe est obligatoire' });
   });
 
   submit(event: Event) {
@@ -42,10 +42,10 @@ export class Login {
           this.router.navigate(['/posts']);
         },
         error: (error) => {
-          this.error.set('An error occurred during login.');
+          this.error.set('Une erreur est survenue lors de la connexion');
 
-          if (error.error?.code === 'INVALID_CREDENTIALS') {
-            this.error.set(error.error.message);
+          if (error.error?.code === 'AUTHENTICATION_ERROR') {
+            this.error.set('Identifiant ou mot de passe incorrecte');
           }
         },
       });

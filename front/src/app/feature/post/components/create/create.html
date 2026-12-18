@@ -5,20 +5,64 @@
     <h2>Créer un nouvel article</h2>
 
     <form (submit)="submit($event)">
-      <select id="topic" [formField]="postForm.topic_id">
+      @let topicState = postForm.topic_id();
+      <select
+        id="topic"
+        [formField]="postForm.topic_id"
+        [attr.aria-invalid]="topicState.touched() && topicState.invalid()"
+        [attr.aria-describedby]="
+          topicState.touched() && topicState.invalid() ? 'topic-errors' : null
+        "
+      >
         <option value="">Sélectionner un thème</option>
         @for (topic of topics(); track topic.id) {
           <option [value]="topic.id">{{ topic.title }}</option>
         }
       </select>
+      @if (topicState.touched() && topicState.invalid()) {
+        <ul id="topic-errors" class="error-list" aria-live="polite">
+          @for (error of topicState.errors(); track $index) {
+            <li>{{ error.message }}</li>
+          }
+        </ul>
+      }
 
-      <input id="title" placeholder="Titre de l'article" type="text" [formField]="postForm.title" />
+      @let titleState = postForm.title();
+      <input
+        id="title"
+        placeholder="Titre de l'article"
+        type="text"
+        [formField]="postForm.title"
+        [attr.aria-invalid]="titleState.touched() && titleState.invalid()"
+        [attr.aria-describedby]="
+          titleState.touched() && titleState.invalid() ? 'title-errors' : null
+        "
+      />
+      @if (titleState.touched() && titleState.invalid()) {
+        <ul id="title-errors" class="error-list" aria-live="polite">
+          @for (error of titleState.errors(); track $index) {
+            <li>{{ error.message }}</li>
+          }
+        </ul>
+      }
 
+      @let contentState = postForm.content();
       <textarea
         id="content"
         placeholder="Contenu de l'article"
         [formField]="postForm.content"
+        [attr.aria-invalid]="contentState.touched() && contentState.invalid()"
+        [attr.aria-describedby]="
+          contentState.touched() && contentState.invalid() ? 'content-errors' : null
+        "
       ></textarea>
+      @if (contentState.touched() && contentState.invalid()) {
+        <ul id="content-errors" class="error-list" aria-live="polite">
+          @for (error of contentState.errors(); track $index) {
+            <li>{{ error.message }}</li>
+          }
+        </ul>
+      }
 
       <button type="submit" class="btn btn-primary" [disabled]="postForm().invalid()">Créer</button>
 

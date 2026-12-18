@@ -29,16 +29,18 @@ export class Register {
   });
 
   registerForm = form(this.registerModel, (schemaPath) => {
-    required(schemaPath.username, { message: 'Username is required' });
+    required(schemaPath.username, { message: "Le nom d'utilisateur est obligatoire." });
 
-    required(schemaPath.email, { message: 'Email is required' });
-    email(schemaPath.email, { message: 'Enter a valid email address' });
+    required(schemaPath.email, { message: "l'Email est obligatoire." });
+    email(schemaPath.email, { message: "Le format d'email est invalide." });
 
-    required(schemaPath.password, { message: 'Password is required' });
-    minLength(schemaPath.password, 8, { message: 'Password must be at least 8 characters long' });
+    required(schemaPath.password, { message: 'Le Mot de passe est obligatoire.' });
+    minLength(schemaPath.password, 8, {
+      message: "Le mot de passe doit être d'au moins 8 caractères.",
+    });
     pattern(schemaPath.password, /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+{}\[\]:;<>,?'"~\\/-]).+$/, {
       message:
-        'Password must contain at least one uppercase letter, one number, and one special character',
+        'Le mot de passe doit contenir au moins une lettre majuscule, un chiffre et un caractère spécial.',
     });
   });
 
@@ -57,8 +59,10 @@ export class Register {
         error: (error) => {
           this.error.set('An error occurred during registration.');
 
-          if (error?.error?.code === 'ENTITY_EXISTS') {
-            this.error.set(error.error.message);
+          if (error?.error?.code === 'EMAIL_EXISTS') {
+            this.error.set('Cette adresse email est déjà utilisée.');
+          } else if (error?.error?.code === 'USERNAME_EXISTS') {
+            this.error.set("Ce nom d'utilisateur est déjà utilisé.");
           }
         },
       });

@@ -2,6 +2,7 @@ package com.openclassrooms.mdd.services;
 
 import com.openclassrooms.mdd.dto.requests.RegisterRequest;
 import com.openclassrooms.mdd.dto.requests.UserRequest;
+import com.openclassrooms.mdd.exceptions.BadRequestException;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;
@@ -25,9 +26,9 @@ public class UserService implements UserDetailsService {
     @Transactional
     public User save(RegisterRequest registerRequest, String encodedPassword) {
         if (userRepository.existsByEmail(registerRequest.getEmail())) {
-            throw new EntityExistsException("This email already exists");
+            throw new BadRequestException("EMAIL_EXISTS", "This email already exists");
         } else if (userRepository.existsByUsername(registerRequest.getUsername())) {
-            throw new EntityExistsException("This username already exists");
+            throw new BadRequestException("USERNAME_EXISTS", "This username already exists");
         }
 
         User user = new User(

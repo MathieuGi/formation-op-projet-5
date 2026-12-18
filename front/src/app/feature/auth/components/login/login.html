@@ -1,8 +1,8 @@
 <div class="container">
   <h2>Se connecter</h2>
-  <form (submit)="submit($event)">
-    <mdd-input id="identifier" label="Username or Email" [field]="loginForm.identifier" />
-    <mdd-input id="password" label="Password" type="password" [field]="loginForm.password" />
+  <form (submit)="submit($event)" (input)="error.set('')">
+    <mdd-input id="identifier" label="Nom d'utilisateur ou Email" [field]="loginForm.identifier" />
+    <mdd-input id="password" label="Mot de passe" type="password" [field]="loginForm.password" />
 
     <button type="submit" class="btn btn-primary" [disabled]="loginForm().invalid()">Login</button>
     @if (error()) {

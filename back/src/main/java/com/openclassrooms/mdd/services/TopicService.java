@@ -62,7 +62,7 @@ public class TopicService {
 
         boolean alreadySubscribed = me.getTopics().stream().anyMatch(userTopic -> userTopic.getId() == id);
         if (alreadySubscribed) {
-            throw new BadRequestException("You already subscribed to this topic");
+            throw new BadRequestException("ALREADY_SUBSCRIBED", "You already subscribed to this topic");
         }
 
         me.getTopics().add(topicReference);
@@ -78,7 +78,7 @@ public class TopicService {
 
         boolean wasSubscribed = me.getTopics().removeIf(topic -> topic.getId() == id);
         if (!wasSubscribed) {
-            throw new BadRequestException("You are not subscribed to this topic");
+            throw new BadRequestException("NOT_SUBSCRIBED", "You are not subscribed to this topic");
         }
     }
 

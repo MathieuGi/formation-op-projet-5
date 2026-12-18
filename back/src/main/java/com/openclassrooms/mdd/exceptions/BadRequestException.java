@@ -11,5 +11,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @NoArgsConstructor
 @Getter
 public class BadRequestException extends RuntimeException {
+    private String code;
     private String message;
 }

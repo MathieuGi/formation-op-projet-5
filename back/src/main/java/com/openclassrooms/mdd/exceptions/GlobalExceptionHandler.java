@@ -45,7 +45,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse badRequestHandler(BadRequestException e) {
         return new ErrorResponse(
-                "BAD_REQUEST",
+                e.getCode(),
                 e.getMessage()
         );
     }

@@ -54,7 +54,7 @@ describe('Create', () => {
       .componentInstance as MddBackButton;
 
     expect(backButtonElement).not.toBeNull();
-    expect(backButtonElement.parentElement?.classList.contains('create-page')).toBe(true);
+    expect(backButtonElement.parentElement?.classList.contains('container')).toBe(true);
     expect(backButtonElement.nextElementSibling?.tagName).toBe('MAIN');
     expect(backButton.route()).toBe('/posts');
   });

@@ -33,11 +33,15 @@ export class Create implements OnInit {
   readonly topics = signal<ITopic[]>([]);
   readonly error = signal('');
   readonly postForm = form(this.postModel, (schemaPath) => {
-    required(schemaPath.title, { message: 'Title is required' });
-    pattern(schemaPath.title, /\S/, { message: 'Title cannot contain only spaces' });
-    required(schemaPath.content, { message: 'Content is required' });
-    pattern(schemaPath.content, /\S/, { message: 'Content cannot contain only spaces' });
-    required(schemaPath.topic_id, { message: 'Topic is required' });
+    required(schemaPath.title, { message: 'Le titre est obligatoire' });
+    pattern(schemaPath.title, /\S/, {
+      message: 'Le titre ne peut pas contenir uniquement des espaces',
+    });
+    required(schemaPath.content, { message: 'Le contenu est obligatoire' });
+    pattern(schemaPath.content, /\S/, {
+      message: 'Le contenu ne peut pas contenir uniquement des espaces',
+    });
+    required(schemaPath.topic_id, { message: 'Le thème est obligatoire' });
   });
 
   ngOnInit(): void {
@@ -46,7 +50,7 @@ export class Create implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef), take(1))
       .subscribe({
         next: (topics) => this.topics.set(topics),
-        error: () => this.error.set('Impossible de charger les topics.'),
+        error: () => this.error.set('Impossible de charger les thèmes.'),
       });
   }
 

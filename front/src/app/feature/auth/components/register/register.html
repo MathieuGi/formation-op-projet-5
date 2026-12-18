@@ -1,9 +1,9 @@
 <div class="container">
   <h2>S'inscrire</h2>
-  <form (submit)="submit($event)">
-    <mdd-input id="username" label="Username" [field]="registerForm.username" />
+  <form (submit)="submit($event)" (input)="error.set('')">
+    <mdd-input id="username" label="Nom d'utilisateur" [field]="registerForm.username" />
     <mdd-input id="email" label="Email" type="email" [field]="registerForm.email" />
-    <mdd-input id="password" label="Password" type="password" [field]="registerForm.password" />
+    <mdd-input id="password" label="Mot de passe" type="password" [field]="registerForm.password" />
 
     <button type="submit" class="btn btn-primary" [disabled]="registerForm().invalid()">
       Register
