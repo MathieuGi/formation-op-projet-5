@@ -59,17 +59,17 @@ describe('Login', () => {
     expect(routerMock.navigate).toHaveBeenCalledWith(['/posts']);
   });
 
-  it('shows the server message for invalid credentials', () => {
+  it('shows the translated message for invalid credentials', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     authServiceMock.login.mockReturnValue(
       throwError(() => ({
-        error: { code: 'INVALID_CREDENTIALS', message: 'Invalid credentials' },
+        error: { code: 'AUTHENTICATION_ERROR', message: 'Invalid credentials' },
       })),
     );
 
     component.submit(new Event('submit'));
 
-    expect(component.error()).toBe('Invalid credentials');
+    expect(component.error()).toBe('Identifiant ou mot de passe incorrecte');
   });
 
   describe('validation', () => {
@@ -195,7 +195,7 @@ describe('Login integration', () => {
     expect(router.url).toBe('/posts');
   });
 
-  it('stays on the page and displays the server message when login fails', () => {
+  it('stays on the page and displays the translated message when login fails', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     component.LoginModel.set(valid);
     component.submit(new Event('submit'));
@@ -207,7 +207,7 @@ describe('Login integration', () => {
 
     request.flush(
       {
-        code: 'INVALID_CREDENTIALS',
+        code: 'AUTHENTICATION_ERROR',
         message: 'Invalid credentials',
       },
       { status: 401, statusText: 'Unauthorized' },
@@ -215,6 +215,6 @@ describe('Login integration', () => {
 
     expect(session.isLogged).toBe(false);
     expect(router.url).toBe('/auth/login');
-    expect(component.error()).toBe('Invalid credentials');
+    expect(component.error()).toBe('Identifiant ou mot de passe incorrecte');
   });
 });

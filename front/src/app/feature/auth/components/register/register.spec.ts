@@ -65,17 +65,17 @@ describe('Register', () => {
     expect(routerMock.navigate).toHaveBeenCalledWith(['/posts']);
   });
 
-  it('shows the server message when the account already exists', () => {
+  it('shows the translated message when the email already exists', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     authMock.register.mockReturnValue(
       throwError(() => ({
-        error: { code: 'ENTITY_EXISTS', message: 'Account already exists' },
+        error: { code: 'EMAIL_EXISTS', message: 'Account already exists' },
       })),
     );
 
     component.submit(new Event('submit'));
 
-    expect(component.error()).toBe('Account already exists');
+    expect(component.error()).toBe('Cette adresse email est déjà utilisée.');
   });
 
   describe('validation', () => {
@@ -256,7 +256,7 @@ describe('Register integration', () => {
     expect(router.url).toBe('/posts');
   });
 
-  it('stays on the page and displays the server message when registration fails', () => {
+  it('stays on the page and displays the translated message when registration fails', () => {
     component.registerModel.set(valid);
     component.submit(new Event('submit'));
 
@@ -267,7 +267,7 @@ describe('Register integration', () => {
 
     request.flush(
       {
-        code: 'ENTITY_EXISTS',
+        code: 'EMAIL_EXISTS',
         message: 'Account already exists',
       },
       { status: 409, statusText: 'Conflict' },
@@ -275,6 +275,6 @@ describe('Register integration', () => {
 
     expect(session.isLogged).toBe(false);
     expect(router.url).toBe('/auth/register');
-    expect(component.error()).toBe('Account already exists');
+    expect(component.error()).toBe('Cette adresse email est déjà utilisée.');
   });
 });
