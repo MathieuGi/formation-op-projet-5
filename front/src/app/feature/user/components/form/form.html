@@ -1,11 +1,11 @@
 <div class="container">
   <h2>Profil utilisateur</h2>
   <form (submit)="submit($event)">
-    <mdd-input id="username" placeholder="Username" [field]="profileForm.username" />
+    <mdd-input id="username" placeholder="Nom d'utilisateur" [field]="profileForm.username" />
     <mdd-input id="email" placeholder="Email" type="email" [field]="profileForm.email" />
     <mdd-input
       id="password"
-      placeholder="Password"
+      placeholder="Mot de passe"
       type="password"
       [field]="profileForm.password"
     />
@@ -13,10 +13,10 @@
       Sauvegarder
     </button>
     @if (success()) {
-      <p class="success-message">{{ success() }}</p>
+      <p class="success-message" role="status">{{ success() }}</p>
     }
     @if (error()) {
-      <p class="error-message">{{ error() }}</p>
+      <p class="error-message" role="alert">{{ error() }}</p>
     }
   </form>
 </div>

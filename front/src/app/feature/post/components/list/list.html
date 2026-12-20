@@ -1,12 +1,21 @@
 <div class="container">
   <div class="actions">
     <button [routerLink]="['/posts/create']" class="btn btn-primary">Créer un article</button>
-    <div class="order-by" (click)="toggleOrder()">
+    <button
+      type="button"
+      class="order-by"
+      [attr.aria-label]="
+        orderByAsc()
+          ? 'Trier les articles par ordre décroissant'
+          : 'Trier les articles par ordre croissant'
+      "
+      (click)="toggleOrder()"
+    >
       <span>Trier par</span>
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
         {{ orderByAsc() ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
       </mat-icon>
-    </div>
+    </button>
   </div>
   <div class="topic-list">
     @for (post of orderedPosts(); track post.id) {

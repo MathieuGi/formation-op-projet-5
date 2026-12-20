@@ -16,10 +16,10 @@
       (input)="onContentChange($event)"
     ></textarea>
     <button type="submit" aria-label="Envoyer le commentaire" [disabled]="!content().trim()">
-      <img src="/send.png" />
+      <img src="/send.png" alt="" />
     </button>
     @if (error()) {
-      <p class="error-message">{{ error() }}</p>
+      <p class="error-message" role="alert">{{ error() }}</p>
     }
   </form>
 </section>

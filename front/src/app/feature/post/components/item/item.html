@@ -1,7 +1,9 @@
 <div class="container">
-  <h2 class="title" [routerLink]="['/posts/' + post().id + '/details']">
-    {{ post().title }}
-  </h2>
+  <a class="title" [routerLink]="['/posts/' + post().id + '/details']"
+    ><h2>
+      {{ post().title }}
+    </h2></a
+  >
   <div class="infos">
     <p>{{ post().created_at | date: 'dd/MM/yy' }}</p>
     <p>{{ post().author_name }}</p>

@@ -18,6 +18,8 @@
     .order-by {
       display: inline-flex;
       align-items: center;
+      border: 0;
+      background: transparent;
       cursor: pointer;
       font-weight: bold;
       font-size: var(--font-size-base);

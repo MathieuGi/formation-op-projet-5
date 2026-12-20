@@ -8,6 +8,7 @@
       @let topicState = postForm.topic_id();
       <select
         id="topic"
+        aria-label="Thème"
         [formField]="postForm.topic_id"
         [attr.aria-invalid]="topicState.touched() && topicState.invalid()"
         [attr.aria-describedby]="
@@ -30,6 +31,7 @@
       @let titleState = postForm.title();
       <input
         id="title"
+        aria-label="Titre"
         placeholder="Titre de l'article"
         type="text"
         [formField]="postForm.title"
@@ -49,6 +51,7 @@
       @let contentState = postForm.content();
       <textarea
         id="content"
+        aria-label="Contenu"
         placeholder="Contenu de l'article"
         [formField]="postForm.content"
         [attr.aria-invalid]="contentState.touched() && contentState.invalid()"
@@ -67,7 +70,7 @@
       <button type="submit" class="btn btn-primary" [disabled]="postForm().invalid()">Créer</button>
 
       @if (error()) {
-        <p class="error-message">{{ error() }}</p>
+        <p class="error-message" role="alert">{{ error() }}</p>
       }
     </form>
   </main>

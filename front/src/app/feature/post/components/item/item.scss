@@ -10,11 +10,17 @@
   height: 100%;
 
   .title {
-    margin: 0 0 1rem;
     cursor: pointer;
+    text-decoration: none;
+    color: var(--mat-sys-primary);
+
     &:hover {
       text-decoration: underline;
       color: var(--mat-sys-primary);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
     }
   }
 
