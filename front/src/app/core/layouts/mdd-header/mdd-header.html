@@ -18,7 +18,9 @@
   </button>
 
   <nav class="desktop-nav" aria-label="Menu principal">
-    <button mat-button class="logout" type="button" (click)="logout()">Se déconnecter</button>
+    <button mat-button class="logout" type="button" (click)="logout()" data-testid="logout">
+      Se déconnecter
+    </button>
     <a
       mat-button
       [routerLink]="['/posts']"
