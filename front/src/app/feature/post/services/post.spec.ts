@@ -46,6 +46,17 @@ describe('Post', () => {
     expect(result).toEqual([post]);
   });
 
+  it('loads feed posts', () => {
+    let result: IPost[] | undefined;
+
+    service.feed().subscribe((response) => (result = response));
+
+    const request = http.expectOne({ method: 'GET', url: '/api/posts/feed' });
+    request.flush([post]);
+
+    expect(result).toEqual([post]);
+  });
+
   it('loads a post by id', () => {
     let result: IPost | undefined;
 

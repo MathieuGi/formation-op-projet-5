@@ -33,9 +33,10 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void badRequest_shouldReturnBadRequestErrorResponse() {
-        ErrorResponse response = handler.badRequestHandler(new BadRequestException("Invalid action"));
+        ErrorResponse response = handler.badRequestHandler(new BadRequestException("BAD_REQUEST_CODE","Invalid " +
+                "action"));
 
-        assertThat(response.getCode()).isEqualTo("BAD_REQUEST");
+        assertThat(response.getCode()).isEqualTo("BAD_REQUEST_CODE");
         assertThat(response.getMessage()).isEqualTo("Invalid action");
     }
 

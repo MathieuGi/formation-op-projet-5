@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
-import { IPost as IPost } from '@core/models/post.interface';
-import { IMessageResponse } from '@core/models/responses/message-response.interface';
+import { IPost } from '@core/models/post.interface';
 import { PostRequest } from '@core/models/requests/post-request.interface';
+import { IMessageResponse } from '@core/models/responses/message-response.interface';
+import { Observable } from 'rxjs';
 
 @Service()
 export class Post {
@@ -12,6 +12,10 @@ export class Post {
 
   public all(): Observable<IPost[]> {
     return this.httpClient.get<IPost[]>(this.pathService);
+  }
+
+  public feed(): Observable<IPost[]> {
+    return this.httpClient.get<IPost[]>(`${this.pathService}/feed`);
   }
 
   public getById(id: string): Observable<IPost> {

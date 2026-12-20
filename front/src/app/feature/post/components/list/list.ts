@@ -29,7 +29,7 @@ export class List implements OnInit {
 
   ngOnInit(): void {
     this.postService
-      .all()
+      .feed()
       .pipe(take(1), takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => this.posts.set(res),

@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IPost } from '@core/models/post.interface';
-import { List } from './list';
 import { provideRouter } from '@angular/router';
+import { IPost } from '@core/models/post.interface';
 import { Post } from '@feature/post/services/post';
 import { of } from 'rxjs';
+import { List } from './list';
 
 describe('List', () => {
   let component: List;
@@ -36,7 +36,7 @@ describe('List', () => {
     },
   ];
   const postService = {
-    all: vi.fn(() => of(posts)),
+    feed: vi.fn(() => of(posts)),
   };
 
   beforeEach(async () => {
@@ -56,7 +56,7 @@ describe('List', () => {
   });
 
   it('loads posts and sorts them from oldest to newest', () => {
-    expect(postService.all).toHaveBeenCalledOnce();
+    expect(postService.feed).toHaveBeenCalledOnce();
     expect(component.orderedPosts().map((post) => post.id)).toEqual([1, 3, 2]);
   });
 
