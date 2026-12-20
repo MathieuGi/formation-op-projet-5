@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { List } from './components/list/list';
-import { Details } from './components/details/details';
 import { Create } from './components/create/create';
+import { Details } from './components/details/details';
+import { List } from './components/list/list';
 
 export const postRoutes: Routes = [
   {
