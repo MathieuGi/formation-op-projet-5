@@ -1,3 +1,5 @@
+@use '../../../../styles/variables' as *;
+
 :host {
   width: 100%;
 }
@@ -43,6 +45,18 @@
     .content {
       margin-top: 1.5rem;
       white-space: pre-wrap;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+
+    main {
+      min-width: 0;
+      width: 100%;
     }
   }
 }

@@ -1,3 +1,5 @@
+@use '../../../../styles/variables' as *;
+
 .container {
   margin: 2rem 3rem 0 0;
   max-width: 1000px;
@@ -47,6 +49,13 @@
     .error-message {
       margin: 0;
       color: var(--mat-sys-error);
+    }
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    .comment-list,
+    form {
+      padding-left: 1rem;
     }
   }
 }

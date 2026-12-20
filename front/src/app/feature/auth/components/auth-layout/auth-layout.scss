@@ -1,3 +1,5 @@
+@use '../../../../styles/variables' as *;
+
 :host {
   width: 100%;
 }
@@ -25,5 +27,12 @@
     width: min(500px, 100%);
     min-width: 200px;
     align-self: center;
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    main {
+      box-sizing: border-box;
+      padding: 0 1rem 0 1rem;
+    }
   }
 }
