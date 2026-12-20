@@ -3,11 +3,11 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SubscribedList } from '@feature/topic/components/subscribed-list/subscribed-list';
-import { Form } from '@feature/user/components/form/form';
+import { UserForm } from '@feature/user/components/user-form/user-form';
 import { Profile } from './profile';
 
 @Component({
-  selector: 'mdd-form',
+  selector: 'mdd-user-form',
   template: '',
 })
 class FormStub {}
@@ -26,7 +26,7 @@ describe('Profile', () => {
     TestBed.configureTestingModule({
       imports: [Profile, FormStub, SubscribedListStub],
     }).overrideComponent(Profile, {
-      remove: { imports: [Form, SubscribedList] },
+      remove: { imports: [UserForm, SubscribedList] },
       add: { imports: [FormStub, SubscribedListStub] },
     });
     await TestBed.compileComponents();
@@ -42,7 +42,7 @@ describe('Profile', () => {
   });
 
   it('renders the divider after the user form', () => {
-    expect(fixture.nativeElement.querySelector('mdd-form + mat-divider')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('mdd-user-form + mat-divider')).not.toBeNull();
   });
 
   it('renders the form, divider and subscribed list in order', () => {

@@ -10,11 +10,11 @@ import { CommentList } from '../comment-list/comment-list';
 
 @Component({
   imports: [CommentList, DatePipe, MddBackButton],
-  selector: 'mdd-details',
-  styleUrl: './details.scss',
-  templateUrl: './details.html',
+  selector: 'mdd-post-details',
+  styleUrl: './post-details.scss',
+  templateUrl: './post-details.html',
 })
-export class Details implements OnInit {
+export class PostDetails implements OnInit {
   private postService = inject(Post);
   private activatedRoute = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);

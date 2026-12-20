@@ -4,16 +4,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ITopic } from '@core/models/topic.interface';
 import { Topic } from '@core/services/topic';
 import { of } from 'rxjs';
-import { List } from './list';
+import { TopicList } from './topic-list';
 
 const topics: ITopic[] = [
   { id: 1, title: 'Frontend', description: 'Frontend development', subscribed: false },
   { id: 2, title: 'Backend', description: 'Backend development', subscribed: true },
 ];
 
-describe('List', () => {
-  let component: List;
-  let fixture: ComponentFixture<List>;
+describe('TopicList', () => {
+  let component: TopicList;
+  let fixture: ComponentFixture<TopicList>;
 
   const topicService = {
     all: vi.fn(() => of(topics)),
@@ -21,11 +21,11 @@ describe('List', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [List],
+      imports: [TopicList],
       providers: [{ provide: Topic, useValue: topicService }],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(List);
+    fixture = TestBed.createComponent(TopicList);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
@@ -54,19 +54,19 @@ describe('List', () => {
   });
 });
 
-describe('List integration', () => {
-  let component: List;
-  let fixture: ComponentFixture<List>;
+describe('TopicList integration', () => {
+  let component: TopicList;
+  let fixture: ComponentFixture<TopicList>;
   let http: HttpTestingController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [List],
+      imports: [TopicList],
       providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     http = TestBed.inject(HttpTestingController);
-    fixture = TestBed.createComponent(List);
+    fixture = TestBed.createComponent(TopicList);
     component = fixture.componentInstance;
   });
 

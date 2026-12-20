@@ -1,6 +1,6 @@
 <div class="container">
   @for (topic of topics(); track topic.id) {
-    <mdd-item
+    <mdd-topic-item
       [topic]="topic"
       [label]="topic.subscribed ? 'S\'abonner' : 'Déjà abonné'"
       [disabled]="topic.subscribed"

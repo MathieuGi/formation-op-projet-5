@@ -1,20 +1,20 @@
 import { Routes } from '@angular/router';
-import { Create } from './components/create/create';
-import { Details } from './components/details/details';
-import { List } from './components/list/list';
+import { PostCreate } from './components/post-create/post-create';
+import { PostDetails } from './components/post-details/post-details';
+import { PostList } from './components/post-list/post-list';
 
 export const postRoutes: Routes = [
   {
     path: '',
-    component: List,
+    component: PostList,
   },
   {
     path: ':id/details',
-    component: Details,
+    component: PostDetails,
   },
   {
     path: 'create',
-    component: Create,
+    component: PostCreate,
   },
   {
     path: '**',

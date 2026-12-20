@@ -15,11 +15,11 @@ type PostFormModel = Omit<PostRequest, 'topic_id'> & {
 
 @Component({
   imports: [FormField, MddBackButton],
-  selector: 'mdd-create',
-  styleUrl: './create.scss',
-  templateUrl: './create.html',
+  selector: 'mdd-post-create',
+  styleUrl: './post-create.scss',
+  templateUrl: './post-create.html',
 })
-export class Create implements OnInit {
+export class PostCreate implements OnInit {
   private readonly postService = inject(Post);
   private readonly topicService = inject(Topic);
   private readonly router = inject(Router);

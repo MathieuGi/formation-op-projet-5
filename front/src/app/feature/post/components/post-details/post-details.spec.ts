@@ -8,7 +8,7 @@ import { Post } from '@feature/post/services/post';
 import { MddBackButton } from '@shared/components/mdd-back-button/mdd-back-button';
 import { of } from 'rxjs';
 import { CommentList } from '../comment-list/comment-list';
-import { Details } from './details';
+import { PostDetails } from './post-details';
 
 @Component({
   selector: 'mdd-comment-list',
@@ -18,7 +18,7 @@ class CommentListStub {
   readonly postId = input.required<string>();
 }
 
-describe('Details', () => {
+describe('PostDetails', () => {
   let harness: RouterTestingHarness;
   const post: IPost = {
     id: 42,
@@ -35,10 +35,10 @@ describe('Details', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([{ path: 'posts/:id/details', component: Details }]),
+        provideRouter([{ path: 'posts/:id/details', component: PostDetails }]),
         { provide: Post, useValue: postService },
       ],
-    }).overrideComponent(Details, {
+    }).overrideComponent(PostDetails, {
       remove: { imports: [CommentList] },
       add: { imports: [CommentListStub] },
     });
@@ -48,11 +48,11 @@ describe('Details', () => {
   });
 
   it('should create', () => {
-    expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(Details);
+    expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(PostDetails);
   });
 
   it('loads the post identified by the route', () => {
-    const component = harness.routeDebugElement?.componentInstance as Details;
+    const component = harness.routeDebugElement?.componentInstance as PostDetails;
 
     expect(postService.getById).toHaveBeenCalledWith('42');
     expect(component.post()).toEqual(post);

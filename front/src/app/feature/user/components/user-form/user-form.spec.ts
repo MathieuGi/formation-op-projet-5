@@ -3,11 +3,11 @@ import { Session } from '@core/services/session';
 import { IUser } from '@core/models/user.interface';
 import { User } from '@feature/user/services/user';
 import { of, throwError } from 'rxjs';
-import { Form } from './form';
+import { UserForm } from './user-form';
 
-describe('Form', () => {
-  let component: Form;
-  let fixture: ComponentFixture<Form>;
+describe('UserForm', () => {
+  let component: UserForm;
+  let fixture: ComponentFixture<UserForm>;
   const currentUser: IUser = {
     username: 'test-user',
     email: 'test@example.com',
@@ -20,14 +20,14 @@ describe('Form', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Form],
+      imports: [UserForm],
       providers: [
         { provide: User, useValue: userServiceMock },
         { provide: Session, useValue: sessionServiceMock },
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Form);
+    fixture = TestBed.createComponent(UserForm);
     component = fixture.componentInstance;
     fixture.detectChanges();
     await fixture.whenStable();

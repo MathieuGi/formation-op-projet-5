@@ -3,11 +3,11 @@ import { ITopic } from '@core/models/topic.interface';
 
 @Component({
   imports: [],
-  selector: 'mdd-item',
-  styleUrl: './item.scss',
-  templateUrl: './item.html',
+  selector: 'mdd-topic-item',
+  styleUrl: './topic-item.scss',
+  templateUrl: './topic-item.html',
 })
-export class Item {
+export class TopicItem {
   topic = input.required<ITopic>();
   label = input.required<string>();
   disabled = input<boolean>(false);

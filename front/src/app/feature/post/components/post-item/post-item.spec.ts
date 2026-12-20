@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { IPost } from '@core/models/post.interface';
-import { Item } from './item';
+import { PostItem } from './post-item';
 
-describe('Item', () => {
-  let component: Item;
-  let fixture: ComponentFixture<Item>;
+describe('PostItem', () => {
+  let component: PostItem;
+  let fixture: ComponentFixture<PostItem>;
   const post: IPost = {
     id: 1,
     title: 'Post title',
@@ -17,11 +17,11 @@ describe('Item', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Item],
+      imports: [PostItem],
       providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Item);
+    fixture = TestBed.createComponent(PostItem);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('post', post);
     fixture.detectChanges();

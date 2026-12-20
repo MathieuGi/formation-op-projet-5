@@ -1,5 +1,5 @@
 <div class="container">
   @for (topic of topics(); track topic.id) {
-    <mdd-item [topic]="topic" label="Se désabonner" (onClick)="unsubscribe($event)" />
+    <mdd-topic-item [topic]="topic" label="Se désabonner" (onClick)="unsubscribe($event)" />
   }
 </div>

@@ -11,11 +11,11 @@ type ProfileModel = Omit<IUser, 'password'> & { password: string };
 
 @Component({
   imports: [MddInput],
-  selector: 'mdd-form',
-  styleUrl: './form.scss',
-  templateUrl: './form.html',
+  selector: 'mdd-user-form',
+  styleUrl: './user-form.scss',
+  templateUrl: './user-form.html',
 })
-export class Form implements OnInit {
+export class UserForm implements OnInit {
   private userService = inject(User);
   private sessionService = inject(Session);
   private destroyRef = inject(DestroyRef);

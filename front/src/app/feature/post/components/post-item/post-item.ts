@@ -5,10 +5,10 @@ import { IPost } from '@core/models/post.interface';
 
 @Component({
   imports: [DatePipe, SlicePipe, RouterLink],
-  selector: 'mdd-item',
-  styleUrl: './item.scss',
-  templateUrl: './item.html',
+  selector: 'mdd-post-item',
+  styleUrl: './post-item.scss',
+  templateUrl: './post-item.html',
 })
-export class Item {
+export class PostItem {
   post = input.required<IPost>();
 }

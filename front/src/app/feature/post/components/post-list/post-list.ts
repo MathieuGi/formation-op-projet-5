@@ -5,15 +5,15 @@ import { RouterLink } from '@angular/router';
 import { IPost } from '@core/models/post.interface';
 import { Post } from '@feature/post/services/post';
 import { take } from 'rxjs';
-import { Item } from '../item/item';
+import { PostItem } from '../post-item/post-item';
 
 @Component({
-  imports: [MatIconModule, RouterLink, Item],
-  selector: 'mdd-list',
-  styleUrl: './list.scss',
-  templateUrl: './list.html',
+  imports: [MatIconModule, RouterLink, PostItem],
+  selector: 'mdd-post-list',
+  styleUrl: './post-list.scss',
+  templateUrl: './post-list.html',
 })
-export class List implements OnInit {
+export class PostList implements OnInit {
   private destroyRef = inject(DestroyRef);
   private postService = inject(Post);
 

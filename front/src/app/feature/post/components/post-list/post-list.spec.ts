@@ -3,11 +3,11 @@ import { provideRouter } from '@angular/router';
 import { IPost } from '@core/models/post.interface';
 import { Post } from '@feature/post/services/post';
 import { of } from 'rxjs';
-import { List } from './list';
+import { PostList } from './post-list';
 
-describe('List', () => {
-  let component: List;
-  let fixture: ComponentFixture<List>;
+describe('PostList', () => {
+  let component: PostList;
+  let fixture: ComponentFixture<PostList>;
 
   const posts: IPost[] = [
     {
@@ -41,11 +41,11 @@ describe('List', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [List],
+      imports: [PostList],
       providers: [provideRouter([]), { provide: Post, useValue: postService }],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(List);
+    fixture = TestBed.createComponent(PostList);
     component = fixture.componentInstance;
     fixture.detectChanges();
     await fixture.whenStable();

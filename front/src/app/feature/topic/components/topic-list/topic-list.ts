@@ -4,15 +4,15 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ITopic } from '@core/models/topic.interface';
 import { Topic } from '@core/services/topic';
 import { take } from 'rxjs';
-import { Item } from '../item/item';
+import { TopicItem } from '../topic-item/topic-item';
 
 @Component({
-  imports: [CommonModule, Item],
-  selector: 'mdd-list',
-  styleUrl: './list.scss',
-  templateUrl: './list.html',
+  imports: [CommonModule, TopicItem],
+  selector: 'mdd-topic-list',
+  styleUrl: './topic-list.scss',
+  templateUrl: './topic-list.html',
 })
-export class List implements OnInit {
+export class TopicList implements OnInit {
   topicService = inject(Topic);
   destroyRef = inject(DestroyRef);
 

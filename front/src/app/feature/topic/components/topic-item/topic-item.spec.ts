@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ITopic } from '@core/models/topic.interface';
-import { Item } from './item';
+import { TopicItem } from './topic-item';
 
 const topicData: ITopic = {
   id: 1,
@@ -11,18 +11,18 @@ const topicData: ITopic = {
 };
 
 @Component({
-  imports: [Item],
+  imports: [TopicItem],
   template: `
-    <mdd-item [topic]="topic">
+    <mdd-topic-item [topic]="topic">
       <button data-testid="projected-action">Action</button>
-    </mdd-item>
+    </mdd-topic-item>
   `,
 })
 class ItemHost {
   topic = topicData;
 }
 
-describe('Item', () => {
+describe('TopicItem', () => {
   let fixture: ComponentFixture<ItemHost>;
 
   beforeEach(async () => {

@@ -6,11 +6,11 @@ import { Topic } from '@core/services/topic';
 import { Post } from '@feature/post/services/post';
 import { MddBackButton } from '@shared/components/mdd-back-button/mdd-back-button';
 import { of } from 'rxjs';
-import { Create } from './create';
+import { PostCreate } from './post-create';
 
-describe('Create', () => {
-  let component: Create;
-  let fixture: ComponentFixture<Create>;
+describe('PostCreate', () => {
+  let component: PostCreate;
+  let fixture: ComponentFixture<PostCreate>;
   let router: Router;
 
   const topics: ITopic[] = [
@@ -26,7 +26,7 @@ describe('Create', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Create],
+      imports: [PostCreate],
       providers: [
         provideRouter([]),
         { provide: Topic, useValue: topicService },
@@ -34,7 +34,7 @@ describe('Create', () => {
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Create);
+    fixture = TestBed.createComponent(PostCreate);
     component = fixture.componentInstance;
     router = TestBed.inject(Router);
     vi.spyOn(router, 'navigate').mockResolvedValue(true);

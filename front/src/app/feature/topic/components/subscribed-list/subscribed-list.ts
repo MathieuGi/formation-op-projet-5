@@ -3,10 +3,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ITopic } from '@core/models/topic.interface';
 import { Topic } from '@core/services/topic';
 import { take } from 'rxjs';
-import { Item } from '../item/item';
+import { TopicItem } from '../topic-item/topic-item';
 
 @Component({
-  imports: [Item],
+  imports: [TopicItem],
   selector: 'mdd-subscribed-list',
   styleUrl: './subscribed-list.scss',
   templateUrl: './subscribed-list.html',

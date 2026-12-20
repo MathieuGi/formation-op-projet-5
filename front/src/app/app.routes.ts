@@ -5,7 +5,7 @@ import { authGuard } from '@core/guards/auth-guard';
 import { postRoutes } from '@feature/post/post.routes';
 import { AuthLayout } from '@feature/auth/components/auth-layout/auth-layout';
 import { authRoutes } from '@feature/auth/auth.routes';
-import { List } from '@feature/topic/components/list/list';
+import { TopicList } from '@feature/topic/components/topic-list/topic-list';
 import { Profile } from './pages/profile/profile';
 
 export const routes: Routes = [
@@ -28,7 +28,7 @@ export const routes: Routes = [
   {
     path: 'topics',
     canActivate: [authGuard],
-    component: List,
+    component: TopicList,
   },
   {
     path: 'profile',
