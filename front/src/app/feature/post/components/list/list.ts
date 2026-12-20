@@ -17,7 +17,7 @@ export class List implements OnInit {
   private destroyRef = inject(DestroyRef);
   private postService = inject(Post);
 
-  public orderByAsc = signal<boolean>(true);
+  public orderByAsc = signal<boolean>(false);
   public posts = signal<IPost[]>([]);
   public orderedPosts = computed(() =>
     [...this.posts()].sort((a, b) => {
