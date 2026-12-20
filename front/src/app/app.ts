@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
+import { MddHeader } from '@core/layouts/mdd-header/mdd-header';
 import { Session } from '@core/services/session';
-import { MddHeader } from '@shared/components/mdd-header/mdd-header';
 
 @Component({
   imports: [RouterOutlet, MddHeader, CommonModule],
