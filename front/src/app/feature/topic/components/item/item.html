@@ -2,6 +2,8 @@
   <h2 class="title" data-testid="title">{{ topic().title }}</h2>
   <p class="description" data-testid="description">{{ topic().description }}</p>
   <div class="action">
-    <ng-content></ng-content>
+    <button class="btn btn-primary" (click)="handleClick()" [disabled]="disabled()">
+      {{ label() }}
+    </button>
   </div>
 </div>

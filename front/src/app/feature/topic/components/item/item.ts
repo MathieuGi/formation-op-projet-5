@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { ITopic } from '@core/models/topic.interface';
 
 @Component({
@@ -9,4 +9,11 @@ import { ITopic } from '@core/models/topic.interface';
 })
 export class Item {
   topic = input.required<ITopic>();
+  label = input.required<string>();
+  disabled = input<boolean>(false);
+  onClick = output<ITopic>();
+
+  handleClick() {
+    this.onClick.emit(this.topic());
+  }
 }
