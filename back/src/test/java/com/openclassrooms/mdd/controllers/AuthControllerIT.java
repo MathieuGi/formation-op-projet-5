@@ -61,8 +61,8 @@ class AuthControllerIT extends AbstractIntegrationTest {
             duplicateRequest.setPassword("Password1!");
 
             postJson("/api/auth/register", duplicateRequest)
-                    .andExpect(status().isConflict())
-                    .andExpect(jsonPath("$.code").value("ENTITY_EXISTS"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.code").value("EMAIL_EXISTS"))
                     .andExpect(jsonPath("$.message").value("This email already exists"));
         }
 

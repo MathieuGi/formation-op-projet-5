@@ -2,6 +2,7 @@ package com.openclassrooms.mdd.services;
 
 import com.openclassrooms.mdd.dto.requests.RegisterRequest;
 import com.openclassrooms.mdd.dto.requests.UserRequest;
+import com.openclassrooms.mdd.exceptions.BadRequestException;
 import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;
@@ -76,7 +77,7 @@ class UserServiceTest {
             when(userRepository.existsByEmail(request.getEmail())).thenReturn(true);
 
             assertThatThrownBy(() -> userService.save(request, "encoded-password"))
-                    .isInstanceOf(EntityExistsException.class)
+                    .isInstanceOf(BadRequestException.class)
                     .hasMessage("This email already exists");
 
             verify(userRepository, never()).save(any(User.class));
@@ -90,7 +91,7 @@ class UserServiceTest {
             when(userRepository.existsByUsername(request.getUsername())).thenReturn(true);
 
             assertThatThrownBy(() -> userService.save(request, "encoded-password"))
-                    .isInstanceOf(EntityExistsException.class)
+                    .isInstanceOf(BadRequestException.class)
                     .hasMessage("This username already exists");
 
             verify(userRepository, never()).save(any(User.class));
