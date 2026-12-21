@@ -49,7 +49,7 @@ describe('Profile', () => {
     const container = fixture.nativeElement.querySelector('.container');
 
     expect(container.children).toHaveLength(3);
-    expect(container.children[0].tagName).toBe('MDD-FORM');
+    expect(container.children[0].tagName).toBe('MDD-USER-FORM');
     expect(container.children[1].tagName).toBe('MAT-DIVIDER');
     expect(container.children[2].tagName).toBe('MDD-SUBSCRIBED-LIST');
   });
@@ -102,9 +102,7 @@ describe('Profile integration', () => {
   });
 
   it('updates the user profile', async () => {
-    const usernameInput = fixture.nativeElement.querySelector(
-      'input#username',
-    ) as HTMLInputElement;
+    const usernameInput = fixture.nativeElement.querySelector('input#username') as HTMLInputElement;
     usernameInput.value = 'updated-user';
     usernameInput.dispatchEvent(new Event('input', { bubbles: true }));
     await fixture.whenStable();
@@ -131,7 +129,7 @@ describe('Profile integration', () => {
 
   it('unsubscribes from a topic', () => {
     const unsubscribeButton = fixture.nativeElement.querySelector(
-      '[data-testid="btn-unsub"]',
+      '[data-testid="topic-action"]',
     ) as HTMLButtonElement;
     unsubscribeButton.click();
 

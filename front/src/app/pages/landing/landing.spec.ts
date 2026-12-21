@@ -30,7 +30,7 @@ describe('Landing', () => {
     const logo = harness.routeNativeElement?.querySelector('img') as HTMLImageElement;
 
     expect(logo.src).toContain('/logo_p6.png');
-    expect(logo.alt).toBe('logo');
+    expect(logo.alt).toBe('Logo MDD');
   });
 
   it('displays the login and registration buttons', () => {

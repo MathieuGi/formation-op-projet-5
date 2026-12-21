@@ -56,7 +56,7 @@ describe('MddHeader', () => {
     ) as HTMLElement;
 
     expect(logo.src).toContain('/logo_p6.png');
-    expect(logo.alt).toBe('logo');
+    expect(logo.alt).toBe('Logo MDD');
     expect(profileIcon.textContent).toContain('person');
   });
 

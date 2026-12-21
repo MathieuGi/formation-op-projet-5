@@ -42,14 +42,14 @@ describe('SubscribedList', () => {
     expect(component.topics()).toEqual(topics);
     expect(fixture.nativeElement.textContent).toContain('Frontend');
     expect(fixture.nativeElement.textContent).toContain('Backend');
-    expect(fixture.nativeElement.querySelectorAll('[data-testid="btn-unsub"]')).toHaveLength(2);
+    expect(fixture.nativeElement.querySelectorAll('[data-testid="topic-action"]')).toHaveLength(2);
   });
 
   it('unsubscribes from a topic and reloads the subscribed topics', () => {
     fixture.detectChanges();
 
     const unsubscribeButton = fixture.nativeElement.querySelector(
-      '[data-testid="btn-unsub"]',
+      '[data-testid="topic-action"]',
     ) as HTMLButtonElement;
     unsubscribeButton.click();
 
@@ -98,7 +98,7 @@ describe('SubscribedList integration', () => {
     fixture.detectChanges();
 
     const unsubscribeButton = fixture.nativeElement.querySelector(
-      '[data-testid="btn-unsub"]',
+      '[data-testid="topic-action"]',
     ) as HTMLButtonElement;
     unsubscribeButton.click();
 
@@ -115,6 +115,6 @@ describe('SubscribedList integration', () => {
     expect(component.topics()).toEqual([topics[1]]);
     expect(fixture.nativeElement.textContent).not.toContain('Frontend');
     expect(fixture.nativeElement.textContent).toContain('Backend');
-    expect(fixture.nativeElement.querySelectorAll('[data-testid="btn-unsub"]')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelectorAll('[data-testid="topic-action"]')).toHaveLength(1);
   });
 });

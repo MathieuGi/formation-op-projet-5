@@ -1,22 +1,13 @@
-import { Component, input } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { IPost } from '@core/models/post.interface';
+import { Comment } from '@feature/post/services/comment';
 import { Post } from '@feature/post/services/post';
 import { MddBackButton } from '@shared/components/mdd-back-button/mdd-back-button';
 import { of } from 'rxjs';
-import { CommentList } from '../comment-list/comment-list';
 import { PostDetails } from './post-details';
-
-@Component({
-  selector: 'mdd-comment-list',
-  template: '',
-})
-class CommentListStub {
-  readonly postId = input.required<string>();
-}
 
 describe('PostDetails', () => {
   let harness: RouterTestingHarness;
@@ -31,16 +22,17 @@ describe('PostDetails', () => {
   const postService = {
     getById: vi.fn(() => of(post)),
   };
+  const commentService = {
+    all: vi.fn(() => of([])),
+  };
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: 'posts/:id/details', component: PostDetails }]),
         { provide: Post, useValue: postService },
+        { provide: Comment, useValue: commentService },
       ],
-    }).overrideComponent(PostDetails, {
-      remove: { imports: [CommentList] },
-      add: { imports: [CommentListStub] },
     });
     await TestBed.compileComponents();
 
@@ -90,10 +82,57 @@ describe('PostDetails', () => {
     const commentListElement = element.querySelector(
       '[data-testid="comment-list"]',
     ) as HTMLElement;
-    const commentList = harness.routeDebugElement?.query(By.directive(CommentListStub))
-      .componentInstance as CommentListStub;
+    const commentList = harness.routeDebugElement?.query(By.css('mdd-comment-list'))
+      .componentInstance;
 
     expect(commentListElement).not.toBeNull();
     expect(commentList.postId()).toBe('42');
+  });
+});
+
+describe('PostDetails component fixture', () => {
+  let fixture: ComponentFixture<PostDetails>;
+  const post: IPost = {
+    id: 42,
+    title: 'Post title',
+    content: 'Post content',
+    author_name: 'test-user',
+    topic_title: 'Frontend',
+    created_at: new Date(2024, 5, 7),
+  };
+  const postService = {
+    getById: vi.fn(() => of(post)),
+  };
+  const commentService = {
+    all: vi.fn(() => of([])),
+  };
+
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      imports: [PostDetails],
+      providers: [
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
+        },
+        { provide: Post, useValue: postService },
+        { provide: Comment, useValue: commentService },
+      ],
+    });
+    await TestBed.compileComponents();
+
+    fixture = TestBed.createComponent(PostDetails);
+    fixture.detectChanges();
+    await fixture.whenStable();
+  });
+
+  it('renders the post loaded from the route', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const title = element.querySelector('[data-testid="post-title"]') as HTMLElement;
+    const content = element.querySelector('[data-testid="post-content"]') as HTMLElement;
+
+    expect(postService.getById).toHaveBeenCalledWith('42');
+    expect(title.textContent).toContain(post.title);
+    expect(content.textContent).toContain(post.content);
   });
 });

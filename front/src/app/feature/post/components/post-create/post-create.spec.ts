@@ -5,7 +5,7 @@ import { ITopic } from '@core/models/topic.interface';
 import { Topic } from '@core/services/topic';
 import { Post } from '@feature/post/services/post';
 import { MddBackButton } from '@shared/components/mdd-back-button/mdd-back-button';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { PostCreate } from './post-create';
 
 describe('PostCreate', () => {
@@ -121,5 +121,36 @@ describe('PostCreate', () => {
       topic_id: 1,
     });
     expect(router.navigate).toHaveBeenCalledWith(['/posts']);
+  });
+
+  it('displays an error when post creation fails', async () => {
+    postService.create.mockReturnValueOnce(throwError(() => new Error('API error')));
+
+    const titleInput = fixture.nativeElement.querySelector('#title') as HTMLInputElement;
+    const contentTextarea = fixture.nativeElement.querySelector(
+      '#content',
+    ) as HTMLTextAreaElement;
+    const topicSelect = fixture.nativeElement.querySelector('#topic') as HTMLSelectElement;
+
+    titleInput.value = 'Post title';
+    titleInput.dispatchEvent(new Event('input', { bubbles: true }));
+    contentTextarea.value = 'Post content';
+    contentTextarea.dispatchEvent(new Event('input', { bubbles: true }));
+    topicSelect.value = '1';
+    topicSelect.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const submitButton = fixture.nativeElement.querySelector(
+      'button[type="submit"]',
+    ) as HTMLButtonElement;
+    submitButton.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(component.error()).toBe("Impossible de créer l'article.");
+    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain(
+      "Impossible de créer l'article.",
+    );
   });
 });

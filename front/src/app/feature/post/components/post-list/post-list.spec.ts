@@ -55,24 +55,24 @@ describe('PostList', () => {
     expect(component).toBeTruthy();
   });
 
-  it('loads posts and sorts them from oldest to newest', () => {
+  it('loads posts and sorts them from newest to the oldest', () => {
     expect(postService.feed).toHaveBeenCalledOnce();
-    expect(component.orderedPosts().map((post) => post.id)).toEqual([1, 3, 2]);
+    expect(component.orderedPosts().map((post) => post.id)).toEqual([2, 3, 1]);
   });
 
   it('toggles the order and updates the arrow direction', () => {
     const orderControl = fixture.nativeElement.querySelector('.order-by') as HTMLElement;
 
     expect(fixture.nativeElement.querySelector('mat-icon').textContent).toContain(
-      'keyboard_arrow_up',
+      'keyboard_arrow_down',
     );
 
     orderControl.click();
     fixture.detectChanges();
 
-    expect(component.orderedPosts().map((post) => post.id)).toEqual([2, 3, 1]);
+    expect(component.orderedPosts().map((post) => post.id)).toEqual([1, 3, 2]);
     expect(fixture.nativeElement.querySelector('mat-icon').textContent).toContain(
-      'keyboard_arrow_down',
+      'keyboard_arrow_up',
     );
   });
 });

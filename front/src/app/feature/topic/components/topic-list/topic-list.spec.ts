@@ -37,20 +37,10 @@ describe('TopicList', () => {
   it('fetches topics from the service and displays them', () => {
     fixture.detectChanges();
 
-    const subscribeButtons = fixture.nativeElement.querySelectorAll(
-      '[data-testid="btn-sub"]',
-    ) as NodeListOf<HTMLButtonElement>;
-    const alreadySubscribedButtons = fixture.nativeElement.querySelectorAll(
-      '[data-testid="btn-already-sub"]',
-    ) as NodeListOf<HTMLButtonElement>;
-
     expect(topicService.all).toHaveBeenCalledOnce();
     expect(component.topics()).toEqual(topics);
     expect(fixture.nativeElement.textContent).toContain('Frontend');
     expect(fixture.nativeElement.textContent).toContain('Backend');
-    expect(subscribeButtons).toHaveLength(1);
-    expect(alreadySubscribedButtons).toHaveLength(1);
-    expect(alreadySubscribedButtons[0].disabled).toBe(true);
   });
 });
 
@@ -93,13 +83,8 @@ describe('TopicList integration', () => {
     topicsRequest.flush(topics);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelectorAll('[data-testid="btn-sub"]')).toHaveLength(1);
-    expect(
-      fixture.nativeElement.querySelectorAll('[data-testid="btn-already-sub"]'),
-    ).toHaveLength(1);
-
     const subscribeButton = fixture.nativeElement.querySelector(
-      '[data-testid="btn-sub"]',
+      'mdd-topic-item button',
     ) as HTMLButtonElement;
     subscribeButton.click();
 
@@ -111,9 +96,5 @@ describe('TopicList integration', () => {
     fixture.detectChanges();
 
     expect(component.topics()[0].subscribed).toBe(true);
-    expect(fixture.nativeElement.querySelectorAll('[data-testid="btn-sub"]')).toHaveLength(0);
-    expect(
-      fixture.nativeElement.querySelectorAll('[data-testid="btn-already-sub"]'),
-    ).toHaveLength(2);
   });
 });

@@ -2,7 +2,12 @@
   <h2 class="title" data-testid="title">{{ topic().title }}</h2>
   <p class="description" data-testid="description">{{ topic().description }}</p>
   <div class="action">
-    <button class="btn btn-primary" (click)="handleClick()" [disabled]="disabled()">
+    <button
+      class="btn btn-primary"
+      (click)="handleClick()"
+      [disabled]="disabled()"
+      data-testid="topic-action"
+    >
       {{ label() }}
     </button>
   </div>
