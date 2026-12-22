@@ -1,20 +1,24 @@
 import { Routes } from '@angular/router';
-import { PostCreate } from './components/post-create/post-create';
-import { PostDetails } from './components/post-details/post-details';
-import { PostList } from './components/post-list/post-list';
 
 export const postRoutes: Routes = [
   {
     path: '',
-    component: PostList,
+    loadComponent: () =>
+      import('@feature/post/components/post-list/post-list').then((module) => module.PostList),
   },
   {
     path: ':id/details',
-    component: PostDetails,
+    loadComponent: () =>
+      import('@feature/post/components/post-details/post-details').then(
+        (module) => module.PostDetails,
+      ),
   },
   {
     path: 'create',
-    component: PostCreate,
+    loadComponent: () =>
+      import('@feature/post/components/post-create/post-create').then(
+        (module) => module.PostCreate,
+      ),
   },
   {
     path: '**',

@@ -1,14 +1,14 @@
 import { Routes } from '@angular/router';
-import { Login } from './components/login/login';
-import { Register } from './components/register/register';
 
 export const authRoutes: Routes = [
   {
     path: 'login',
-    component: Login,
+    loadComponent: () =>
+      import('@feature/auth/components/login/login').then((module) => module.Login),
   },
   {
     path: 'register',
-    component: Register,
+    loadComponent: () =>
+      import('@feature/auth/components/register/register').then((module) => module.Register),
   },
 ];

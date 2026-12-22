@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -6,7 +7,14 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Session } from '@core/services/session';
 
 @Component({
-  imports: [MatToolbarModule, MatButtonModule, MatIconModule, RouterLink, RouterLinkActive],
+  imports: [
+    MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
+    RouterLink,
+    RouterLinkActive,
+    NgOptimizedImage,
+  ],
   selector: 'mdd-header',
   styleUrl: './mdd-header.scss',
   templateUrl: './mdd-header.html',

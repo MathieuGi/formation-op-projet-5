@@ -1,39 +1,37 @@
 import { Routes } from '@angular/router';
-import { Landing } from './pages/landing/landing';
-import { unauthGuard } from '@core/guards/unauth-guard';
 import { authGuard } from '@core/guards/auth-guard';
-import { postRoutes } from '@feature/post/post.routes';
-import { AuthLayout } from '@feature/auth/components/auth-layout/auth-layout';
-import { authRoutes } from '@feature/auth/auth.routes';
-import { TopicList } from '@feature/topic/components/topic-list/topic-list';
-import { Profile } from './pages/profile/profile';
+import { unauthGuard } from '@core/guards/unauth-guard';
 
 export const routes: Routes = [
   {
     path: '',
     canActivate: [unauthGuard],
-    component: Landing,
+    loadComponent: () => import('./pages/landing/landing').then((module) => module.Landing),
   },
   {
     path: 'auth',
     canActivate: [unauthGuard],
-    component: AuthLayout,
-    children: authRoutes,
+    loadComponent: () =>
+      import('@feature/auth/components/auth-layout/auth-layout').then(
+        (module) => module.AuthLayout,
+      ),
+    loadChildren: () => import('@feature/auth/auth.routes').then((module) => module.authRoutes),
   },
   {
     path: 'posts',
     canActivate: [authGuard],
-    children: postRoutes,
+    loadChildren: () => import('@feature/post/post.routes').then((module) => module.postRoutes),
   },
   {
     path: 'topics',
     canActivate: [authGuard],
-    component: TopicList,
+    loadComponent: () =>
+      import('@feature/topic/components/topic-list/topic-list').then((module) => module.TopicList),
   },
   {
     path: 'profile',
     canActivate: [authGuard],
-    component: Profile,
+    loadComponent: () => import('./pages/profile/profile').then((module) => module.Profile),
   },
   {
     path: '**',
