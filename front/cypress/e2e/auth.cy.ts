@@ -1,4 +1,4 @@
-describe('template spec', () => {
+describe('Auth e2e', () => {
   beforeEach(() => {
     cy.clearLocalStorage();
   });

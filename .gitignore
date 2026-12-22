@@ -1,1 +1,3 @@
 back/htmlReport/
+front/coverage-e2e/
+front/.nyc_output/

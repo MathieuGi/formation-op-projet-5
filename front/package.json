@@ -8,9 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test:coverage": "ng test --coverage",
     "test": "ng test",
-    "e2e:coverage": "npx nyc report --reporter=lcov --reporter=text-summary",
     "cypress:open": "cypress open",
-    "cypress:run": "cypress run"
+    "cypress:run": "cypress run --browser chrome"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
@@ -30,8 +29,10 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "cypress": "^16.6.0",
+    "cypress-monocart-coverage": "^1.0.1",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
