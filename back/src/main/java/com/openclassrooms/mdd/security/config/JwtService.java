@@ -12,6 +12,10 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.function.Function;
 
+/**
+ * Generates and validates JWT tokens used for authentication.
+ * Tokens are signed with an HMAC-SHA256 key configured by the application.
+ */
 @Component
 public class JwtService {
     @Value("${app.jwt.secret}")
@@ -20,6 +24,12 @@ public class JwtService {
     @Value("${app.jwt.expiration:86400000}")
     private Long jwtExpiration;
 
+    /**
+     * Generates a JWT token whose subject is the user's username.
+     *
+     * @param userDetails user to include in the token
+     * @return the signed JWT token
+     */
     public String generateToken(UserDetails userDetails) {
         return Jwts.builder()
                 .subject(userDetails.getUsername())
@@ -33,6 +43,13 @@ public class JwtService {
         return extractClaim(jwt, Claims::getSubject);
     }
 
+    /**
+     * Checks that the token belongs to the expected user and has not expired.
+     *
+     * @param jwt JWT token to validate
+     * @param userDetails user expected to own the token
+     * @return {@code true} if the token is valid; {@code false} otherwise
+     */
     public boolean isValidToken(String jwt, UserDetails userDetails) {
         final String username = extractUsername(jwt);
 

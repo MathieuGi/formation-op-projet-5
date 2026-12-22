@@ -28,6 +28,12 @@ public class PostService {
         return this.postMapper.toDto(posts);
     }
 
+    /**
+     * Returns posts from topics to which the currently authenticated user is subscribed,
+     * ordered by descending creation date.
+     *
+     * @return the user's subscribed posts
+     */
     public List<PostResponse> findFeed() {
         User me = this.userService.me();
         List<Post> posts = this.postRepository.findAllByTopic_subscribers_IdOrderByCreatedAtDesc(me.getId());

@@ -50,6 +50,14 @@ public class TopicService {
         return this.topicRepository.getReferenceById(id);
     }
 
+    /**
+     * Adds the topic to the subscriptions of the currently authenticated user.
+     *
+     * @param id topic identifier
+     * @throws jakarta.persistence.EntityNotFoundException if the topic does not exist
+     * @throws com.openclassrooms.mdd.exceptions.BadRequestException
+     * if the user is already subscribed
+     */
     @Transactional
     public void subscribe(int id) {
         User me = userService.me();

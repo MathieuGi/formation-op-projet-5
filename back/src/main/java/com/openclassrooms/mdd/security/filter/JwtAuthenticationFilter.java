@@ -30,6 +30,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
 
+    /**
+     * Extracts the Bearer token from the Authorization header, validates it,
+     * and initializes the Spring Security authentication context for the request.
+     * Missing or invalid tokens produce an HTTP 401 response.
+     *
+     * @param request HTTP request
+     * @param response HTTP response
+     * @param filterChain remaining filter chain
+     * @throws ServletException if servlet processing fails
+     * @throws IOException if the response cannot be written
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         final String authHeader = request.getHeader("Authorization");

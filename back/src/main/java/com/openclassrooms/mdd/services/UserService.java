@@ -40,6 +40,15 @@ public class UserService implements UserDetailsService {
         return userRepository.save(user);
     }
 
+    /**
+     * Updates the profile of the currently authenticated user.
+     * The password is re-encoded only when a new value is provided.
+     *
+     * @param request updated profile details
+     * @return the updated user
+     * @throws jakarta.persistence.EntityExistsException
+     * if the email address or username is already used
+     */
     @Transactional
     public User updateMe(UserRequest request) {
         User user = me();
@@ -63,6 +72,11 @@ public class UserService implements UserDetailsService {
         return userRepository.save(user);
     }
 
+    /**
+     * Retrieves the currently authenticated user from the Spring Security context.
+     *
+     * @return the current user, or {@code null} if no user is authenticated
+     */
     public User me() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || authentication instanceof AnonymousAuthenticationToken) {
