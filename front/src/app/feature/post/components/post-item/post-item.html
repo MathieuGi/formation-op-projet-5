@@ -1,5 +1,8 @@
 <div class="container">
-  <a class="title" [routerLink]="['/posts/' + post().id + '/details']"
+  <a
+    class="title"
+    [routerLink]="['/posts/' + post().id + '/details']"
+    data-testid="post-title-link"
     ><h2>
       {{ post().title }}
     </h2></a

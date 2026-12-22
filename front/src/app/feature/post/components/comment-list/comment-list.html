@@ -9,13 +9,19 @@
 
   <form (submit)="submit($event)">
     <textarea
+      id="comment"
       aria-label="Nouveau commentaire"
       placeholder="Ajouter un commentaire..."
       maxlength="2500"
       [value]="content()"
       (input)="onContentChange($event)"
     ></textarea>
-    <button type="submit" aria-label="Envoyer le commentaire" [disabled]="!content().trim()">
+    <button
+      id="send-comment"
+      type="submit"
+      aria-label="Envoyer le commentaire"
+      [disabled]="!content().trim()"
+    >
       <img src="/send.png" alt="" />
     </button>
     @if (error()) {
