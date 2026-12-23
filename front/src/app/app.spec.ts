@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
+import { provideRouter } from '@angular/router';
 import { Session } from '@core/services/session';
+import { BehaviorSubject } from 'rxjs';
 import { App } from './app';
 
 describe('App', () => {
@@ -11,7 +11,6 @@ describe('App', () => {
     logout: vi.fn(),
   };
   let fixture: ComponentFixture<App>;
-  let router: Router;
 
   beforeEach(async () => {
     isLogged.next(false);
@@ -21,7 +20,6 @@ describe('App', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(App);
-    router = TestBed.inject(Router);
   });
 
   afterEach(() => {

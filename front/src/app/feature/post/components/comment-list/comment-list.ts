@@ -1,13 +1,12 @@
 import { Component, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatIconModule } from '@angular/material/icon';
 import { IComment } from '@core/models/comment.interface';
 import { Comment } from '@feature/post/services/comment';
 import { take } from 'rxjs';
 import { CommentItem } from '../comment-item/comment-item';
 
 @Component({
-  imports: [CommentItem, MatIconModule],
+  imports: [CommentItem],
   selector: 'mdd-comment-list',
   styleUrl: './comment-list.scss',
   templateUrl: './comment-list.html',

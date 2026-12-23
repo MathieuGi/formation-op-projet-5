@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ITopic } from '@core/models/topic.interface';
@@ -7,7 +6,7 @@ import { take } from 'rxjs';
 import { TopicItem } from '../topic-item/topic-item';
 
 @Component({
-  imports: [CommonModule, TopicItem],
+  imports: [TopicItem],
   selector: 'mdd-topic-list',
   styleUrl: './topic-list.scss',
   templateUrl: './topic-list.html',
