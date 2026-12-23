@@ -43,6 +43,19 @@ cd back
 
 Au démarrage, Spring Boot lance le service MySQL défini dans `back/compose.yaml`. Vérifiez que Docker est démarré et que les variables du fichier `.env` sont renseignées.
 
+### Premier démarrage : données de démonstration
+
+Lors du premier lancement, démarrez l'application avec la commande ci-dessus et attendez que le schéma de la base soit créé. Dans une seconde fenêtre **Invite de commandes Windows** (et non PowerShell), depuis la racine du dépôt, exécutez le script fourni pour ajouter des utilisateurs, sujets, publications et commentaires de démonstration :
+
+```cmd
+cd back
+docker exec -i mdd_mysql mysql --user="VOTRE_UTILISATEUR" --password="VOTRE_MOT_DE_PASSE" --database="VOTRE_BASE" < src\main\resources\sql\test_data.sql
+```
+
+Remplacez les valeurs par celles de `back/.env`. Exécutez ce script une seule fois sur une base fraîche.
+
+> **Attention :** ce script contient uniquement des données de test et de démonstration. Ne l'utilisez pas en production.
+
 # Front-end
 
 ## Prérequis
@@ -66,9 +79,9 @@ Le code applicatif se trouve dans `front/src/app` et est organisé par rôle :
 
 - **`core/`** — regroupe les éléments transversaux utilisés dans l'application : services communs, modèles de données, gardes de routes, intercepteurs HTTP et layouts.
 - **`feature/`** — contient les fonctionnalités métier, regroupées par domaine (`auth/`, `post/`, `topic/`, `user/`), avec leurs composants, services et routes.
-- **`pages/`** — contient les pages accessibles de l'application, comme l'accueil (`landing/`) et le profil (`profile/`), ainsi que leurs templates, styles et tests.
+- **`pages/`** — contient les pages accessibles de l'application, comme l'accueil (`landing/`) et le profil (`profile/`).
 - **`shared/`** — accueille les composants d'interface réutilisables par plusieurs parties de l'application, comme le bouton de retour et le champ de saisie.
-- **`styles/`** — contient les styles SCSS partagés, notamment les variables, les couleurs du thème et les styles de boutons.
+- **`styles/`** — contient les styles SCSS partagés, notamment les variables, les couleurs du thème.
 
 En développement, le proxy Angular redirige les requêtes `/api` vers le back-end sur `http://localhost:8080`.
 
