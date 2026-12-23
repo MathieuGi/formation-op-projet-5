@@ -1,6 +1,37 @@
-# Back-end
+**Monde de Dév (MDD)**
 
-## Prérequis
+Développé par **ORION**, Monde de Dév est un réseau social qui met en relation des développeurs afin de favoriser l'entraide dans leur recherche d'emploi.
+
+Cette première version (MVP) permet de :
+
+- créer un compte et se connecter ;
+- consulter son profil et ses abonnements ;
+- découvrir des thèmes et s'y abonner ;
+- consulter un fil d'actualité composé des articles liés aux thèmes suivis ;
+- créer et commenter des articles.
+
+Le MVP est destiné à être déployé d'abord en interne, afin de tester le principe avant une mise à disposition auprès d'un public plus large.
+
+- **Back-end :** Java, Spring Boot et MySQL
+- **Front-end :** Angular et TypeScript
+
+**Sommaire**
+
+- [1. Back-end](#1-back-end)
+  - [1.1. Prérequis](#11-prérequis)
+  - [1.2. Choix techniques et architecture](#12-choix-techniques-et-architecture)
+  - [1.3. API REST](#13-api-rest)
+  - [1.4. Lancement de l'application](#14-lancement-de-lapplication)
+  - [1.5. Rapports de couverture](#15-rapports-de-couverture)
+- [2. Front-end](#2-front-end)
+  - [2.1. Prérequis](#21-prérequis)
+  - [2.2. Choix techniques et architecture](#22-choix-techniques-et-architecture)
+  - [2.3. Lancement de l'application](#23-lancement-de-lapplication)
+  - [2.4. Rapports de couverture](#24-rapports-de-couverture)
+
+# 1. Back-end
+
+## 1.1. Prérequis
 
 - **Java 21**
 - **Docker** avec Docker Compose, pour lancer la base de données MySQL 8.4
@@ -17,7 +48,7 @@ TOKEN_SECRET=<secret_jwt>
 
 Le projet inclut le Maven Wrapper : aucune installation séparée de Maven n'est nécessaire.
 
-## Choix techniques et architecture
+## 1.2. Choix techniques et architecture
 
 ### Librairies principales
 
@@ -32,7 +63,47 @@ Le projet inclut le Maven Wrapper : aucune installation séparée de Maven n'est
 
 Le code est organisé en couches : les contrôleurs exposent l'API, les services portent la logique métier et les repositories gèrent l'accès aux données. Les modèles représentent les entités, tandis que les DTO et les mappers structurent les échanges avec l'API. La configuration de sécurité JWT et la gestion centralisée des exceptions sont séparées dans leurs propres packages.
 
-## Lancement de l'application
+## 1.3. API REST
+
+L'API est accessible sur `http://localhost:8080`. Une fois le back-end démarré, la documentation interactive est disponible dans [Swagger UI](http://localhost:8080/swagger-ui/index.html).
+
+Les routes d'inscription et de connexion sont publiques. Les autres endpoints nécessitent un jeton JWT dans l'en-tête `Authorization: Bearer <token>`. Dans Swagger UI, utilisez le bouton **Authorize** pour renseigner le jeton.
+
+### Authentification
+
+| Méthode | Endpoint             | Description                                   |
+| ------- | -------------------- | --------------------------------------------- |
+| `POST`  | `/api/auth/register` | Inscrire un utilisateur et recevoir un jeton. |
+| `POST`  | `/api/auth/login`    | Se connecter et recevoir un jeton.            |
+
+### Profil utilisateur
+
+| Méthode | Endpoint    | Description                                       |
+| ------- | ----------- | ------------------------------------------------- |
+| `GET`   | `/api/user` | Consulter le profil de l'utilisateur connecté.    |
+| `PUT`   | `/api/user` | Modifier son profil et recevoir un nouveau jeton. |
+
+### Sujets
+
+| Méthode  | Endpoint                     | Description                                          |
+| -------- | ---------------------------- | ---------------------------------------------------- |
+| `GET`    | `/api/topics`                | Lister tous les sujets.                              |
+| `GET`    | `/api/topics/subscribed`     | Lister les sujets auxquels l'utilisateur est abonné. |
+| `POST`   | `/api/topics/{id}/subscribe` | S'abonner à un sujet.                                |
+| `DELETE` | `/api/topics/{id}/subscribe` | Se désabonner d'un sujet.                            |
+
+### Publications et commentaires
+
+| Méthode | Endpoint                   | Description                                   |
+| ------- | -------------------------- | --------------------------------------------- |
+| `GET`   | `/api/posts`               | Lister toutes les publications.               |
+| `GET`   | `/api/posts/feed`          | Consulter les publications des sujets suivis. |
+| `GET`   | `/api/posts/{id}`          | Consulter une publication.                    |
+| `POST`  | `/api/posts`               | Créer une publication.                        |
+| `GET`   | `/api/posts/{id}/comments` | Lister les commentaires d'une publication.    |
+| `POST`  | `/api/posts/{id}/comments` | Ajouter un commentaire à une publication.     |
+
+## 1.4. Lancement de l'application
 
 Depuis la racine du dépôt, lancez l'application avec le Maven Wrapper :
 
@@ -56,15 +127,25 @@ Remplacez les valeurs par celles de `back/.env`. Exécutez ce script une seule f
 
 > **Attention :** ce script contient uniquement des données de test et de démonstration. Ne l'utilisez pas en production.
 
-# Front-end
+## 1.5. Rapports de couverture
 
-## Prérequis
+Depuis le dossier `back`, lancez les tests unitaires et d'intégration avec JaCoCo :
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
+Le rapport HTML est généré dans `back/target/site/jacoco/index.html`. Docker doit être démarré pour les tests d'intégration.
+
+# 2. Front-end
+
+## 2.1. Prérequis
 
 - **Node.js**, compatible avec Angular CLI 22
 - **npm** (version déclarée pour le projet : `11.21.3`)
 - Le back-end démarré sur `http://localhost:8080` pour les appels à l'API
 
-## Choix techniques et architecture
+## 2.2. Choix techniques et architecture
 
 ### Librairies principales
 
@@ -85,7 +166,7 @@ Le code applicatif se trouve dans `front/src/app` et est organisé par rôle :
 
 En développement, le proxy Angular redirige les requêtes `/api` vers le back-end sur `http://localhost:8080`.
 
-## Lancement de l'application
+## 2.3. Lancement de l'application
 
 Depuis la racine du dépôt, installez les dépendances puis démarrez le serveur de développement :
 
@@ -102,3 +183,25 @@ npm run build
 npm test
 npm run cypress:run
 ```
+
+## 2.4. Rapports de couverture
+
+### Tests unitaires et d'intégration (TU + TI)
+
+Depuis le dossier `front`, lancez les tests avec la génération du rapport de couverture :
+
+```powershell
+npm run test:coverage
+```
+
+Le rapport HTML est disponible dans `front/coverage/front/index.html`.
+
+### Tests end-to-end (E2E)
+
+Démarrez le back-end et le serveur front-end (`npm start`) dans des terminaux séparés. Puis, depuis un autre terminal ouvert dans `front`, lancez les tests Cypress :
+
+```powershell
+npm run cypress:run
+```
+
+Le rapport HTML est généré dans `front/coverage-e2e/istanbul/index.html`.
