@@ -135,7 +135,9 @@ Depuis le dossier `back`, lancez les tests unitaires et d'intégration avec JaCo
 .\mvnw.cmd clean verify
 ```
 
-Le rapport HTML est généré dans `back/target/site/jacoco/index.html`. Docker doit être démarré pour les tests d'intégration.
+Le rapport HTML est généré dans `back/target/site/jacoco/index.html`. Un seuil minimum de 70 % de lignes couvertes est vérifié pour chaque package inclus dans l'analyse.
+
+Docker doit être démarré pour les tests d'intégration.
 
 # 2. Front-end
 
@@ -194,7 +196,7 @@ Depuis le dossier `front`, lancez les tests avec la génération du rapport de c
 npm run test:coverage
 ```
 
-Le rapport HTML est disponible dans `front/coverage/front/index.html`.
+Le rapport HTML est disponible dans `front/coverage/front/index.html`. Un seuil global de 70 % est vérifié pour chacune des métriques : instructions, branches, fonctions et lignes.
 
 ### Tests end-to-end (E2E)
 
