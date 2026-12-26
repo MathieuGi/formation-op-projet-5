@@ -22,12 +22,17 @@ Le MVP est destiné à être déployé d'abord en interne, afin de tester le pri
   - [1.2. Choix techniques et architecture](#12-choix-techniques-et-architecture)
   - [1.3. API REST](#13-api-rest)
   - [1.4. Lancement de l'application](#14-lancement-de-lapplication)
-  - [1.5. Rapports de couverture](#15-rapports-de-couverture)
+  - [1.5. Tests](#15-tests)
+    - [1.5.1. Lancement des tests](#151-lancement-des-tests)
+    - [1.5.2. Couverture](#152-couverture)
 - [2. Front-end](#2-front-end)
   - [2.1. Prérequis](#21-prérequis)
   - [2.2. Choix techniques et architecture](#22-choix-techniques-et-architecture)
-  - [2.3. Lancement de l'application](#23-lancement-de-lapplication)
-  - [2.4. Rapports de couverture](#24-rapports-de-couverture)
+  - [2.3. Compatibilité des navigateurs](#23-compatibilité-des-navigateurs)
+  - [2.4. Lancement de l'application](#24-lancement-de-lapplication)
+  - [2.5. Tests](#25-tests)
+    - [2.5.1. Lancement des tests](#251-lancement-des-tests)
+    - [2.5.2. Couverture](#252-couverture)
 
 # 1. Back-end
 
@@ -127,17 +132,27 @@ Remplacez les valeurs par celles de `back/.env`. Exécutez ce script une seule f
 
 > **Attention :** ce script contient uniquement des données de test et de démonstration. Ne l'utilisez pas en production.
 
-## 1.5. Rapports de couverture
+## 1.5. Tests
 
-Depuis le dossier `back`, lancez les tests unitaires et d'intégration avec JaCoCo :
+### 1.5.1. Lancement des tests
+
+Depuis le dossier `back`, lancez les tests unitaires :
+
+```powershell
+.\mvnw.cmd test
+```
+
+Pour lancer la suite complète, tests unitaires et d'intégration :
 
 ```powershell
 .\mvnw.cmd clean verify
 ```
 
-Le rapport HTML est généré dans `back/target/site/jacoco/index.html`. Un seuil minimum de 70 % de lignes couvertes est vérifié pour chaque package inclus dans l'analyse.
-
 Docker doit être démarré pour les tests d'intégration.
+
+### 1.5.2. Couverture
+
+La commande `.\mvnw.cmd clean verify` génère le rapport HTML dans `back/target/site/jacoco/index.html`. Elle vérifie également un seuil minimum de 70 % de lignes couvertes pour chaque package inclus dans l'analyse.
 
 # 2. Front-end
 
@@ -168,7 +183,18 @@ Le code applicatif se trouve dans `front/src/app` et est organisé par rôle :
 
 En développement, le proxy Angular redirige les requêtes `/api` vers le back-end sur `http://localhost:8080`.
 
-## 2.3. Lancement de l'application
+## 2.3. Compatibilité des navigateurs
+
+| Navigateur | Version minimale visée |
+| ---------- | ---------------------- |
+| Chrome     | 132                    |
+| Edge       | 132                    |
+| Firefox    | 134                    |
+| Safari     | 18.3                   |
+
+Ou tout navigateur récent
+
+## 2.4. Lancement de l'application
 
 Depuis la racine du dépôt, installez les dépendances puis démarrez le serveur de développement :
 
@@ -178,19 +204,33 @@ npm install
 npm start
 ```
 
-L'application est disponible à l'adresse `http://localhost:4200/`. Pour construire le projet ou lancer les tests, utilisez les commandes suivantes depuis `front` :
+L'application est disponible à l'adresse `http://localhost:4200/`. Pour construire le projet, utilisez depuis `front` :
 
 ```powershell
 npm run build
+```
+
+## 2.5. Tests
+
+### 2.5.1. Lancement des tests
+
+Depuis le dossier `front`, lancez les tests unitaires :
+
+```powershell
 npm test
+```
+
+Pour les tests end-to-end, démarrez le back-end et le serveur front-end (`npm start`) dans des terminaux séparés, puis lancez depuis `front` :
+
+```powershell
 npm run cypress:run
 ```
 
-## 2.4. Rapports de couverture
+### 2.5.2. Couverture
 
-### Tests unitaires et d'intégration (TU + TI)
+#### Tests unitaires
 
-Depuis le dossier `front`, lancez les tests avec la génération du rapport de couverture :
+Depuis `front`, lancez les tests unitaires avec la génération du rapport de couverture :
 
 ```powershell
 npm run test:coverage
@@ -198,12 +238,6 @@ npm run test:coverage
 
 Le rapport HTML est disponible dans `front/coverage/front/index.html`. Un seuil global de 70 % est vérifié pour chacune des métriques : instructions, branches, fonctions et lignes.
 
-### Tests end-to-end (E2E)
+#### Tests end-to-end (E2E)
 
-Démarrez le back-end et le serveur front-end (`npm start`) dans des terminaux séparés. Puis, depuis un autre terminal ouvert dans `front`, lancez les tests Cypress :
-
-```powershell
-npm run cypress:run
-```
-
-Le rapport HTML est généré dans `front/coverage-e2e/istanbul/index.html`.
+La couverture est générée pendant l'exécution Cypress avec `npm run cypress:run`. Le rapport HTML est disponible dans `front/coverage-e2e/istanbul/index.html`.
