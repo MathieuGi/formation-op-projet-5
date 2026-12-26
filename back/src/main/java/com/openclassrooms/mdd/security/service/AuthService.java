@@ -7,6 +7,7 @@ import com.openclassrooms.mdd.models.User;
 import com.openclassrooms.mdd.security.config.JwtService;
 import com.openclassrooms.mdd.services.UserService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final UserService userService;
@@ -34,11 +36,13 @@ public class AuthService {
      * if the email address or username already exists
      */
     public AuthResponse register(RegisterRequest request) {
+        log.info("Starting user registration authentication flow");
         String encodedPassword = passwordEncoder.encode(request.getPassword());
         User user = userService.save(request, encodedPassword);
 
         String jwt = jwtService.generateToken(user);
 
+        log.info("User registration authentication flow completed");
         return new AuthResponse(jwt);
     }
 
@@ -52,12 +56,14 @@ public class AuthService {
      * if the credentials are invalid
      */
     public AuthResponse login(LoginRequest request) {
+        log.info("Starting login authentication flow");
         User user = userService.loadUserByUsernameOrEmail(request.getIdentifier());
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), request.getPassword()));
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = jwtService.generateToken(user);
 
+        log.info("Login authentication flow completed");
         return new AuthResponse(jwt);
     }
 }

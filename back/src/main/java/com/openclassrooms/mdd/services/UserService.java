@@ -8,6 +8,7 @@ import com.openclassrooms.mdd.repository.UserRepository;
 import jakarta.persistence.EntityExistsException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -19,12 +20,14 @@ import org.springframework.util.StringUtils;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class UserService implements UserDetailsService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public User save(RegisterRequest registerRequest, String encodedPassword) {
+        log.info("Starting user registration");
         if (userRepository.existsByEmail(registerRequest.getEmail())) {
             throw new BadRequestException("EMAIL_EXISTS", "This email already exists");
         } else if (userRepository.existsByUsername(registerRequest.getUsername())) {
@@ -37,7 +40,9 @@ public class UserService implements UserDetailsService {
                 encodedPassword
         );
 
-        return userRepository.save(user);
+        User savedUser = userRepository.save(user);
+        log.info("User registration completed");
+        return savedUser;
     }
 
     /**
@@ -51,6 +56,7 @@ public class UserService implements UserDetailsService {
      */
     @Transactional
     public User updateMe(UserRequest request) {
+        log.info("Starting current user profile update");
         User user = me();
 
         if (!user.getEmail().equals(request.getEmail())
@@ -69,7 +75,9 @@ public class UserService implements UserDetailsService {
             user.setPassword(passwordEncoder.encode(request.getPassword()));
         }
 
-        return userRepository.save(user);
+        User savedUser = userRepository.save(user);
+        log.info("Current user profile update completed");
+        return savedUser;
     }
 
     /**

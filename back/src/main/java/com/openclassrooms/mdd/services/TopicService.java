@@ -10,6 +10,7 @@ import com.openclassrooms.mdd.repository.TopicRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
@@ -18,6 +19,7 @@ import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class TopicService {
     private final TopicRepository topicRepository;
     private final TopicMapper topicMapper;
@@ -25,20 +27,25 @@ public class TopicService {
 
     @Transactional
     public List<TopicResponse> findAll() {
+        log.debug("Fetching topics and subscriptions for current user");
         List<Topic> topics = this.topicRepository.findAll();
         int userId = userService.me().getId();
         Set<Integer> subscribedTopicIds = new HashSet<>(topicRepository.findSubscribedTopicIdsByUserId(userId));
 
-        return topicMapper.toDto(topics, subscribedTopicIds);
+        List<TopicResponse> response = topicMapper.toDto(topics, subscribedTopicIds);
+        log.debug("Fetched {} topics for current user", response.size());
+        return response;
     }
 
     public List<TopicResponse> findAllSubscribed() {
+        log.debug("Fetching subscribed topics for current user");
         User me = userService.me();
         List<Topic> subscribedTopics = topicRepository.findAllBySubscribers_Id(me.getId());
 
         List<TopicResponse> response = topicMapper.toDto(subscribedTopics);
 
         response.forEach(topic -> topic.setSubscribed(true));
+        log.debug("Fetched {} subscribed topics", response.size());
         return response;
     }
 
@@ -60,6 +67,7 @@ public class TopicService {
      */
     @Transactional
     public void subscribe(int id) {
+        log.info("Starting subscription to topic {}", id);
         User me = userService.me();
 
         if (!topicRepository.existsById(id)) {
@@ -74,10 +82,12 @@ public class TopicService {
         }
 
         me.getTopics().add(topicReference);
+        log.info("Subscription to topic {} completed", id);
     }
 
     @Transactional
     public void unsubscribe(int id) {
+        log.info("Starting unsubscription from topic {}", id);
         User me = userService.me();
 
         if (!topicRepository.existsById(id)) {
@@ -88,6 +98,7 @@ public class TopicService {
         if (!wasSubscribed) {
             throw new BadRequestException("NOT_SUBSCRIBED", "You are not subscribed to this topic");
         }
+        log.info("Unsubscription from topic {} completed", id);
     }
 
 }
