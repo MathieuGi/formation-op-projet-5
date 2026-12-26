@@ -1,0 +1,143 @@
+2026-12-26 15:38:36 INFO  MddApplication - Starting MddApplication v1.0 using Java 21 with PID 26796 (C:\Users\mathg\Workspace\Formation openclassrooms\Projet5\back\target\classes started by mathg in C:\Users\mathg\Workspace\Formation openclassrooms\Projet5\back)
+2026-12-26 15:38:36 INFO  MddApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 15:38:56 INFO  MddApplication - Started MddApplication in 20.289 seconds (process running for 21.247)
+2026-12-26 15:39:57 INFO  AuthControllerIT$Login - Starting AuthControllerIT.Login v1.0 using Java 21 with PID 18728 (started by mathg in C:\Users\mathg\Workspace\Formation openclassrooms\Projet5\back)
+2026-12-26 15:39:57 INFO  AuthControllerIT$Login - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 15:40:05 INFO  AuthControllerIT$Login - Started AuthControllerIT.Login in 8.491 seconds (process running for 23.717)
+2026-12-26 15:40:05 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:40:05 INFO  UserService - Starting user registration
+2026-12-26 15:40:05 INFO  UserService - User registration completed
+2026-12-26 15:40:05 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:40:06 INFO  AuthService - Starting login authentication flow
+2026-12-26 15:40:06 INFO  AuthService - Login authentication flow completed
+2026-12-26 15:40:06 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:40:06 INFO  UserService - Starting user registration
+2026-12-26 15:40:06 INFO  UserService - User registration completed
+2026-12-26 15:40:06 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:40:06 INFO  AuthService - Starting login authentication flow
+2026-12-26 15:40:06 INFO  AuthService - Login authentication flow completed
+2026-12-26 15:40:06 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:40:06 INFO  UserService - Starting user registration
+2026-12-26 15:40:06 INFO  UserService - User registration completed
+2026-12-26 15:40:06 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:40:06 INFO  AuthService - Starting login authentication flow
+2026-12-26 15:40:06 WARN  SecurityExceptionHandler - Authentication failed because of invalid credentials
+2026-12-26 15:40:06 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:40:06 INFO  UserService - Starting user registration
+2026-12-26 15:40:06 INFO  UserService - User registration completed
+2026-12-26 15:40:06 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:40:06 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:40:06 INFO  UserService - Starting user registration
+2026-12-26 15:40:06 WARN  GlobalExceptionHandler - Bad request: This email already exists
+2026-12-26 15:40:06 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:40:06 INFO  UserService - Starting user registration
+2026-12-26 15:40:06 INFO  UserService - User registration completed
+2026-12-26 15:40:06 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:40:06 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:40:07 INFO  CommentService - Starting comment creation for post 1
+2026-12-26 15:40:07 INFO  CommentService - Comment creation completed for post 1
+2026-12-26 15:40:07 INFO  CommentService - Starting comment creation for post 999
+2026-12-26 15:40:07 WARN  GlobalExceptionHandler - Entity not found: No post found with id: 999
+2026-12-26 15:40:07 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:40:07 WARN  GlobalExceptionHandler - Entity not found: No post found with id: 999
+2026-12-26 15:40:07 INFO  CommentService - Starting comment creation for post 2
+2026-12-26 15:40:07 INFO  CommentService - Comment creation completed for post 2
+2026-12-26 15:40:07 INFO  CommentService - Starting comment creation for post 3
+2026-12-26 15:40:07 INFO  CommentService - Comment creation completed for post 3
+2026-12-26 15:40:07 INFO  PostService - Starting post creation for topic 999
+2026-12-26 15:40:07 WARN  GlobalExceptionHandler - Entity not found: This topic does not exist
+2026-12-26 15:40:07 WARN  GlobalExceptionHandler - Request body could not be read
+2026-12-26 15:40:07 INFO  PostService - Starting post creation for topic 5
+2026-12-26 15:40:07 INFO  PostService - Post creation completed for topic 5
+2026-12-26 15:40:07 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:40:07 WARN  GlobalExceptionHandler - Entity not found: This post does not exist
+2026-12-26 15:40:07 INFO  TopicService - Starting subscription to topic 15
+2026-12-26 15:40:07 WARN  GlobalExceptionHandler - Bad request: You already subscribed to this topic
+2026-12-26 15:40:08 INFO  TopicService - Starting subscription to topic 16
+2026-12-26 15:40:08 INFO  TopicService - Subscription to topic 16 completed
+2026-12-26 15:40:08 INFO  TopicService - Starting subscription to topic 999
+2026-12-26 15:40:08 WARN  GlobalExceptionHandler - Entity not found: This topic does not exist
+2026-12-26 15:40:08 INFO  TopicService - Starting unsubscription from topic 17
+2026-12-26 15:40:08 INFO  TopicService - Unsubscription from topic 17 completed
+2026-12-26 15:40:08 INFO  TopicService - Starting unsubscription from topic 18
+2026-12-26 15:40:08 WARN  GlobalExceptionHandler - Bad request: You are not subscribed to this topic
+2026-12-26 15:40:08 INFO  TopicService - Starting unsubscription from topic 999
+2026-12-26 15:40:08 WARN  GlobalExceptionHandler - Entity not found: This topic does not exist
+2026-12-26 15:40:08 INFO  UserService - Starting current user profile update
+2026-12-26 15:40:08 WARN  GlobalExceptionHandler - Entity conflict: This email already exists
+2026-12-26 15:40:08 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:40:08 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:40:08 INFO  UserService - Starting current user profile update
+2026-12-26 15:40:09 INFO  UserService - Current user profile update completed
+2026-12-26 15:40:09 INFO  UserService - Starting current user profile update
+2026-12-26 15:40:09 INFO  UserService - Current user profile update completed
+2026-12-26 15:45:05 INFO  AuthControllerIT$Login - Starting AuthControllerIT.Login v1.0 using Java 21 with PID 26560 (started by mathg in C:\Users\mathg\Workspace\Formation openclassrooms\Projet5\back)
+2026-12-26 15:45:05 INFO  AuthControllerIT$Login - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 15:45:13 INFO  AuthControllerIT$Login - Started AuthControllerIT.Login in 7.804 seconds (process running for 22.561)
+2026-12-26 15:45:13 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:45:13 INFO  UserService - Starting user registration
+2026-12-26 15:45:13 INFO  UserService - User registration completed
+2026-12-26 15:45:13 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:45:13 INFO  AuthService - Starting login authentication flow
+2026-12-26 15:45:14 INFO  AuthService - Login authentication flow completed
+2026-12-26 15:45:14 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:45:14 INFO  UserService - Starting user registration
+2026-12-26 15:45:14 INFO  UserService - User registration completed
+2026-12-26 15:45:14 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:45:14 INFO  AuthService - Starting login authentication flow
+2026-12-26 15:45:14 INFO  AuthService - Login authentication flow completed
+2026-12-26 15:45:14 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:45:14 INFO  UserService - Starting user registration
+2026-12-26 15:45:14 INFO  UserService - User registration completed
+2026-12-26 15:45:14 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:45:14 INFO  AuthService - Starting login authentication flow
+2026-12-26 15:45:14 WARN  SecurityExceptionHandler - Authentication failed because of invalid credentials
+2026-12-26 15:45:14 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:45:14 INFO  UserService - Starting user registration
+2026-12-26 15:45:14 INFO  UserService - User registration completed
+2026-12-26 15:45:14 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:45:14 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:45:14 INFO  UserService - Starting user registration
+2026-12-26 15:45:14 WARN  GlobalExceptionHandler - Bad request: This email already exists
+2026-12-26 15:45:14 INFO  AuthService - Starting user registration authentication flow
+2026-12-26 15:45:14 INFO  UserService - Starting user registration
+2026-12-26 15:45:14 INFO  UserService - User registration completed
+2026-12-26 15:45:14 INFO  AuthService - User registration authentication flow completed
+2026-12-26 15:45:14 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:45:14 INFO  CommentService - Starting comment creation for post 1
+2026-12-26 15:45:14 INFO  CommentService - Comment creation completed for post 1
+2026-12-26 15:45:14 INFO  CommentService - Starting comment creation for post 999
+2026-12-26 15:45:14 WARN  GlobalExceptionHandler - Entity not found: No post found with id: 999
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Entity not found: No post found with id: 999
+2026-12-26 15:45:15 INFO  CommentService - Starting comment creation for post 2
+2026-12-26 15:45:15 INFO  CommentService - Comment creation completed for post 2
+2026-12-26 15:45:15 INFO  CommentService - Starting comment creation for post 3
+2026-12-26 15:45:15 INFO  CommentService - Comment creation completed for post 3
+2026-12-26 15:45:15 INFO  PostService - Starting post creation for topic 999
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Entity not found: This topic does not exist
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Request body could not be read
+2026-12-26 15:45:15 INFO  PostService - Starting post creation for topic 5
+2026-12-26 15:45:15 INFO  PostService - Post creation completed for topic 5
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Entity not found: This post does not exist
+2026-12-26 15:45:15 INFO  TopicService - Starting subscription to topic 15
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Bad request: You already subscribed to this topic
+2026-12-26 15:45:15 INFO  TopicService - Starting subscription to topic 16
+2026-12-26 15:45:15 INFO  TopicService - Subscription to topic 16 completed
+2026-12-26 15:45:15 INFO  TopicService - Starting subscription to topic 999
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Entity not found: This topic does not exist
+2026-12-26 15:45:15 INFO  TopicService - Starting unsubscription from topic 17
+2026-12-26 15:45:15 INFO  TopicService - Unsubscription from topic 17 completed
+2026-12-26 15:45:15 INFO  TopicService - Starting unsubscription from topic 18
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Bad request: You are not subscribed to this topic
+2026-12-26 15:45:15 INFO  TopicService - Starting unsubscription from topic 999
+2026-12-26 15:45:15 WARN  GlobalExceptionHandler - Entity not found: This topic does not exist
+2026-12-26 15:45:16 INFO  UserService - Starting current user profile update
+2026-12-26 15:45:16 WARN  GlobalExceptionHandler - Entity conflict: This email already exists
+2026-12-26 15:45:16 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:45:16 WARN  GlobalExceptionHandler - Request validation failed
+2026-12-26 15:45:16 INFO  UserService - Starting current user profile update
+2026-12-26 15:45:16 INFO  UserService - Current user profile update completed
+2026-12-26 15:45:16 INFO  UserService - Starting current user profile update
+2026-12-26 15:45:16 INFO  UserService - Current user profile update completed
